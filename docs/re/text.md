@@ -38,7 +38,7 @@ All findings below are **verified** by disassembly of Bank `$00`, PPU/DMA loggin
 
 Every single `STA $C7` (38 total, all in Bank `$00`) has been audited.
 
-### A. Bank `$1C` — In-Match Dialogue & Opponent Intros (`0x0E0000`–`0x0E73A0`, 29,555 bytes)
+### A. Bank `$1C` — In-Match Dialogue & Opponent Intros (`0x0E0000`–`0x0E73A0`, 29,601 bytes)
 
 1. **In-match dialogue (`$00:91F9`–`$00:92B5`, 3-level pointer hierarchy):**
    - **Level 1 (`$1C:8000`–`$1C:8011`):** 6 × 3-byte pointers indexed by `$2C * 3` (World 0 = Rabbit, Worlds 1–4 = 5 opponents each, World 5 = Tamenori):
@@ -52,7 +52,7 @@ Every single `STA $C7` (38 total, all in Bank `$00`) has been audited.
    - **Level 3:** At each category pointer: 1-byte `count`, followed by `count` × 16-bit pointers (bank `$D1`). Each variant is **two consecutive NUL-terminated strings**:
      - Line 1 drawn at `X=$12, Y=$C0`; Line 2 drawn at `X=$12, Y=$CD` (`$C8=0`).
      - Cleared rect: `X=$10..$9F`, `Y=$C0..$DF` (144 px wide box below the Othello board; max usable width ~140 px, to be measured in Phase 5).
-   - **Total:** **1,207** 2-line dialogue variants across all 22 characters.
+   - **Total:** **1,207** 2-line dialogue pointer slots across all 22 characters, resolving to **1,206** unique 2-line blocks (one block at `$1C:EE78` is shared by World 5 categories 0 and 4).
    - **Unused gaps in Bank `$1C`:** `$1C:8E6F`–`$1C:8E86` (`ハイハイ わかりました / おすきにどうぞ`, orphan pointer `$8E6F` at `$1C:9DD3`) and `$1C:F143`–`$1C:F156` (`おまえも もう / いちにんまえだ`). Neither is reachable from the active count bytes; preserve or document in extractor.
 
 2. **Opponent pre-match introductions (`$00:C476`–`$00:C4F9`):**
@@ -85,3 +85,15 @@ Every single `STA $C7` (38 total, all in Bank `$00`) has been audited.
   - Page 1: Katakana
   - Page 2: **English `A`–`Z`, `0`–`9`, `! ? ♥ {tear} ♪ 、 。`** (already built in!).
 - Because Page 2 already supports English input, Phase 5/6 can default `$D7 = 2` (English page first) and translate both the displayed passwords (`$00:FB12`–`$00:FB4C`) and checked passwords (`$00:DE8F`–`$00:DEBD`) into English (and optionally keep/support uppercase entry).
+
+### D. Phase 4 extracted script format (`script/`, verified)
+
+- `tools/extract.py` decodes every string through `tools/tbl.py` + `tbl/jp.tbl` and writes JSON (`indent=1`, `ensure_ascii=False`, LF):
+  - `script/bank1c_match.json` — 1,206 unique 2-line dialogue blocks carrying all 1,207 pointer slots (`refs` has world/opp/cat/var/slot; `slot_size=2`); lines joined by `\n` in `jp`, no `{end}` stored.
+  - `script/bank1c_intros.json` — 20 opponent intros, 360 lines total (`kind: intro`, slot table `$00:C476–$00:C4B1`, 3-byte slots, `pages` computed, trailing empty string included in the ROM record).
+  - `script/bank1c_orphans.json` — the two unreachable gaps: `orphan_1C_8E6F` (2 lines, orphan pointer `$1C:9DD3`) and `orphan_1C_F143` (2 lines, no pointer); `status: orphan`.
+  - `script/bank00_ui.json` — 101 UI/menu/hint/tutorial/password strings; `xy_cstr` entries carry `xy` (`$B9EA` prefix) and `ptr` (prefix address), plain `cstr` entries have `ptr == addr`.
+  - `script/nontext.json` — 288 explicit non-string spans covering every non-string byte inside the declared ranges and the tile-drawn keyboard glyph-index table (`1D:A657–1D:A764`): 264 category tables + 11 pointer tables (Bank 1C Level 1 + 6 world tables, Bank 00 `$C476`, `$DE83`, `$FB08`, `$FB4D`), 4 data tables (`$8D26` status arrays, `$946F` APU command bytes, `$C867` time values, `$EAE8` name X positions), 4 cursor coord tables (`$C812`, `$C82C`, `$C85F`, `$C882`), 2 inline code ranges (`$EAC5–$EAE7`, `$EAED–$EAFC`), 1 NUL pad (`$C8AB`), 1 orphan pointer (`$1C:9DD3`), 1 keyboard table.
+- Each script entry has: `id` (stable address-based; e.g. `match_1C_8012`, `intro_1C_8012`, `ui_00_828E`), `bank`, `addr` (first text byte), `ptr`, `kind` (`cstr` | `xy_cstr` | `lines` | `intro`), `lines`, `len` (ROM bytes ptr..final NUL), `slots` (pointer-slot addresses holding `ptr`), `jp`, `en`, `max` (null until Phase 5), `box`, `speaker`, `status`, `notes`.
+- Dump never clobbers English: `python -X utf8 tools/extract.py dump` refuses existing files without `--force`; `--force` preserves each existing `en` by `id`.
+- `python -X utf8 tools/extract.py check` and `tests/test_extract.py` verify all 2,877 decoded lines roundtrip (`tools/tbl.py`: `encode(decode(bytes)) == bytes`), all pointer slots resolve to their `ptr`, and all 30,959 declared range bytes are covered exactly once (no gaps or overlaps). `tools/check.py` runs the test suite.

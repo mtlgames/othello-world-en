@@ -1,0 +1,2075 @@
+{
+ "about": "Non-string byte spans inside the declared text ranges (pointer tables, data tables, embedded code, pad) and the text-related tile-keyboard glyph-index table. Coverage check requires every byte of each declared range to be covered exactly once by an extracted entry record and/or a span here.",
+ "declared_ranges": [
+  {
+   "start": "1C:8000",
+   "end": "1C:F3A0"
+  },
+  {
+   "start": "00:828E",
+   "end": "00:8291"
+  },
+  {
+   "start": "00:8D10",
+   "end": "00:8D5C"
+  },
+  {
+   "start": "00:9423",
+   "end": "00:952C"
+  },
+  {
+   "start": "00:C476",
+   "end": "00:C4B1"
+  },
+  {
+   "start": "00:C7FE",
+   "end": "00:C8AB"
+  },
+  {
+   "start": "00:CFB7",
+   "end": "00:CFEF"
+  },
+  {
+   "start": "00:DDEC",
+   "end": "00:DE6A"
+  },
+  {
+   "start": "00:DE83",
+   "end": "00:DEBE"
+  },
+  {
+   "start": "00:EABA",
+   "end": "00:EB04"
+  },
+  {
+   "start": "00:FAC6",
+   "end": "00:FB56"
+  },
+  {
+   "start": "00:FBF8",
+   "end": "00:FC22"
+  },
+  {
+   "start": "1D:A657",
+   "end": "1D:A764"
+  }
+ ],
+ "spans": [
+  {
+   "id": "nontext_008D26",
+   "addr": "00:8D26",
+   "len": 22,
+   "kind": "data_table",
+   "reason": "Two 11-entry status tables indexed by $8D26,x and $8D31,x at $00:8FBA/$8FBC/$8FD6"
+  },
+  {
+   "id": "nontext_00946F",
+   "addr": "00:946F",
+   "len": 6,
+   "kind": "data_table",
+   "reason": "World-indexed APU command bytes loaded at $00:8B2C (LDA $946F,x; JSR $CC35 writes $2140)"
+  },
+  {
+   "id": "nontext_00C476",
+   "addr": "00:C476",
+   "len": 60,
+   "kind": "pointer_table",
+   "reason": "20 x 3-byte pointers to opponent intro blocks in Bank $1C (slots 00:C476..00:C4B1)"
+  },
+  {
+   "id": "nontext_00C812",
+   "addr": "00:C812",
+   "len": 4,
+   "kind": "coord_table",
+   "reason": "2 x (X,Y) cursor coordinate pairs for 2 options, read via $C7B1"
+  },
+  {
+   "id": "nontext_00C82C",
+   "addr": "00:C82C",
+   "len": 4,
+   "kind": "coord_table",
+   "reason": "2 x (X,Y) cursor coordinate pairs for 2 options, read via $C7B1"
+  },
+  {
+   "id": "nontext_00C85F",
+   "addr": "00:C85F",
+   "len": 8,
+   "kind": "coord_table",
+   "reason": "4 x (X,Y) cursor coordinate pairs for 4 options, read via $C7B1"
+  },
+  {
+   "id": "nontext_00C867",
+   "addr": "00:C867",
+   "len": 4,
+   "kind": "data_table",
+   "reason": "Time-limit value table (5,10,20,0) indexed at $00:C775 (LDA $C867,x)"
+  },
+  {
+   "id": "nontext_00C882",
+   "addr": "00:C882",
+   "len": 4,
+   "kind": "coord_table",
+   "reason": "2 x (X,Y) cursor coordinate pairs for 2 options, read via $C7B1"
+  },
+  {
+   "id": "nontext_00C8AB",
+   "addr": "00:C8AB",
+   "len": 1,
+   "kind": "pad",
+   "reason": "Extra NUL byte after the final setup string; next table starts at $00:C8AC"
+  },
+  {
+   "id": "nontext_00DE83",
+   "addr": "00:DE83",
+   "len": 12,
+   "kind": "pointer_table",
+   "reason": "6 x 16-bit pointers to password check strings (slots 00:DE83..00:DE8D)"
+  },
+  {
+   "id": "nontext_00EAC5",
+   "addr": "00:EAC5",
+   "len": 35,
+   "kind": "code",
+   "reason": "Embedded 65816 routine: centers/draws player name from WRAM $0B3F using $EAE8,x and JSR $B9CB"
+  },
+  {
+   "id": "nontext_00EAE8",
+   "addr": "00:EAE8",
+   "len": 5,
+   "kind": "data_table",
+   "reason": "5-byte name X-position lookup table (X = name length 0..4) for routine at $EAC5"
+  },
+  {
+   "id": "nontext_00EAED",
+   "addr": "00:EAED",
+   "len": 16,
+   "kind": "code",
+   "reason": "Embedded 65816 routine: loads pointer $EAFD and calls JSR $B9EA"
+  },
+  {
+   "id": "nontext_00FB08",
+   "addr": "00:FB08",
+   "len": 10,
+   "kind": "pointer_table",
+   "reason": "5 x 16-bit pointers to level-clear labels (slots 00:FB08..00:FB11)"
+  },
+  {
+   "id": "nontext_00FB4D",
+   "addr": "00:FB4D",
+   "len": 10,
+   "kind": "pointer_table",
+   "reason": "5 x 16-bit pointers to displayed passwords (slots 00:FB4D..00:FB56)"
+  },
+  {
+   "id": "nontext_1C8000",
+   "addr": "1C:8000",
+   "len": 18,
+   "kind": "pointer_table",
+   "reason": "6 x 3-byte world pointers to per-world Level-2 category tables"
+  },
+  {
+   "id": "nontext_1C8445",
+   "addr": "1C:8445",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C844C",
+   "addr": "1C:844C",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C8461",
+   "addr": "1C:8461",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C8476",
+   "addr": "1C:8476",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C848B",
+   "addr": "1C:848B",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C8492",
+   "addr": "1C:8492",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C8497",
+   "addr": "1C:8497",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C849C",
+   "addr": "1C:849C",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C84A7",
+   "addr": "1C:84A7",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C84AC",
+   "addr": "1C:84AC",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C84B1",
+   "addr": "1C:84B1",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C84BC",
+   "addr": "1C:84BC",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 0 opp 0 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C84BF",
+   "addr": "1C:84BF",
+   "len": 24,
+   "kind": "pointer_table",
+   "reason": "World 0: 1 opponent category tables x 12 x 16-bit pointers"
+  },
+  {
+   "id": "nontext_1C9CE4",
+   "addr": "1C:9CE4",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9CEB",
+   "addr": "1C:9CEB",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D00",
+   "addr": "1C:9D00",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D15",
+   "addr": "1C:9D15",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D2A",
+   "addr": "1C:9D2A",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D31",
+   "addr": "1C:9D31",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D36",
+   "addr": "1C:9D36",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D3B",
+   "addr": "1C:9D3B",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D46",
+   "addr": "1C:9D46",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D4B",
+   "addr": "1C:9D4B",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D50",
+   "addr": "1C:9D50",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D5B",
+   "addr": "1C:9D5B",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 1 opp 0 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D5E",
+   "addr": "1C:9D5E",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D65",
+   "addr": "1C:9D65",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D7A",
+   "addr": "1C:9D7A",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9D8F",
+   "addr": "1C:9D8F",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DA4",
+   "addr": "1C:9DA4",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DAB",
+   "addr": "1C:9DAB",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DB0",
+   "addr": "1C:9DB0",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DB5",
+   "addr": "1C:9DB5",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DC0",
+   "addr": "1C:9DC0",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DC5",
+   "addr": "1C:9DC5",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DCA",
+   "addr": "1C:9DCA",
+   "len": 9,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 10: count byte + 4 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DD3",
+   "addr": "1C:9DD3",
+   "len": 2,
+   "kind": "orphan_pointer",
+   "reason": "Unreferenced 16-bit pointer to orphan dialogue 1C:8E6F in the gap after a 4-entry category table"
+  },
+  {
+   "id": "nontext_1C9DD5",
+   "addr": "1C:9DD5",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 1 opp 1 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DD8",
+   "addr": "1C:9DD8",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DDF",
+   "addr": "1C:9DDF",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9DF4",
+   "addr": "1C:9DF4",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E09",
+   "addr": "1C:9E09",
+   "len": 17,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 3: count byte + 8 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E1A",
+   "addr": "1C:9E1A",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E21",
+   "addr": "1C:9E21",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E26",
+   "addr": "1C:9E26",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E2B",
+   "addr": "1C:9E2B",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E36",
+   "addr": "1C:9E36",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E3B",
+   "addr": "1C:9E3B",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E40",
+   "addr": "1C:9E40",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E4B",
+   "addr": "1C:9E4B",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 1 opp 2 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E4E",
+   "addr": "1C:9E4E",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E55",
+   "addr": "1C:9E55",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E6A",
+   "addr": "1C:9E6A",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E7F",
+   "addr": "1C:9E7F",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E94",
+   "addr": "1C:9E94",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9E9B",
+   "addr": "1C:9E9B",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EA0",
+   "addr": "1C:9EA0",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EA5",
+   "addr": "1C:9EA5",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EB0",
+   "addr": "1C:9EB0",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EB5",
+   "addr": "1C:9EB5",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EBA",
+   "addr": "1C:9EBA",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EC5",
+   "addr": "1C:9EC5",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 1 opp 3 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EC8",
+   "addr": "1C:9EC8",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9ECF",
+   "addr": "1C:9ECF",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EE4",
+   "addr": "1C:9EE4",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9EF9",
+   "addr": "1C:9EF9",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F0E",
+   "addr": "1C:9F0E",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F15",
+   "addr": "1C:9F15",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F1A",
+   "addr": "1C:9F1A",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F1F",
+   "addr": "1C:9F1F",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F2A",
+   "addr": "1C:9F2A",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F2F",
+   "addr": "1C:9F2F",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F34",
+   "addr": "1C:9F34",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F3F",
+   "addr": "1C:9F3F",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 1 opp 4 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1C9F42",
+   "addr": "1C:9F42",
+   "len": 120,
+   "kind": "pointer_table",
+   "reason": "World 1: 5 opponent category tables x 12 x 16-bit pointers"
+  },
+  {
+   "id": "nontext_1CB795",
+   "addr": "1C:B795",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB79C",
+   "addr": "1C:B79C",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7B1",
+   "addr": "1C:B7B1",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7C6",
+   "addr": "1C:B7C6",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7DB",
+   "addr": "1C:B7DB",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7E2",
+   "addr": "1C:B7E2",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7E7",
+   "addr": "1C:B7E7",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7EC",
+   "addr": "1C:B7EC",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7F7",
+   "addr": "1C:B7F7",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB7FC",
+   "addr": "1C:B7FC",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB801",
+   "addr": "1C:B801",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB80C",
+   "addr": "1C:B80C",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 2 opp 0 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB80F",
+   "addr": "1C:B80F",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB816",
+   "addr": "1C:B816",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB82B",
+   "addr": "1C:B82B",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB840",
+   "addr": "1C:B840",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB855",
+   "addr": "1C:B855",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB85C",
+   "addr": "1C:B85C",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB861",
+   "addr": "1C:B861",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB866",
+   "addr": "1C:B866",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB871",
+   "addr": "1C:B871",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB876",
+   "addr": "1C:B876",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB87B",
+   "addr": "1C:B87B",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB886",
+   "addr": "1C:B886",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 2 opp 1 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB889",
+   "addr": "1C:B889",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB890",
+   "addr": "1C:B890",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8A5",
+   "addr": "1C:B8A5",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8BA",
+   "addr": "1C:B8BA",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8CF",
+   "addr": "1C:B8CF",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8D6",
+   "addr": "1C:B8D6",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8DB",
+   "addr": "1C:B8DB",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8E0",
+   "addr": "1C:B8E0",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8EB",
+   "addr": "1C:B8EB",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8F0",
+   "addr": "1C:B8F0",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB8F5",
+   "addr": "1C:B8F5",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB900",
+   "addr": "1C:B900",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 2 opp 2 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB903",
+   "addr": "1C:B903",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB90A",
+   "addr": "1C:B90A",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB91F",
+   "addr": "1C:B91F",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB934",
+   "addr": "1C:B934",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB949",
+   "addr": "1C:B949",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB950",
+   "addr": "1C:B950",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB955",
+   "addr": "1C:B955",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB95A",
+   "addr": "1C:B95A",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB965",
+   "addr": "1C:B965",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB96A",
+   "addr": "1C:B96A",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB96F",
+   "addr": "1C:B96F",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB97A",
+   "addr": "1C:B97A",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 2 opp 3 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB97D",
+   "addr": "1C:B97D",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB984",
+   "addr": "1C:B984",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB999",
+   "addr": "1C:B999",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9AE",
+   "addr": "1C:B9AE",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9C3",
+   "addr": "1C:B9C3",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9CA",
+   "addr": "1C:B9CA",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9CF",
+   "addr": "1C:B9CF",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9D4",
+   "addr": "1C:B9D4",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9DF",
+   "addr": "1C:B9DF",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9E4",
+   "addr": "1C:B9E4",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9E9",
+   "addr": "1C:B9E9",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9F4",
+   "addr": "1C:B9F4",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 2 opp 4 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CB9F7",
+   "addr": "1C:B9F7",
+   "len": 120,
+   "kind": "pointer_table",
+   "reason": "World 2: 5 opponent category tables x 12 x 16-bit pointers"
+  },
+  {
+   "id": "nontext_1CD14C",
+   "addr": "1C:D14C",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD153",
+   "addr": "1C:D153",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD168",
+   "addr": "1C:D168",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD17D",
+   "addr": "1C:D17D",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD192",
+   "addr": "1C:D192",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD199",
+   "addr": "1C:D199",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD19E",
+   "addr": "1C:D19E",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1A3",
+   "addr": "1C:D1A3",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1AE",
+   "addr": "1C:D1AE",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1B3",
+   "addr": "1C:D1B3",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1B8",
+   "addr": "1C:D1B8",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1C3",
+   "addr": "1C:D1C3",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 3 opp 0 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1C6",
+   "addr": "1C:D1C6",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1CD",
+   "addr": "1C:D1CD",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1E2",
+   "addr": "1C:D1E2",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD1F7",
+   "addr": "1C:D1F7",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD20C",
+   "addr": "1C:D20C",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD213",
+   "addr": "1C:D213",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD218",
+   "addr": "1C:D218",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD21D",
+   "addr": "1C:D21D",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD228",
+   "addr": "1C:D228",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD22D",
+   "addr": "1C:D22D",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD232",
+   "addr": "1C:D232",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD23D",
+   "addr": "1C:D23D",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 3 opp 1 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD240",
+   "addr": "1C:D240",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD247",
+   "addr": "1C:D247",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD25C",
+   "addr": "1C:D25C",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD271",
+   "addr": "1C:D271",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD286",
+   "addr": "1C:D286",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD28D",
+   "addr": "1C:D28D",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD292",
+   "addr": "1C:D292",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD297",
+   "addr": "1C:D297",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2A2",
+   "addr": "1C:D2A2",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2A7",
+   "addr": "1C:D2A7",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2AC",
+   "addr": "1C:D2AC",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2B7",
+   "addr": "1C:D2B7",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 3 opp 2 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2BA",
+   "addr": "1C:D2BA",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2C1",
+   "addr": "1C:D2C1",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2D6",
+   "addr": "1C:D2D6",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD2EB",
+   "addr": "1C:D2EB",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD300",
+   "addr": "1C:D300",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD307",
+   "addr": "1C:D307",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD30C",
+   "addr": "1C:D30C",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD311",
+   "addr": "1C:D311",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD31C",
+   "addr": "1C:D31C",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD321",
+   "addr": "1C:D321",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD326",
+   "addr": "1C:D326",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD331",
+   "addr": "1C:D331",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 3 opp 3 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD334",
+   "addr": "1C:D334",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD33B",
+   "addr": "1C:D33B",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD350",
+   "addr": "1C:D350",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD365",
+   "addr": "1C:D365",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD37A",
+   "addr": "1C:D37A",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD381",
+   "addr": "1C:D381",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD386",
+   "addr": "1C:D386",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD38B",
+   "addr": "1C:D38B",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD396",
+   "addr": "1C:D396",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD39B",
+   "addr": "1C:D39B",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD3A0",
+   "addr": "1C:D3A0",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD3AB",
+   "addr": "1C:D3AB",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 3 opp 4 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CD3AE",
+   "addr": "1C:D3AE",
+   "len": 120,
+   "kind": "pointer_table",
+   "reason": "World 3: 5 opponent category tables x 12 x 16-bit pointers"
+  },
+  {
+   "id": "nontext_1CEB9E",
+   "addr": "1C:EB9E",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBA5",
+   "addr": "1C:EBA5",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBBA",
+   "addr": "1C:EBBA",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBCF",
+   "addr": "1C:EBCF",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBE4",
+   "addr": "1C:EBE4",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBEB",
+   "addr": "1C:EBEB",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBF0",
+   "addr": "1C:EBF0",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEBF5",
+   "addr": "1C:EBF5",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC00",
+   "addr": "1C:EC00",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC05",
+   "addr": "1C:EC05",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC0A",
+   "addr": "1C:EC0A",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC15",
+   "addr": "1C:EC15",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 4 opp 0 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC18",
+   "addr": "1C:EC18",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC1F",
+   "addr": "1C:EC1F",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC34",
+   "addr": "1C:EC34",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC49",
+   "addr": "1C:EC49",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC5E",
+   "addr": "1C:EC5E",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC65",
+   "addr": "1C:EC65",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC6A",
+   "addr": "1C:EC6A",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC6F",
+   "addr": "1C:EC6F",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC7A",
+   "addr": "1C:EC7A",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC7F",
+   "addr": "1C:EC7F",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC84",
+   "addr": "1C:EC84",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC8F",
+   "addr": "1C:EC8F",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 4 opp 1 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC92",
+   "addr": "1C:EC92",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEC99",
+   "addr": "1C:EC99",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECAE",
+   "addr": "1C:ECAE",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECC3",
+   "addr": "1C:ECC3",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECD8",
+   "addr": "1C:ECD8",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECDF",
+   "addr": "1C:ECDF",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECE4",
+   "addr": "1C:ECE4",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECE9",
+   "addr": "1C:ECE9",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECF4",
+   "addr": "1C:ECF4",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECF9",
+   "addr": "1C:ECF9",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CECFE",
+   "addr": "1C:ECFE",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED09",
+   "addr": "1C:ED09",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 4 opp 2 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED0C",
+   "addr": "1C:ED0C",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED13",
+   "addr": "1C:ED13",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED28",
+   "addr": "1C:ED28",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED3D",
+   "addr": "1C:ED3D",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED52",
+   "addr": "1C:ED52",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED59",
+   "addr": "1C:ED59",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED5E",
+   "addr": "1C:ED5E",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED63",
+   "addr": "1C:ED63",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED6E",
+   "addr": "1C:ED6E",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED73",
+   "addr": "1C:ED73",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED78",
+   "addr": "1C:ED78",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED83",
+   "addr": "1C:ED83",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 4 opp 3 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED86",
+   "addr": "1C:ED86",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CED8D",
+   "addr": "1C:ED8D",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDA2",
+   "addr": "1C:EDA2",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDB7",
+   "addr": "1C:EDB7",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDCC",
+   "addr": "1C:EDCC",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDD3",
+   "addr": "1C:EDD3",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDD8",
+   "addr": "1C:EDD8",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDDD",
+   "addr": "1C:EDDD",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDE8",
+   "addr": "1C:EDE8",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDED",
+   "addr": "1C:EDED",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDF2",
+   "addr": "1C:EDF2",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEDFD",
+   "addr": "1C:EDFD",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 4 opp 4 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CEE00",
+   "addr": "1C:EE00",
+   "len": 120,
+   "kind": "pointer_table",
+   "reason": "World 4: 5 opponent category tables x 12 x 16-bit pointers"
+  },
+  {
+   "id": "nontext_1CF30F",
+   "addr": "1C:F30F",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 0: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF316",
+   "addr": "1C:F316",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 1: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF32B",
+   "addr": "1C:F32B",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 2: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF340",
+   "addr": "1C:F340",
+   "len": 21,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 3: count byte + 10 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF355",
+   "addr": "1C:F355",
+   "len": 7,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 4: count byte + 3 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF35C",
+   "addr": "1C:F35C",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 5: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF361",
+   "addr": "1C:F361",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 6: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF366",
+   "addr": "1C:F366",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 7: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF371",
+   "addr": "1C:F371",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 8: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF376",
+   "addr": "1C:F376",
+   "len": 5,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 9: count byte + 2 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF37B",
+   "addr": "1C:F37B",
+   "len": 11,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 10: count byte + 5 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF386",
+   "addr": "1C:F386",
+   "len": 3,
+   "kind": "category_table",
+   "reason": "World 5 opp 0 cat 11: count byte + 1 x 16-bit variant pointers"
+  },
+  {
+   "id": "nontext_1CF389",
+   "addr": "1C:F389",
+   "len": 24,
+   "kind": "pointer_table",
+   "reason": "World 5: 1 opponent category tables x 12 x 16-bit pointers"
+  },
+  {
+   "id": "nontext_1DA657",
+   "addr": "1D:A657",
+   "len": 270,
+   "kind": "keyboard_table",
+   "reason": "9 x 30 glyph-index table for the tile-drawn name/password keyboard (graphics-text survey row 4); not byte strings"
+  }
+ ]
+}

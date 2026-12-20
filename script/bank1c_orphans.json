@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "bank": "1C",
+  "format": "Two consecutive NUL-terminated lines, unreachable from active count bytes.",
+  "blocks": 2
+ },
+ "entries": [
+  {
+   "id": "orphan_1C_8E6F",
+   "kind": "lines",
+   "ptr": "1C:8E6F",
+   "addr": "1C:8E6F",
+   "lines": 2,
+   "len": 24,
+   "slots": [
+    "1C:9DD3"
+   ],
+   "jp": "ハイハイ わかりました\n    おすきにどうぞ",
+   "en": "",
+   "max": null,
+   "box": "match_dialogue",
+   "speaker": "",
+   "status": "new",
+   "notes": "Unreachable from active count bytes (orphan 16-bit pointer at 1C:9DD3); preserved in extraction.",
+   "refs": []
+  },
+  {
+   "id": "orphan_1C_F143",
+   "kind": "lines",
+   "ptr": "1C:F143",
+   "addr": "1C:F143",
+   "lines": 2,
+   "len": 20,
+   "slots": [],
+   "jp": "おまえも もう\n    いちにんまえだ",
+   "en": "",
+   "max": null,
+   "box": "match_dialogue",
+   "speaker": "",
+   "status": "new",
+   "notes": "Unreachable from active count bytes (no pointer found); preserved in extraction.",
+   "refs": []
+  }
+ ]
+}

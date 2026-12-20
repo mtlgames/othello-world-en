@@ -15,7 +15,7 @@ Hooks: `git config core.hooksPath tools/hooks` (pre-commit runs the check).
 
 ## Paths
 - Original ROM: `rom/Othello World (Japan).sfc` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE QA fork qa-3, fetched by `fetch_emu.py mesen --version qa-3`; gitignored; version and URL in its `SOURCE.txt`). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). Savestates: `work/states/`.
-- Text: `script/` (TSV). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/` (JSON; see `tools/extract.py`). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.
