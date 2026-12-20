@@ -115,7 +115,7 @@ org $00EA8C
 org $00EAE8
     db $7C, $79, $75, $72, $6E
 
-; Default name/password entry keyboard to English page ($D7 = 2; docs/decisions.md D10).
+; Default name/password entry keyboard to English page ($D7 = 2; docs/decisions.md D10, D12).
 ; Original $00:DBC2..$00:DBC7: STZ $D7 (64 D7); JSR $DBC8 (20 C8 DB); RTS (60).
 ; Falls straight through into $00:DBC8 (sets BG3 H-scroll from $DDE2[$D7*2] and returns).
 org $00DBC2
@@ -124,6 +124,13 @@ org $00DBC2
     NOP
     NOP
 assert pc() == $00DBC8
+
+; Lock keyboard to English page ($D7 = 2): bypass SELECT page-cycle ($00:DA86..$00:DA9E, D12).
+; Original $00:DA8A: F0 13 (BEQ $DA9F). Replaced with BRA $DA9F (80 13).
+; Note: in asar v1.91, `BRA $DA9F` emits raw `$9F` instead of a PC-relative offset, so emit bytes directly.
+org $00DA8A
+    db $80, $13         ; BRA $DA9F
+assert pc() == $00DA8C
 
 ; =============================================================================
 ; Bank $20: Font Data & VWF Engine Code

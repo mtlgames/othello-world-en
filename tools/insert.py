@@ -304,9 +304,17 @@ def insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides):
         for ref in e["refs"]:
             by_slot[(ref["world"], ref["opp"], ref["cat"], ref["var"])] = e
 
-    # Verify original $1C:8000 Level-1 table pointers before overwriting
+    # Verify all 6 original 24-bit pointers in $1C:8000..$1C:8011 before overwriting
     orig_l1 = orig_rom[fo(0x1C, 0x8000):fo(0x1C, 0x8000) + 18]
-    assert orig_l1[2] == 0x1C and orig_l1[17] == 0x1C, "unexpected $1C:8000 Level-1 table"
+    exp_l1 = bytes([
+        0xBF, 0x84, 0x1C,  # World 0 ($1C:84BF)
+        0x42, 0x9F, 0x1C,  # World 1 ($1C:9F42)
+        0xF7, 0xB9, 0x1C,  # World 2 ($1C:B9F7)
+        0xAE, 0xD3, 0x1C,  # World 3 ($1C:D3AE)
+        0x00, 0xEE, 0x1C,  # World 4 ($1C:EE00)
+        0x89, 0xF3, 0x1C,  # World 5 ($1C:F389)
+    ])
+    assert orig_l1 == exp_l1, f"unexpected $1C:8000 Level-1 table: {orig_l1.hex()}"
 
     new_l1 = bytearray()
     written_entries = set()
@@ -397,9 +405,11 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
     entries = docs["bank00_ui.json"]["entries"]
     buf = bytearray()
     new_addr = {}  # orig 16-bit ptr -> new 16-bit addr in Bank $28
+    entry_by_ptr = {}  # orig 16-bit ptr -> script entry
 
     for e in entries:
         _, orig_ptr = parse_addr(e["ptr"])
+        entry_by_ptr[orig_ptr] = e
         txt = entry_text(e, mode, lang, overrides)
         if e["id"] == "ui_00_828E":
             # Default player name in-place at $00:828E (max 3 chars + NUL = 4 bytes)
@@ -449,8 +459,13 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
         writer.put(boff + 1, bytes([UI_BANK]), f"ui_tbl_bank_{bank_pc:04X}")
         new_tbl = bytearray()
         for i in range(count):
-            soff = fo(0, tbl_addr + i * 2)
+            slot_addr = tbl_addr + i * 2
+            soff = fo(0, slot_addr)
             optr = orig_rom[soff] | (orig_rom[soff + 1] << 8)
+            slot_str = f"00:{slot_addr:04X}"
+            assert optr in entry_by_ptr and slot_str in entry_by_ptr[optr]["slots"], (
+                f"UI table slot {slot_str} orig 00:{optr:04X} not claimed in script slots"
+            )
             na = new_addr[optr]
             new_tbl += bytes([na & 0xFF, na >> 8])
         writer.put(fo(0, tbl_addr), new_tbl, f"ui_tbl_{tbl_addr:04X}")
@@ -459,8 +474,13 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
     tbl_addr, count = PW_CHECK_TABLE
     new_tbl = bytearray()
     for i in range(count):
-        soff = fo(0, tbl_addr + i * 2)
+        slot_addr = tbl_addr + i * 2
+        soff = fo(0, slot_addr)
         optr = orig_rom[soff] | (orig_rom[soff + 1] << 8)
+        slot_str = f"00:{slot_addr:04X}"
+        assert optr in entry_by_ptr and slot_str in entry_by_ptr[optr]["slots"], (
+            f"password table slot {slot_str} orig 00:{optr:04X} not claimed in script slots"
+        )
         na = new_addr[optr]
         new_tbl += bytes([na & 0xFF, na >> 8])
     writer.put(fo(0, tbl_addr), new_tbl, f"ui_tbl_{tbl_addr:04X}")

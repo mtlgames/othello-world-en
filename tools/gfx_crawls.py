@@ -56,11 +56,11 @@ import fontbuild  # noqa: E402
 
 GL, ADV = fontbuild.GLYPHS, fontbuild.ADVANCE_OVERRIDE
 INK, EDGE = 15, 3
-# group: mode, centre x, max line width px, palette row, first text tile (tiles below it are kept as they were)
+# group: mode, centre x, max line width px, palette row, priority bit, first text tile (tiles below it are kept as they were)
 CFG = {
-    "crawl_opening": ("prop", 128, 240, 5, 32),
-    "crawl_sanctuary": ("prop", 80, 144, 7, 32),
-    "crawl_ending": ("prop", 128, 240, 5, 1),
+    "crawl_opening": ("prop", 128, 240, 5, 0x0000, 32),
+    "crawl_sanctuary": ("prop", 80, 144, 7, 0x2000, 32),
+    "crawl_ending": ("prop", 128, 240, 5, 0x2000, 1),
 }
 
 
@@ -113,7 +113,7 @@ def read_rows(g):
 
 def build(g, rom=None, out_dir=None, write_images=False):
     name, mo, rows, po = G[g]
-    mode, cx, maxw, pal_no, base = CFG[g]
+    mode, cx, maxw, pal_no, pri, base = CFG[g]
     tl, mp, pal = load(g, rom)
     canvas = [[0] * 256 for _ in range(rows * 8)]
     for k, jp, en, row, cx_row in read_rows(g):
@@ -135,7 +135,7 @@ def build(g, rom=None, out_dir=None, write_images=False):
             if px not in seen:
                 seen[px] = base + len(new)
                 new.append(px)
-            entries.append(pal_no << 10 | seen[px])
+            entries.append(pri | (pal_no << 10) | seen[px])
     data = tl[:base * 32] + b"".join(encode_snes4(p) for p in new)
     assert len(data) <= len(tl), f"{g}: {len(data) // 32} tiles > {len(tl) // 32}"
     mapb = b"".join(struct.pack("<H", e) for e in entries)

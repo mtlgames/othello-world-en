@@ -1040,6 +1040,8 @@ def build_font_assets(rom_bytes=None):
 
     # Default unknown non-icon glyph: visible 6x8 debug box so any unextracted byte stands out
     unk_mask, unk_fg, unk_adv, _ = render_glyph_16x16("#")
+    for c in range(129, 256):
+        widths[c] = unk_adv
     for c in range(1, 129):
         if c in NATIVE_ICONS:
             continue

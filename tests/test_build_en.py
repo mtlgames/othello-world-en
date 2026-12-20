@@ -262,6 +262,7 @@ def test_bank00_hooks_do_not_swallow_branch_targets():
         ("hook_B9EA", 0xB9EA, 0xB9F7),
         ("hook_B9F8", 0xB9F8, 0xBA3C),
         ("hook_D941", 0xD941, 0xD973),
+        ("hook_DA8A", 0xDA8A, 0xDA8B),
         ("hook_DBC2", 0xDBC2, 0xDBC7),
         ("stream3_E416", 0xE416, 0xE41B),
     ]
@@ -287,6 +288,7 @@ def test_bank00_hooks_do_not_swallow_branch_targets():
     code_windows = [
         (0xB85A, 0xBAC0),  # text engine & nameplate loader surrounding B96F, B9CB, B9EA, B9F8
         (0xD896, 0xD9DC),  # name/password setup & prompt surrounding D941
+        (0xDA70, 0xDB20),  # keyboard SELECT/A/B loop surrounding DA8A
         (0xDB39, 0xDC2F),  # keyboard init & lookup surrounding DBC2
         (0xE3FE, 0xE630),  # rabbit setup menu loaders & loops surrounding E416
     ]
@@ -387,6 +389,11 @@ def test_keyboard_default_english_and_zero_jp_left_in_translated_rom(built_en, t
     orig, rom, out, _, _, _ = built_en
     # Keyboard page default hook at $00:DBC2 -> LDA #$02; STA $D7; NOP; NOP
     assert rom[insert.fo(0, 0xDBC2):insert.fo(0, 0xDBC8)] == bytes([0xA9, 0x02, 0x85, 0xD7, 0xEA, 0xEA])
+    # Keyboard SELECT bypass hook at $00:DA8A -> BRA $DA9F (locks to English Page 2, D12)
+    assert rom[insert.fo(0, 0xDA8A):insert.fo(0, 0xDA8C)] == bytes([0x80, 0x13])
+    # All non-zero character codes ($01..$FF) have nonzero advance widths in Bank $20 !FONT_WIDTHS ($20:A040)
+    widths_off = insert.fo(0x20, 0xA040)
+    assert all(rom[widths_off + c] > 0 for c in range(1, 256)), "zero advance width in !FONT_WIDTHS"
 
     slots = collect_and_validate_live_lines(orig, rom, mode="translate")
     audit_tbl = tmp_path / "audit_jp_en.tbl"

@@ -7,3 +7,4 @@ One line each, naming the reference file it belongs in, then the fact.
 - scripts/review_agent.py: supports only claude/codex/opencode; an `antigravity:<model>` review agent needs the `agy` CLI (`agy --mode plan --model gemini-4-neon-high -p="<prompt>"`; `-p` takes the prompt as an attached value, not stdin). Wrapped in tools/review.py.
 - assets/batches.py: entry_key returns id@addr whenever an entry has "addr", and split() writes jp raw into the TSV, so a script JSON with real newlines in jp breaks the batch TSV; adapter must escape newlines on load/write.
 - references/pipeline.md §Checks: asar 1.91 fails with a ROM-title error when assembling onto an all-00/all-FF image to derive ASM allowed ranges for `romdiff.py`; pass `--no-title-check`.
+- references/platform-snes.md §Assemblers: asar 1.91 assembles `BRA $DA9F` (numeric target address) as raw byte `$80 $9F` instead of computing a PC-relative branch offset; use a label or explicit `db $80, <disp>`.

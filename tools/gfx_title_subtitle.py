@@ -31,11 +31,17 @@ def build(rom=None, out_dir=None, write_images=False):
                 continue
             data[off:off + 32] = bytes(32)
             blanked.append(r * 16 + c)
+    # Row 11 col 0 (tile 176) holds a 1-pixel diagonal stroke tip (pixel (0,0)=0xE) from the katakana subtitle;
+    # cols 1..12 are "© 1992 Tsukuda Original" and cols 13..15 are 0xFF padding.
+    off_176 = 176 * 32
+    if any(data[off_176:off_176 + 32]):
+        data[off_176:off_176 + 32] = bytes(32)
+        blanked.append(176)
     out.mkdir(parents=True, exist_ok=True)
     (out / "tiles.bin").write_bytes(data)
     if write_images:
-        jp = gfx.tiles_to_grid(src, 16, 11, 16)
-        en = gfx.tiles_to_grid(bytes(data), 16, 11, 16)
+        jp = gfx.tiles_to_grid(src, 16, 12, 16)
+        en = gfx.tiles_to_grid(bytes(data), 16, 12, 16)
         gfx.save(jp, out / "jp.png")
         gfx.save(en, out / "en.png")
         # jp beside en, zoom 3
