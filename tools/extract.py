@@ -528,14 +528,22 @@ def cmd_dump(out_dir, force):
             try:
                 old = json.loads(p.read_text(encoding="utf-8"))
                 old_entries = old.get("entries", []) if isinstance(old, dict) else old
-                existing[name] = {e["id"]: e.get("en", "") for e in old_entries if isinstance(e, dict) and "id" in e}
+                existing[name] = {
+                    e["id"]: {k: e[k] for k in ("en", "xy_en", "status") if k in e}
+                    for e in old_entries if isinstance(e, dict) and "id" in e
+                }
             except Exception:
                 existing[name] = {}
     for name, doc in docs.items():
         for e in doc["entries"]:
-            old_en = existing.get(name, {}).get(e["id"])
-            if old_en:
-                e["en"] = old_en
+            saved = existing.get(name, {}).get(e["id"])
+            if saved:
+                if saved.get("en"):
+                    e["en"] = saved["en"]
+                if "xy_en" in saved:
+                    e["xy_en"] = saved["xy_en"]
+                if saved.get("status"):
+                    e["status"] = saved["status"]
         write_json(out_dir / name, doc)
     write_json(out_dir / NONEXT_FILE, nontext)
     total = sum(len(d["entries"]) for d in docs.values())

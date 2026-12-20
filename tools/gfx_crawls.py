@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from gfx import ROM, ROOT, OUT, tiles, block  # noqa: E402
+from gfx import ROM, ROOT, OUT, block, decode_snes4, encode_snes4  # noqa: E402
 
 G = {
     "crawl_opening": ("14_A780_call_D20B", 0x0B0000, 80, 0x0B1400),
@@ -16,10 +16,10 @@ G = {
 BACK = (60, 40, 70)  # index 0 is transparent in game; show a neutral backdrop
 
 
-def load(g):
+def load(g, rom=None):
     name, mo, rows, po = G[g]
-    rom = ROM.read_bytes()
-    tl = block(name)
+    rom = ROM.read_bytes() if rom is None else rom
+    tl = block(name, rom)
     mp = rom[mo:mo + rows * 64]
     pal = []
     for i in range(128):
@@ -29,8 +29,8 @@ def load(g):
 
 
 def tile_px(tl, n):
-    px = tiles.decode("snes4", tl[n * 32:n * 32 + 32])
-    return px if isinstance(px[0], (list, tuple)) else [px[y * 8:y * 8 + 8] for y in range(8)]
+    px = decode_snes4(tl[n * 32:n * 32 + 32])
+    return [px[y * 8:y * 8 + 8] for y in range(8)]
 
 
 def render(tl, mp, pal, rows):
@@ -111,10 +111,10 @@ def read_rows(g):
     return out
 
 
-def build_en(g):
+def build(g, rom=None, out_dir=None, write_images=False):
     name, mo, rows, po = G[g]
     mode, cx, maxw, pal_no, base = CFG[g]
-    tl, mp, pal = load(g)
+    tl, mp, pal = load(g, rom)
     canvas = [[0] * 256 for _ in range(rows * 8)]
     for k, jp, en, row, cx_row in read_rows(g):
         for i, text in enumerate(en.split("|")):
@@ -136,33 +136,37 @@ def build_en(g):
                 seen[px] = base + len(new)
                 new.append(px)
             entries.append(pal_no << 10 | seen[px])
-    data = tl[:base * 32] + b"".join(tiles.encode("snes4", list(p)) for p in new)
+    data = tl[:base * 32] + b"".join(encode_snes4(p) for p in new)
     assert len(data) <= len(tl), f"{g}: {len(data) // 32} tiles > {len(tl) // 32}"
     mapb = b"".join(struct.pack("<H", e) for e in entries)
-    out = OUT / g
+    out = OUT / g if out_dir is None else Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     (out / "tiles.bin").write_bytes(data)
     (out / "map.bin").write_bytes(mapb)
-    en_img = render(data, mapb, pal, rows)
-    en_img.save(out / "en.png")
-    jp = Image.open(out / "jp.png").convert("RGB")
-    cmp = Image.new("RGB", (512 + 8, rows * 8), (20, 20, 20))
-    cmp.paste(jp, (0, 0))
-    cmp.paste(en_img, (264, 0))
-    cmp = cmp.resize((cmp.width * 2, cmp.height * 2), Image.NEAREST)
-    cmp.save(out / "compare.png")
-    (out / "README.txt").write_text(
-        f"{g}: tiles.bin replaces LC_LZ2 block {name} (unpacked, {len(data)} of {len(tl)} bytes max; "
-        f"{base + len(new)} tiles used of {len(tl) // 32}, tiles 0-{base - 1} kept as is);\n"
-        f"map.bin replaces the {rows * 64} byte tilemap at ROM file offset 0x{mo:06X} (palette row {pal_no}, no flips).\n"
-        f"Palette and scroll untouched. Mode {mode}, centre x {cx}."
-        + (" Stray dark tiles of the JP map (rows 19, 21) dropped." if g == "crawl_sanctuary" else "") + "\n",
-        encoding="utf-8")
+    if write_images:
+        jp = render(tl, mp, pal, rows)
+        jp.save(out / "jp.png")
+        en_img = render(data, mapb, pal, rows)
+        en_img.save(out / "en.png")
+        cmp = Image.new("RGB", (512 + 8, rows * 8), (20, 20, 20))
+        cmp.paste(jp, (0, 0))
+        cmp.paste(en_img, (264, 0))
+        cmp = cmp.resize((cmp.width * 2, cmp.height * 2), Image.NEAREST)
+        cmp.save(out / "compare.png")
+        (out / "README.txt").write_text(
+            f"{g}: tiles.bin replaces LC_LZ2 block {name} (unpacked, {len(data)} of {len(tl)} bytes max; "
+            f"{base + len(new)} tiles used of {len(tl) // 32}, tiles 0-{base - 1} kept as is);\n"
+            f"map.bin replaces the {rows * 64} byte tilemap at ROM file offset 0x{mo:06X} (palette row {pal_no}, no flips).\n"
+            f"Palette and scroll untouched. Mode {mode}, centre x {cx}."
+            + (" Stray dark tiles of the JP map (rows 19, 21) dropped." if g == "crawl_sanctuary" else "") + "\n",
+            encoding="utf-8")
     return base + len(new), len(tl) // 32
+
+
+def build_en(g):
+    return build(g, write_images=True)
 
 
 if __name__ == "__main__":
     for g in sys.argv[1:]:
-        tl, mp, pal = load(g)
-        rows = G[g][2]
-        render(tl, mp, pal, rows).save(OUT / g / "jp.png")
-        print(g, "tiles used / available:", build_en(g))
+        print(g, "tiles used / available:", build(g, write_images=True))

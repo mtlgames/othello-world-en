@@ -14,6 +14,7 @@ from skill import SKILL  # noqa: E402
 from tbl import Table  # noqa: E402
 
 ROM_PATH = ROOT / "rom" / "Othello World (Japan).sfc"
+ROMDIFF_PATH = ROOT / "tools" / "romdiff.py"
 
 
 @pytest.fixture(scope="module")
@@ -53,7 +54,7 @@ def test_marker_rom_and_romdiff(built_marker):
     # romdiff --writes proves every changed byte is logged, expected, and non-overlapping
     r = subprocess.run(
         [
-            sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts" / "romdiff.py"),
+            sys.executable, "-X", "utf8", str(ROMDIFF_PATH),
             str(ROM_PATH), str(out), "--writes", str(writes),
         ],
         capture_output=True, text=True, cwd=str(ROOT),
@@ -62,53 +63,20 @@ def test_marker_rom_and_romdiff(built_marker):
 
 
 def test_relocated_pointers_and_zero_jp_left(built_marker, tmp_path):
-    _, rom, out, _, _ = built_marker
-    # Verify all 6 Level-1 match world pointers point to Banks $21..$26
-    slots = []
-    opp_counts = {0: 1, 1: 5, 2: 5, 3: 5, 4: 5, 5: 1}
-    for w in range(6):
-        off = insert.fo(0x1C, 0x8000 + w * 3)
-        addr = rom[off] | (rom[off + 1] << 8)
-        bank = rom[off + 2]
-        assert bank == insert.WORLD_BANKS[w]
-        assert addr == 0x8000
-        for o in range(opp_counts[w]):
-            for c in range(12):
-                l2_off = insert.fo(bank, addr + o * 24 + c * 2)
-                cat_addr = rom[l2_off] | (rom[l2_off + 1] << 8)
-                cat_fo = insert.fo(bank, cat_addr)
-                cnt = rom[cat_fo]
-                for v in range(cnt):
-                    vslot = cat_fo + 1 + v * 2
-                    target = rom[vslot] | (rom[vslot + 1] << 8)
-                    slots.append(f"{vslot:X} {insert.fo(bank, target):X}")
+    orig, rom, out, _, _ = built_marker
+    sys.path.insert(0, str(ROOT / "tests"))
+    from test_build_en import collect_and_validate_live_lines, write_audit_tbl
 
-    # Verify all 20 opponent intro pointers point to Bank $27
-    for i in range(20):
-        soff = insert.fo(0, 0xC476 + i * 3)
-        target = rom[soff] | (rom[soff + 1] << 8)
-        bank = rom[soff + 2]
-        assert bank == insert.INTRO_BANK
-        slots.append(f"{soff:X} {insert.fo(bank, target):X}")
-
-    # Verify Bank $00 UI tables ($FB08, $FB4D, $DE83) point into Bank $28
-    for tbl_addr, cnt in ((0xFB08, 5), (0xFB4D, 5), (0xDE83, 6)):
-        for i in range(cnt):
-            soff = insert.fo(0, tbl_addr + i * 2)
-            target = rom[soff] | (rom[soff + 1] << 8)
-            assert 0x8000 <= target <= 0xFFFF
-            # xy_cstr entries skip 2-byte XY prefix for jp_left scan
-            skip = 2 if tbl_addr in (0xFB08, 0xFB4D) else 0
-            slots.append(f"{soff:X} {insert.fo(insert.UI_BANK, target + skip):X}")
-
-    # Run jp_left.py over every live pointer slot with tbl/en.tbl -> must find 0 Japanese runs
+    slots = collect_and_validate_live_lines(orig, rom, mode="marker")
+    audit_tbl = tmp_path / "audit_jp_en.tbl"
+    write_audit_tbl(audit_tbl)
     slots_file = tmp_path / "slots.txt"
     slots_file.write_text("\n".join(slots) + "\n", encoding="utf-8", newline="\n")
     r = subprocess.run(
         [
             sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts" / "jp_left.py"),
-            str(out), "--tbl", str(ROOT / "tbl" / "en.tbl"),
-            "--slots", str(slots_file), "--min", "2", "--kanji-runs",
+            str(out), "--tbl", str(audit_tbl),
+            "--slots", str(slots_file), "--min", "1", "--kanji-runs",
         ],
         capture_output=True, text=True, cwd=str(ROOT),
     )

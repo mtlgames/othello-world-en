@@ -130,19 +130,19 @@ assert pc() == $00DBC8
 ; =============================================================================
 
 org $208000
-    incbin "../build/font/vwf_2bpp.bin"
+    incbin "vwf_2bpp.bin"
 assert pc() <= $20A040
 
 org $20A040
-    incbin "../build/font/vwf_widths.bin"
+    incbin "vwf_widths.bin"
 assert pc() <= $20A140
 
 org $20A140
-    incbin "../build/font/vwf_icon_idx.bin"
+    incbin "vwf_icon_idx.bin"
 assert pc() <= $20A240
 
 org $20A240
-    incbin "../build/font/vwf_icons.bin"
+    incbin "vwf_icons.bin"
 assert pc() <= $20A5C0
 
 org $20A600

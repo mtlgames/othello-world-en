@@ -18,8 +18,9 @@ OUT = gfx.OUT / "title_subtitle"
 KEEP = {(r, c) for r in range(5, 9) for c in range(12, 16)}
 
 
-def main():
-    src = gfx.block(SRC)
+def build(rom=None, out_dir=None, write_images=False):
+    out = OUT if out_dir is None else Path(out_dir)
+    src = gfx.block(SRC, rom)
     data = bytearray(src)
     blanked = []
     for r in range(11):
@@ -30,28 +31,33 @@ def main():
                 continue
             data[off:off + 32] = bytes(32)
             blanked.append(r * 16 + c)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tiles.bin").write_bytes(data)
-    jp = gfx.tiles_to_grid(src, 16, 11, 16)
-    en = gfx.tiles_to_grid(bytes(data), 16, 11, 16)
-    gfx.save(jp, OUT / "jp.png")
-    gfx.save(en, OUT / "en.png")
-    # jp beside en, zoom 3
-    z = 3
-    sheet = Image.new("L", ((len(jp[0]) * 2 + 4) * z, len(jp) * z), 40)
-    for i, g in enumerate((jp, en)):
-        im = Image.new("L", (len(g[0]), len(g)))
-        im.putdata([min(255, v * 17) for row in g for v in row])
-        sheet.paste(im.resize((im.width * z, im.height * z), Image.NEAREST), (i * (len(g[0]) + 4) * z, 0))
-    sheet.save(OUT / "compare.png")
-    (OUT / "README.txt").write_text(
-        "title_subtitle: tiles.bin replaces the decompressed block 0C_A2E9_call_D6D9 (16384 B, same length).\n"
-        f"Katakana tiles set to index 0 (transparent): {len(blanked)} tiles, indices {blanked}.\n"
-        "Kept: 0xFF padding tiles, '2 PLAY' tiles (rows 5-8, cols 12-15 of the 16-wide sheet), rows 11+ (copyright, PUSH START).\n"
-        "No OAM change needed: the sprites show nothing.\n",
-        encoding="utf-8",
-    )
-    print(len(blanked), "tiles blanked")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "tiles.bin").write_bytes(data)
+    if write_images:
+        jp = gfx.tiles_to_grid(src, 16, 11, 16)
+        en = gfx.tiles_to_grid(bytes(data), 16, 11, 16)
+        gfx.save(jp, out / "jp.png")
+        gfx.save(en, out / "en.png")
+        # jp beside en, zoom 3
+        z = 3
+        sheet = Image.new("L", ((len(jp[0]) * 2 + 4) * z, len(jp) * z), 40)
+        for i, g in enumerate((jp, en)):
+            im = Image.new("L", (len(g[0]), len(g)))
+            im.putdata([min(255, v * 17) for row in g for v in row])
+            sheet.paste(im.resize((im.width * z, im.height * z), Image.NEAREST), (i * (len(g[0]) + 4) * z, 0))
+        sheet.save(out / "compare.png")
+        (out / "README.txt").write_text(
+            "title_subtitle: tiles.bin replaces the decompressed block 0C_A2E9_call_D6D9 (16384 B, same length).\n"
+            f"Katakana tiles set to index 0 (transparent): {len(blanked)} tiles, indices {blanked}.\n"
+            "Kept: 0xFF padding tiles, '2 PLAY' tiles (rows 5-8, cols 12-15 of the 16-wide sheet), rows 11+ (copyright, PUSH START).\n"
+            "No OAM change needed: the sprites show nothing.\n",
+            encoding="utf-8",
+        )
+    return len(blanked)
+
+
+def main():
+    print(build(write_images=True), "tiles blanked")
 
 
 if __name__ == "__main__":

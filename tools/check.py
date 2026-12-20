@@ -17,7 +17,7 @@ if os.path.exists(os.path.join(ROOT, 'tools', 'check_boxes.py')):
 if os.path.isdir(os.path.join(ROOT, 'tests')):
     r = run([sys.executable, '-X', 'utf8', '-m', 'pytest', '-q', 'tests'])
     rc = rc or (0 if r == 5 else r)  # 5 = no tests collected
-if os.path.exists(os.path.join(ROOT, 'tools', 'batches.py')) and os.path.isdir(os.path.join(ROOT, 'work', 'tl')):
+if os.path.exists(os.path.join(ROOT, 'tools', 'batches.py')) and os.path.isdir(os.path.join(ROOT, 'script')):
     rc = rc or run([sys.executable, '-X', 'utf8', 'tools/batches.py', 'lint'])
 if os.path.exists(os.path.join(ROOT, 'tools', 'gfx.py')):
     rc = rc or run([sys.executable, '-X', 'utf8', 'tools/gfx.py', 'check'])

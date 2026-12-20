@@ -11,14 +11,44 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from skill import SKILL  # noqa: E402
-
-sys.path.append(str(Path(SKILL) / "scripts"))
-import tiles  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ROM = ROOT / "rom" / "Othello World (Japan).sfc"
 OUT = ROOT / "gfx" / "out"
+
+
+def decode_snes4(tile32):
+    """Decode one 32-byte SNES 4bpp planar tile into 64 palette indices (0..15), row-major."""
+    return [
+        sum(((tile32[16 * (p // 2) + 2 * y + (p & 1)] >> (7 - x)) & 1) << p for p in range(4))
+        for y in range(8)
+        for x in range(8)
+    ]
+
+
+def encode_snes4(px64):
+    """Encode 64 palette indices (0..15, 8x8 row-major) into a 32-byte SNES 4bpp planar tile."""
+    out = bytearray(32)
+    for y in range(8):
+        p0 = p1 = p2 = p3 = 0
+        for x in range(8):
+            v = px64[y * 8 + x]
+            if v < 0 or v > 15:
+                raise ValueError(f"4bpp pixel index out of range: {v}")
+            bit = 1 << (7 - x)
+            if v & 1:
+                p0 |= bit
+            if v & 2:
+                p1 |= bit
+            if v & 4:
+                p2 |= bit
+            if v & 8:
+                p3 |= bit
+        out[y * 2] = p0
+        out[y * 2 + 1] = p1
+        out[16 + y * 2] = p2
+        out[16 + y * 2 + 1] = p3
+    return bytes(out)
 
 # 6-row caps for 2-line labels (nameplates): '#' ink. Advance = width + 1; an outline goes round the ink.
 SMALL = {
@@ -119,10 +149,10 @@ def read_tsv(group):
     return [line.split("\t") for line in lines if line.strip()]
 
 
-def block(name):
+def block(name, rom=None):
     """Decompressed block `name` (tools/compressed_blocks.tsv) straight from the original ROM."""
     import rombuild
-    return rombuild.decode_block(ROM.read_bytes(), rombuild.BY_ID[name])
+    return rombuild.decode_block(ROM.read_bytes() if rom is None else rom, rombuild.BY_ID[name])
 
 
 def tiles_to_grid(data, cols, rows, row_stride):
@@ -131,10 +161,10 @@ def tiles_to_grid(data, cols, rows, row_stride):
     for r in range(rows):
         for c in range(cols):
             off = (r * row_stride + c) * 32
-            px = tiles.decode("snes4", data[off:off + 32])
+            px = decode_snes4(data[off:off + 32])
             for y in range(8):
                 for x in range(8):
-                    grid[r * 8 + y][c * 8 + x] = px[y][x] if isinstance(px[0], list) else px[y * 8 + x]
+                    grid[r * 8 + y][c * 8 + x] = px[y * 8 + x]
     return grid
 
 
@@ -147,18 +177,42 @@ def plate_tile(n):
     return (n // 2) * 32 + (n % 2) * 6
 
 
-def plates(rom):
+def plates(rom, out_dir=None, write_images=True):
+    out = OUT / "plates" if out_dir is None else Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     pairs = []
     for key, jp, en in read_tsv("plates"):
         n = int(key)
-        t = PLATES_AT + plate_tile(n) * 32
-        jp_grid = tiles_to_grid(rom[t:t + 32 * 22], 6, 2, 16)
         en_grid = draw(en.split("|"), 48, 16, SMALL, ink=15, outline=3)
-        save(jp_grid, OUT / "plates" / f"{n:02d}_jp.png")
-        save(en_grid, OUT / "plates" / f"{n:02d}_en.png")
-        pairs.append((jp_grid, en_grid))
-    compare(pairs, OUT / "plates" / "compare.png")
-    return len(pairs)
+        save(en_grid, out / f"{n:02d}_en.png")
+        if write_images:
+            t = PLATES_AT + plate_tile(n) * 32
+            jp_grid = tiles_to_grid(rom[t:t + 32 * 22], 6, 2, 16)
+            save(jp_grid, out / f"{n:02d}_jp.png")
+            pairs.append((jp_grid, en_grid))
+    if write_images:
+        compare(pairs, out / "compare.png")
+    return len(pairs) if write_images else len(read_tsv("plates"))
+
+
+def build_all(orig_rom, out_dir, write_images=False):
+    """Build all 8 redrawn English graphics groups from source TSVs + orig_rom into out_dir."""
+    import gfx_crawls
+    import gfx_credits
+    import gfx_rabbit_menus
+    import gfx_realm_labels
+    import gfx_title_subtitle
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    gfx_title_subtitle.build(orig_rom, out / "title_subtitle", write_images=write_images)
+    for g in ("crawl_opening", "crawl_sanctuary", "crawl_ending"):
+        gfx_crawls.build(g, orig_rom, out / g, write_images=write_images)
+    gfx_rabbit_menus.build(orig_rom, out / "rabbit_menus", write_images=write_images)
+    gfx_realm_labels.build(orig_rom, out / "realm_labels", write_images=write_images)
+    gfx_credits.build(orig_rom, out / "credits", write_images=write_images)
+    plates(orig_rom, out / "plates", write_images=write_images)
+    return out
 
 
 GROUPS = {"plates": plates}

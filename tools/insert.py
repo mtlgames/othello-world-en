@@ -19,6 +19,7 @@ and owner label for romdiff.py --writes verification.
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
@@ -27,11 +28,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from tbl import Table  # noqa: E402
 import fontbuild  # noqa: E402
+import gfx  # noqa: E402
 import lz  # noqa: E402
 import rombuild  # noqa: E402
 
 SCRIPT_DIR = ROOT / "script"
-GFX_OUT_DIR = ROOT / "gfx" / "out"
+GFX_BUILD_DIR = ROOT / "build" / "gfx"
 ASM_PATH = ROOT / "asm" / "vwf.asm"
 ASAR_PATH = ROOT / "tools" / "asar" / "asar.exe"
 EXP_SIZE = 0x200000  # 2 MiB (64 LoROM banks $00..$3F)
@@ -231,8 +233,7 @@ def entry_text(entry, mode, lang="en", overrides=None):
     val = entry.get(lang, "")
     if val:
         return val
-    # Fallback for already-English tokens if not yet filled in
-    return make_marker_text(entry)
+    raise ValueError(f"{eid}: missing {lang!r} translation in mode={mode!r}")
 
 
 def encode_lines(tbl, text, expected_lines=None, eid=""):
@@ -246,33 +247,39 @@ def encode_lines(tbl, text, expected_lines=None, eid=""):
     return bytes(out)
 
 
-def assemble_vwf(orig_rom, rom, writer):
-    """Build font binaries and assemble asm/vwf.asm, recording all changed spans in writer."""
-    for off, exp, label in HOOK_ORIGINALS:
-        got = orig_rom[off:off + len(exp)]
-        assert got == exp, f"{label} @ 0x{off:06X}: expected {exp.hex()}, got {got.hex()}"
-
-    font_dir = ROOT / "build" / "font"
+def write_font_bins(orig_rom, font_dir):
+    """Build VWF font binary assets into font_dir (passed to asar via -I) and return assets dict."""
+    font_dir = Path(font_dir)
     font_dir.mkdir(parents=True, exist_ok=True)
     assets = fontbuild.build_font_assets(orig_rom)
     (font_dir / "vwf_2bpp.bin").write_bytes(assets["vwf_2bpp"])
     (font_dir / "vwf_widths.bin").write_bytes(assets["widths"])
     (font_dir / "vwf_icons.bin").write_bytes(assets["icon_data"])
     (font_dir / "vwf_icon_idx.bin").write_bytes(assets["icon_index"])
+    return assets
 
-    # Assemble onto a scratch copy and diff against pre-asm rom to log every exact span in writer.
-    tmp = ROOT / "build" / "_asar_tmp.sfc"
+
+def assemble_vwf(orig_rom, rom, writer):
+    """Build font binaries and assemble asm/vwf.asm in a temp dir, recording all changed spans in writer."""
+    for off, exp, label in HOOK_ORIGINALS:
+        got = orig_rom[off:off + len(exp)]
+        assert got == exp, f"{label} @ 0x{off:06X}: expected {exp.hex()}, got {got.hex()}"
+
     before = bytes(rom)
-    tmp.write_bytes(before)
-    r = subprocess.run(
-        [str(ASAR_PATH), "--fix-checksum=off", str(ASM_PATH), str(tmp)],
-        capture_output=True, text=True, cwd=str(ROOT),
-    )
-    if r.returncode != 0:
-        tmp.unlink(missing_ok=True)
-        raise RuntimeError(f"asar failed (rc={r.returncode}):\n{r.stdout}\n{r.stderr}")
-    after = tmp.read_bytes()
-    tmp.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(prefix="ow_asar_") as td:
+        td_path = Path(td)
+        font_dir = td_path / "font"
+        assets = write_font_bins(orig_rom, font_dir)
+
+        tmp = td_path / "asar_tmp.sfc"
+        tmp.write_bytes(before)
+        r = subprocess.run(
+            [str(ASAR_PATH), "--fix-checksum=off", f"-I{font_dir}", str(ASM_PATH), str(tmp)],
+            capture_output=True, text=True, cwd=str(ROOT),
+        )
+        if r.returncode != 0:
+            raise RuntimeError(f"asar failed (rc={r.returncode}):\n{r.stdout}\n{r.stderr}")
+        after = tmp.read_bytes()
 
     # Record contiguous changed spans through writer.put()
     i, n = 0, len(after)
@@ -459,37 +466,15 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
     writer.put(fo(0, tbl_addr), new_tbl, f"ui_tbl_{tbl_addr:04X}")
 
 
-def encode_snes4_tile(px64):
-    """Encode 64 palette indices (0..15, 8x8 row-major) into a 32-byte SNES 4bpp planar tile."""
-    out = bytearray(32)
-    for y in range(8):
-        p0 = p1 = p2 = p3 = 0
-        for x in range(8):
-            v = px64[y * 8 + x]
-            if v < 0 or v > 15:
-                raise ValueError(f"4bpp pixel index out of range: {v}")
-            bit = 1 << (7 - x)
-            if v & 1:
-                p0 |= bit
-            if v & 2:
-                p1 |= bit
-            if v & 4:
-                p2 |= bit
-            if v & 8:
-                p3 |= bit
-        out[y * 2] = p0
-        out[y * 2 + 1] = p1
-        out[16 + y * 2] = p2
-        out[16 + y * 2 + 1] = p3
-    return bytes(out)
+encode_snes4_tile = gfx.encode_snes4
 
 
 def plate_tile(n):
     return (n // 2) * 32 + (n % 2) * 6
 
 
-def insert_graphics(orig_rom, writer, gfx_out_dir=GFX_OUT_DIR):
-    """Import all 8 redrawn graphics groups (Phase 6 gfx/out/*) into the ROM via writer."""
+def insert_graphics(orig_rom, writer, gfx_out_dir=GFX_BUILD_DIR):
+    """Import all 8 freshly built redrawn graphics groups from gfx_out_dir into the ROM via writer."""
     gfx_out_dir = Path(gfx_out_dir)
 
     # 1. Recompress all 7 LC_LZ2 graphics blocks into their original slots
@@ -563,8 +548,8 @@ def insert_graphics(orig_rom, writer, gfx_out_dir=GFX_OUT_DIR):
             writer.put(off, row_tiles, f"gfx_plate_{n:02d}_r{tr}")
 
 
-def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=None):
-    """Apply VWF engine + script insertion (+ redrawn graphics in translate mode) to orig_rom (1 MiB)."""
+def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=None, gfx_out_dir=None):
+    """Apply VWF engine + script insertion (+ freshly built redrawn graphics in translate mode) to orig_rom."""
     docs = load_scripts()
     if mode == "auto":
         mode = "translate" if has_translations(docs, lang) else "marker"
@@ -580,7 +565,13 @@ def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=No
     insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides)
     insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides)
     if mode == "translate":
-        insert_graphics(orig_rom, writer)
+        if gfx_out_dir is None:
+            with tempfile.TemporaryDirectory(prefix="ow_gfx_") as td:
+                gfx.build_all(orig_rom, td)
+                insert_graphics(orig_rom, writer, td)
+        else:
+            gfx.build_all(orig_rom, gfx_out_dir)
+            insert_graphics(orig_rom, writer, gfx_out_dir)
 
     if writes_path is not None:
         p = Path(writes_path)

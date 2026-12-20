@@ -60,6 +60,7 @@ def main(argv=None):
             lang=a.lang,
             overrides=parse_overrides(a.override),
             writes_path=WRITES,
+            gfx_out_dir=os.path.join(ROOT, "build", "gfx"),
         )
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

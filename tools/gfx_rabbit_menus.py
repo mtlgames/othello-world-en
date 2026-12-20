@@ -69,11 +69,12 @@ def paint(grid, ink):
         grid[y][x] = 15
 
 
-def main():
-    rom = gfx.ROM.read_bytes()
-    block = gfx.block(BLOCK)
+def build(rom=None, out_dir=None, write_images=False):
+    rom = gfx.ROM.read_bytes() if rom is None else rom
+    out = OUT if out_dir is None else Path(out_dir)
+    block = gfx.block(BLOCK, rom)
     assert len(block) == NTILES * 32
-    tl = [gfx.tiles.decode("snes4", block[i * 32:i * 32 + 32]) for i in range(NTILES)]
+    tl = [gfx.decode_snes4(block[i * 32:i * 32 + 32]) for i in range(NTILES)] if write_images else None
     rows = {k: (jp, en) for k, jp, en, *_ in gfx.read_tsv("rabbit_menus")}
     assert set(rows) == set(LAYOUT), set(rows) ^ set(LAYOUT)
 
@@ -81,14 +82,16 @@ def main():
     for n, a in enumerate(STREAMS):
         o = 0x17 * 0x8000 + a - 0x8000
         x, y, w, h = rom[o:o + 4]
-        ents = struct.unpack(f"<{w * h}H", rom[o + 4:o + 4 + 2 * w * h])
-        jp = [[0] * (w * 8) for _ in range(h * 8)]
-        for i, e in enumerate(ents):
-            t, (r, c) = e & 0x3FF, divmod(i, w)
-            if t < NTILES:
-                for yy in range(8):
-                    for xx in range(8):
-                        jp[r * 8 + yy][c * 8 + xx] = tl[t][yy * 8 + xx]
+        if write_images:
+            ents = struct.unpack(f"<{w * h}H", rom[o + 4:o + 4 + 2 * w * h])
+            jp = [[0] * (w * 8) for _ in range(h * 8)]
+            for i, e in enumerate(ents):
+                t, (r, c) = e & 0x3FF, divmod(i, w)
+                if t < NTILES:
+                    for yy in range(8):
+                        for xx in range(8):
+                            jp[r * 8 + yy][c * 8 + xx] = tl[t][yy * 8 + xx]
+            jp_c.append(jp)
         w = WIDEN.get(n, w)
         en = [[0] * (w * 8) for _ in range(h * 8)]
         ink = set()
@@ -98,7 +101,6 @@ def main():
             en_txt = rows[k][1]
             ink |= vwf_ink(en_txt, ix, iy, sp)
         paint(en, ink)
-        jp_c.append(jp)
         en_c.append(en)
         heads.append(bytes([x, y, w, h]))
         cells.append((w, h, 4 + 2 * w * h))
@@ -106,27 +108,29 @@ def main():
     # cut into tiles, de-duplicate, number from 1
     index, new_tiles, streams = {}, [], []
     for en, head, (w, h, ln) in zip(en_c, heads, cells):
-        out = bytearray(head)
+        stream_out = bytearray(head)
         for r in range(h):
             for c in range(w):
                 px = tuple(en[r * 8 + yy][c * 8 + xx] for yy in range(8) for xx in range(8))
                 if not any(px):
-                    out += struct.pack("<H", 0)
+                    stream_out += struct.pack("<H", 0)
                     continue
                 if px not in index:
                     index[px] = len(new_tiles) + 1
                     new_tiles.append(px)
-                out += struct.pack("<H", index[px])
-        assert len(out) == ln
-        streams.append(bytes(out))
+                stream_out += struct.pack("<H", index[px])
+        assert len(stream_out) == ln
+        streams.append(bytes(stream_out))
     assert len(new_tiles) + 1 <= NTILES, f"{len(new_tiles) + 1} tiles > {NTILES}"
-    tiles_bin = bytes(32) + b"".join(gfx.tiles.encode("snes4", list(p)) for p in new_tiles)
+    tiles_bin = bytes(32) + b"".join(gfx.encode_snes4(p) for p in new_tiles)
     tiles_bin += bytes(NTILES * 32 - len(tiles_bin))
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tiles.bin").write_bytes(tiles_bin)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "tiles.bin").write_bytes(tiles_bin)
     for n, s in enumerate(streams):
-        (OUT / f"stream_{n}.bin").write_bytes(s)
+        (out / f"stream_{n}.bin").write_bytes(s)
+    if not write_images:
+        return len(new_tiles) + 1
 
     def sheet(canvases, path):
         W = sum(len(c[0]) for c in canvases) + 8 * (len(canvases) - 1)
@@ -140,17 +144,17 @@ def main():
         gfx.save(grid, path)
         return grid
 
-    jp_g = sheet(jp_c, OUT / "jp.png")
-    en_g = sheet(en_c, OUT / "en.png")
+    jp_g = sheet(jp_c, out / "jp.png")
+    en_g = sheet(en_c, out / "en.png")
     z = 3
     cmp_ = Image.new("L", (max(len(jp_g[0]), len(en_g[0])) * z, (len(jp_g) * 2 + 4) * z), 90)
     for i, g in enumerate((jp_g, en_g)):
         im = Image.new("L", (len(g[0]), len(g)))
         im.putdata([min(255, v * 17) for r in g for v in r])
         cmp_.paste(im.resize((im.width * z, im.height * z), Image.NEAREST), (0, i * (len(g) + 4) * z))
-    cmp_.save(OUT / "compare.png")
+    cmp_.save(out / "compare.png")
 
-    (OUT / "README.txt").write_text(
+    (out / "README.txt").write_text(
         "rabbit_menus (BG2 text of Rabbit's intro questions)\n"
         "tiles.bin   replaces decompressed block 18_8CCA_call_E3DA (11264 B, 352 tiles); tile 0 blank, English tiles 1..%d, rest 0.\n"
         "stream_N.bin replace the $B6B8 rect streams at $17:8800, 8924, 8A04, 8B0C, 8B50 (file 0x0B8800..). Streams 0, 1, 2, 4:\n"
@@ -166,7 +170,11 @@ def main():
         % len(new_tiles),
         encoding="utf-8",
     )
-    print(len(new_tiles) + 1, "of", NTILES, "tiles used")
+    return len(new_tiles) + 1
+
+
+def main():
+    print(build(write_images=True), "of", NTILES, "tiles used")
 
 
 if __name__ == "__main__":

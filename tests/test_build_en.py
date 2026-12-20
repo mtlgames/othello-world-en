@@ -10,36 +10,176 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import fontbuild  # noqa: E402
 import insert  # noqa: E402
 import rombuild  # noqa: E402
 from skill import SKILL  # noqa: E402
 
 ROM_PATH = ROOT / "rom" / "Othello World (Japan).sfc"
+ROMDIFF_PATH = ROOT / "tools" / "romdiff.py"
 ALLOWED_PATH = ROOT / "tools" / "allowed_ranges.txt"
+
+# Valid non-JP English byte codes in tbl/en.tbl (rejects 3B..50, 75, 76, 79, 7A, 7E, 7F, 81..E5, E9..F8, FA..FF).
+VALID_EN_BYTES = (
+    set(range(0x01, 0x3B))
+    | set(range(0x51, 0x75))
+    | {0x77, 0x78, 0x7B, 0x7C, 0x7D, 0x80, 0xE6, 0xE7, 0xE8, 0xF9}
+)
+
+
+def _parse_single_byte_tbl(path):
+    mapping = {}
+    for line in Path(path).read_text(encoding="utf-8-sig").splitlines():
+        if "=" not in line or line.startswith(("#", ";", "/", "*")):
+            continue
+        hx, ch = line.split("=", 1)
+        mapping[int(hx.strip(), 16)] = ch
+    return mapping
+
+
+def write_audit_tbl(path):
+    """Combined audit table: VALID_EN_BYTES keep en.tbl non-JP values; remaining bytes retain jp.tbl JP glyphs."""
+    en_map = _parse_single_byte_tbl(ROOT / "tbl" / "en.tbl")
+    jp_map = _parse_single_byte_tbl(ROOT / "tbl" / "jp.tbl")
+    lines = ["00={end}"]
+    for b in range(1, 0x100):
+        if b in VALID_EN_BYTES:
+            assert b in en_map, f"VALID_EN_BYTES code 0x{b:02X} missing from tbl/en.tbl"
+            lines.append(f"{b:02X}={en_map[b]}")
+        elif b in jp_map:
+            lines.append(f"{b:02X}={jp_map[b]}")
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def collect_and_validate_live_lines(orig, rom, mode="translate"):
+    """Walk every live NUL-terminated line from built ROM pointers & continuations; assert valid non-JP EN bytes."""
+    docs = insert.load_scripts()
+    slots = []
+
+    def check_line(label, start_fo, end_fo):
+        raw = rom[start_fo:end_fo]
+        bad = [b for b in raw if b not in VALID_EN_BYTES]
+        assert not bad, f"{label} @ 0x{start_fo:06X}: invalid/JP byte(s) {[f'{b:02X}' for b in bad]}"
+
+    # 1. All 6 worlds of match dialogue (both NUL-terminated lines of every live slot)
+    opp_counts = {0: 1, 1: 5, 2: 5, 3: 5, 4: 5, 5: 1}
+    unique_match_targets = set()
+    for w in range(6):
+        off = insert.fo(0x1C, 0x8000 + w * 3)
+        addr = rom[off] | (rom[off + 1] << 8)
+        bank = rom[off + 2]
+        assert bank == insert.WORLD_BANKS[w] and addr == 0x8000
+        for o in range(opp_counts[w]):
+            for c in range(12):
+                l2_off = insert.fo(bank, addr + o * 24 + c * 2)
+                cat_addr = rom[l2_off] | (rom[l2_off + 1] << 8)
+                assert 0x8000 <= cat_addr <= 0xFFFF
+                cat_fo = insert.fo(bank, cat_addr)
+                cnt = rom[cat_fo]
+                assert cnt > 0
+                for v in range(cnt):
+                    vslot = cat_fo + 1 + v * 2
+                    target = rom[vslot] | (rom[vslot + 1] << 8)
+                    assert 0x8000 <= target <= 0xFFFF
+                    unique_match_targets.add((bank, target))
+                    l1_fo = insert.fo(bank, target)
+                    nul1 = rom.index(0, l1_fo)
+                    check_line(f"match w{w}o{o}c{c}v{v} L1", l1_fo, nul1)
+                    slots.append(f"{vslot:X} {l1_fo:X}")
+                    l2_fo = nul1 + 1
+                    nul2 = rom.index(0, l2_fo)
+                    check_line(f"match w{w}o{o}c{c}v{v} L2", l2_fo, nul2)
+                    slots.append(f"{vslot:X} {l2_fo:X}")
+    assert len(unique_match_targets) == len(docs["bank1c_match.json"]["entries"])
+
+    # 2. All 20 opponent intros (every NUL-terminated line up to \0\0)
+    intros = sorted(docs["bank1c_intros.json"]["entries"], key=lambda e: e["intro"])
+    intro_lines = 0
+    for i, entry in enumerate(intros):
+        soff = insert.fo(0, 0xC476 + i * 3)
+        target = rom[soff] | (rom[soff + 1] << 8)
+        bank = rom[soff + 2]
+        assert bank == insert.INTRO_BANK and 0x8000 <= target <= 0xFFFF
+        pos = insert.fo(bank, target)
+        n_lines = 0
+        while rom[pos] != 0x00:
+            nul = rom.index(0, pos)
+            check_line(f"intro {i} L{n_lines + 1}", pos, nul)
+            slots.append(f"{soff:X} {pos:X}")
+            pos = nul + 1
+            n_lines += 1
+        exp_lines = entry["lines"] if mode == "marker" else len(entry["en"].split("\n"))
+        assert n_lines == exp_lines, f"intro {i}: read {n_lines} lines != {exp_lines}"
+        intro_lines += n_lines
+    exp_total = sum(e["lines"] if mode == "marker" else len(e["en"].split("\n")) for e in intros)
+    assert intro_lines == exp_total
+
+    # 3. Default player name in-place at $00:828E
+    name_fo = insert.fo(0, 0x828E)
+    name_nul = rom.index(0, name_fo, name_fo + 4)
+    assert name_nul > name_fo
+    check_line("ui_00_828E", name_fo, name_nul)
+    slots.append(f"{name_fo:X} {name_fo:X}")
+
+    # 4. All 100 Bank $28 UI strings (31 direct sites + 16 table entries + 53 sequential continuations)
+    for bank_pc, _, _ in insert.UI_TABLE_BANKS:
+        boff = insert.fo(0, bank_pc)
+        assert rom[boff:boff + 4] == bytes([0xA9, insert.UI_BANK, 0x85, 0xC7])
+
+    roots = {}  # orig 16-bit ptr -> (slot_fo, built_target_addr)
+    for pc, orig_ptr in insert.UI_DIRECT_SITES:
+        off = insert.fo(0, pc)
+        assert rom[off + 8] == 0xA9 and rom[off + 9] == insert.UI_BANK
+        target = rom[off + 1] | (rom[off + 5] << 8)
+        assert 0x8000 <= target <= 0xFFFF
+        roots[orig_ptr] = (off, target)
+    for tbl_addr, cnt in ((0xFB08, 5), (0xFB4D, 5), (0xDE83, 6)):
+        for i in range(cnt):
+            soff = insert.fo(0, tbl_addr + i * 2)
+            orig_ptr = orig[soff] | (orig[soff + 1] << 8)
+            target = rom[soff] | (rom[soff + 1] << 8)
+            assert 0x8000 <= target <= 0xFFFF
+            roots[orig_ptr] = (soff, target)
+
+    ui_entries = [e for e in docs["bank00_ui.json"]["entries"] if e["id"] != "ui_00_828E"]
+    assert len(ui_entries) == 100
+    cursor = 0x8000
+    last_slot = None
+    bank28_base = insert.fo(insert.UI_BANK, 0x8000)
+    for e in ui_entries:
+        _, orig_ptr = insert.parse_addr(e["ptr"])
+        if orig_ptr in roots:
+            last_slot, target = roots[orig_ptr]
+            assert target == cursor, f"{e['id']}: pointer 28:{target:04X} != sequential cursor 28:{cursor:04X}"
+        else:
+            assert last_slot is not None, f"{e['id']}: sequential UI string has no preceding root"
+            target = cursor
+        skip = 2 if e["kind"] == "xy_cstr" else 0
+        text_fo = insert.fo(insert.UI_BANK, target + skip)
+        nul = rom.index(0, text_fo)
+        check_line(e["id"], text_fo, nul)
+        slots.append(f"{last_slot:X} {text_fo:X}")
+        cursor = 0x8000 + (nul + 1 - bank28_base)
+
+    return slots
 
 
 @pytest.fixture(scope="module")
 def built_en(tmp_path_factory):
-    """Build a fresh translated EN ROM into a temp dir (never relies on stale build/)."""
+    """Build a fresh translated EN ROM into a temp dir (never relies on stale build/ or gfx/out/*.bin)."""
     d = tmp_path_factory.mktemp("en_build")
     orig = ROM_PATH.read_bytes()
     writes = d / "writes.txt"
-    rom, mode = insert.apply_patch(orig, mode="translate", lang="en", writes_path=writes)
+    gfx_dir = d / "gfx"
+    rom, mode = insert.apply_patch(orig, mode="translate", lang="en", writes_path=writes, gfx_out_dir=gfx_dir)
     out = d / "othello_world_en.sfc"
     out.write_bytes(rom)
-    return orig, rom, out, writes, mode
+    return orig, rom, out, writes, mode, gfx_dir
 
 
 def _derive_asm_ranges(tmp_path):
-    """Assemble asm/vwf.asm onto all-00 and all-FF 2 MiB images to find every byte ASM touches."""
-    font_dir = ROOT / "build" / "font"
-    font_dir.mkdir(parents=True, exist_ok=True)
-    assets = fontbuild.build_font_assets(ROM_PATH.read_bytes())
-    (font_dir / "vwf_2bpp.bin").write_bytes(assets["vwf_2bpp"])
-    (font_dir / "vwf_widths.bin").write_bytes(assets["widths"])
-    (font_dir / "vwf_icons.bin").write_bytes(assets["icon_data"])
-    (font_dir / "vwf_icon_idx.bin").write_bytes(assets["icon_index"])
+    """Assemble asm/vwf.asm onto all-00 and all-FF 2 MiB images in tmp_path to find every byte ASM touches."""
+    font_dir = tmp_path / "font"
+    insert.write_font_bins(ROM_PATH.read_bytes(), font_dir)
 
     touched = bytearray(insert.EXP_SIZE)
     for fill in (0x00, 0xFF):
@@ -47,7 +187,10 @@ def _derive_asm_ranges(tmp_path):
         base = bytes([fill]) * insert.EXP_SIZE
         img.write_bytes(base)
         r = subprocess.run(
-            [str(insert.ASAR_PATH), "--fix-checksum=off", "--no-title-check", str(insert.ASM_PATH), str(img)],
+            [
+                str(insert.ASAR_PATH), "--fix-checksum=off", "--no-title-check",
+                f"-I{font_dir}", str(insert.ASM_PATH), str(img),
+            ],
             capture_output=True, text=True, cwd=str(ROOT),
         )
         assert r.returncode == 0, f"asar failed on {fill:02x} image:\n{r.stdout}\n{r.stderr}"
@@ -80,7 +223,7 @@ def _load_allowed_ranges():
 
 
 def test_romdiff_writes_and_allowed_ranges(built_en, tmp_path):
-    orig, rom, out, writes, mode = built_en
+    orig, rom, out, writes, mode, _ = built_en
     assert mode == "translate"
     assert len(rom) == insert.EXP_SIZE
     assert rom[0x7FD7] == 0x0B
@@ -88,7 +231,7 @@ def test_romdiff_writes_and_allowed_ranges(built_en, tmp_path):
     # 1. Exact write-log check: every changed byte has an expected original, no overlaps/overwrites
     r1 = subprocess.run(
         [
-            sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts" / "romdiff.py"),
+            sys.executable, "-X", "utf8", str(ROMDIFF_PATH),
             str(ROM_PATH), str(out), "--writes", str(writes),
         ],
         capture_output=True, text=True, cwd=str(ROOT),
@@ -99,7 +242,7 @@ def test_romdiff_writes_and_allowed_ranges(built_en, tmp_path):
     allowed = _load_allowed_ranges() + _derive_asm_ranges(tmp_path)
     r2 = subprocess.run(
         [
-            sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts" / "romdiff.py"),
+            sys.executable, "-X", "utf8", str(ROMDIFF_PATH),
             str(ROM_PATH), str(out), *allowed,
         ],
         capture_output=True, text=True, cwd=str(ROOT),
@@ -166,7 +309,7 @@ def test_bank00_hooks_do_not_swallow_branch_targets():
 
 def test_no_stale_sta_c7_text_readers_left_in_bank00(built_en):
     """Every STA $C7 (85 C7) in Bank $00 must be a known, handled text-bank write."""
-    _, rom, _, _, _ = built_en
+    _, rom, _, _, _, _ = built_en
     bank00 = rom[:0x8000]
     found = []
     for off in range(len(bank00) - 1):
@@ -187,15 +330,15 @@ def test_no_stale_sta_c7_text_readers_left_in_bank00(built_en):
 
 
 def test_all_93_compressed_blocks_valid_and_graphics_imported(built_en):
-    """All 7 redrawn LC_LZ2 blocks decompress to exact gfx/out/*/tiles.bin; all other 86 blocks untouched."""
-    orig, rom, _, _, _ = built_en
+    """All 7 redrawn LC_LZ2 blocks decompress to freshly built tiles.bin; all other 86 blocks untouched."""
+    orig, rom, _, _, _, gfx_dir = built_en
     redrawn = {bid: grp for grp, bid in insert.GFX_LZ2_BLOCKS}
     assert len(redrawn) == 7
 
     for blk in rombuild.BLOCKS:
         if blk.id in redrawn:
             grp = redrawn[blk.id]
-            want = (ROOT / "gfx" / "out" / grp / "tiles.bin").read_bytes()
+            want = (gfx_dir / grp / "tiles.bin").read_bytes()
             want_padded = want + bytes(blk.ulen - len(want))
             got = rombuild.decode_block(rom, blk, strict=False)
             assert got == want_padded, f"{grp} ({blk.id}): decompressed block mismatch"
@@ -207,12 +350,12 @@ def test_all_93_compressed_blocks_valid_and_graphics_imported(built_en):
 
     # Verify all 4 raw BG tilemaps
     for grp, off, exp_len in insert.GFX_RAW_MAPS:
-        want = (ROOT / "gfx" / "out" / grp / "map.bin").read_bytes()
+        want = (gfx_dir / grp / "map.bin").read_bytes()
         assert len(want) == exp_len
         assert rom[off:off + exp_len] == want
 
     # Verify all 5 rabbit menu streams (4 in-place + stream 3 relocated to Bank $29 + loader patched)
-    rm_dir = ROOT / "gfx" / "out" / "rabbit_menus"
+    rm_dir = gfx_dir / "rabbit_menus"
     for n, off, exp_len in insert.RABBIT_INPLACE_STREAMS:
         want = (rm_dir / f"stream_{n}.bin").read_bytes()
         assert rom[off:off + exp_len] == want
@@ -223,7 +366,7 @@ def test_all_93_compressed_blocks_valid_and_graphics_imported(built_en):
     assert rom[ldr:ldr + 6] == bytes([0xA2, 0x00, 0xA0, 0x80, 0xA9, insert.GFX_BANK])
 
     # Verify all 24 raw 4bpp nameplates written & untouched cols 12..15 remain identical to original
-    plates_dir = ROOT / "gfx" / "out" / "plates"
+    plates_dir = gfx_dir / "plates"
     for n in range(insert.PLATE_COUNT):
         im = Image.open(plates_dir / f"{n:02d}_en.png")
         px = list(im.getdata())
@@ -240,60 +383,42 @@ def test_all_93_compressed_blocks_valid_and_graphics_imported(built_en):
 
 
 def test_keyboard_default_english_and_zero_jp_left_in_translated_rom(built_en, tmp_path):
-    """Keyboard defaults to page 2 ($D7=2) and jp_left.py finds 0 Japanese across all live pointer slots."""
-    _, rom, out, _, _ = built_en
+    """Keyboard defaults to page 2 ($D7=2), every live line holds valid non-JP EN bytes, and jp_left finds 0 hits."""
+    orig, rom, out, _, _, _ = built_en
     # Keyboard page default hook at $00:DBC2 -> LDA #$02; STA $D7; NOP; NOP
     assert rom[insert.fo(0, 0xDBC2):insert.fo(0, 0xDBC8)] == bytes([0xA9, 0x02, 0x85, 0xD7, 0xEA, 0xEA])
 
-    slots = []
-    opp_counts = {0: 1, 1: 5, 2: 5, 3: 5, 4: 5, 5: 1}
-    for w in range(6):
-        off = insert.fo(0x1C, 0x8000 + w * 3)
-        addr = rom[off] | (rom[off + 1] << 8)
-        bank = rom[off + 2]
-        assert bank == insert.WORLD_BANKS[w] and addr == 0x8000
-        for o in range(opp_counts[w]):
-            for c in range(12):
-                l2_off = insert.fo(bank, addr + o * 24 + c * 2)
-                cat_addr = rom[l2_off] | (rom[l2_off + 1] << 8)
-                cat_fo = insert.fo(bank, cat_addr)
-                cnt = rom[cat_fo]
-                for v in range(cnt):
-                    vslot = cat_fo + 1 + v * 2
-                    target = rom[vslot] | (rom[vslot + 1] << 8)
-                    slots.append(f"{vslot:X} {insert.fo(bank, target):X}")
-
-    for i in range(20):
-        soff = insert.fo(0, 0xC476 + i * 3)
-        target = rom[soff] | (rom[soff + 1] << 8)
-        bank = rom[soff + 2]
-        assert bank == insert.INTRO_BANK
-        slots.append(f"{soff:X} {insert.fo(bank, target):X}")
-
-    for tbl_addr, cnt in ((0xFB08, 5), (0xFB4D, 5), (0xDE83, 6)):
-        for i in range(cnt):
-            soff = insert.fo(0, tbl_addr + i * 2)
-            target = rom[soff] | (rom[soff + 1] << 8)
-            skip = 2 if tbl_addr in (0xFB08, 0xFB4D) else 0
-            slots.append(f"{soff:X} {insert.fo(insert.UI_BANK, target + skip):X}")
-
-    # Also include all 31 direct UI load sites in Bank $00
-    docs = insert.load_scripts()
-    ui_by_orig_ptr = {insert.parse_addr(e["ptr"])[1]: e for e in docs["bank00_ui.json"]["entries"]}
-    for pc, orig_ptr in insert.UI_DIRECT_SITES:
-        off = insert.fo(0, pc)
-        target = rom[off + 1] | (rom[off + 5] << 8)
-        skip = 2 if ui_by_orig_ptr[orig_ptr]["kind"] == "xy_cstr" else 0
-        slots.append(f"{off:X} {insert.fo(insert.UI_BANK, target + skip):X}")
-
+    slots = collect_and_validate_live_lines(orig, rom, mode="translate")
+    audit_tbl = tmp_path / "audit_jp_en.tbl"
+    write_audit_tbl(audit_tbl)
     slots_file = tmp_path / "en_slots.txt"
     slots_file.write_text("\n".join(slots) + "\n", encoding="utf-8", newline="\n")
     r = subprocess.run(
         [
             sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts" / "jp_left.py"),
-            str(out), "--tbl", str(ROOT / "tbl" / "en.tbl"),
-            "--slots", str(slots_file), "--min", "2", "--kanji-runs",
+            str(out), "--tbl", str(audit_tbl),
+            "--slots", str(slots_file), "--min", "1", "--kanji-runs",
         ],
         capture_output=True, text=True, cwd=str(ROOT),
     )
     assert r.returncode == 0, f"jp_left found Japanese in translated EN ROM:\n{r.stdout}\n{r.stderr}"
+
+    # Non-vacuous check: injecting a single katakana byte (0x81 = 'ア') into a live line must make jp_left fail
+    poison = bytearray(rom)
+    poison[insert.fo(0, 0x828E)] = 0x81
+    poison_rom = tmp_path / "poison_jp.sfc"
+    poison_rom.write_bytes(poison)
+    r_bad = subprocess.run(
+        [
+            sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts" / "jp_left.py"),
+            str(poison_rom), "--tbl", str(audit_tbl),
+            "--slots", str(slots_file), "--min", "1", "--kanji-runs",
+        ],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    assert r_bad.returncode == 1, "audit jp_left check failed to catch an injected Japanese byte!"
+
+
+def test_entry_text_rejects_empty_translation_in_translate_mode():
+    with pytest.raises(ValueError, match="missing 'en' translation"):
+        insert.entry_text({"id": "test_empty", "jp": "あ", "en": "", "box": "match_status"}, mode="translate")

@@ -41,14 +41,15 @@ def hexrows(rows):
     return [int(c, 16) if c != "." else 0 for r in rows for c in r]
 
 
-def main():
-    rom = gfx.ROM.read_bytes()
-    src = gfx.block(BLOCK)
+def build(rom=None, out_dir=None, write_images=False):
+    rom = gfx.ROM.read_bytes() if rom is None else rom
+    out = OUT if out_dir is None else Path(out_dir)
+    src = gfx.block(BLOCK, rom)
     blk = bytearray(src)
     assert len(blk) == NT * 32
     ents = list(struct.unpack(f"<{ROWS * COLS}H", rom[MAP_AT:MAP_AT + ROWS * COLS * 2]))
     jp_ents = list(ents)
-    tl = [gfx.tiles.decode("snes4", bytes(blk[i * 32:i * 32 + 32])) for i in range(NT)]
+    tl = [gfx.decode_snes4(bytes(blk[i * 32:i * 32 + 32])) for i in range(NT)]
 
     # letters from the headers: letter -> map entry
     letter = {}
@@ -72,7 +73,7 @@ def main():
 
     def new_tile(px):
         t = free.pop(0)
-        blk[t * 32:t * 32 + 32] = gfx.tiles.encode("snes4", px)
+        blk[t * 32:t * 32 + 32] = gfx.encode_snes4(px)
         tl[t] = list(px)
         return t | base_attr
 
@@ -124,9 +125,11 @@ def main():
     for t in jp_tiles - still - {0}:
         blk[t * 32:t * 32 + 32] = bytes(32)
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tiles.bin").write_bytes(bytes(blk))
-    (OUT / "map.bin").write_bytes(struct.pack(f"<{ROWS * COLS}H", *ents))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "tiles.bin").write_bytes(bytes(blk))
+    (out / "map.bin").write_bytes(struct.pack(f"<{ROWS * COLS}H", *ents))
+    if not write_images:
+        return len(names), len(free)
 
     pal = rom[PAL_AT:PAL_AT + 512]
     def col_of(p, i):
@@ -134,7 +137,7 @@ def main():
         return ((w & 31) << 3, (w >> 5 & 31) << 3, (w >> 10 & 31) << 3)
 
     def render(emap, tiles):
-        dec = [gfx.tiles.decode("snes4", bytes(tiles[i * 32:i * 32 + 32])) for i in range(NT)]
+        dec = [gfx.decode_snes4(bytes(tiles[i * 32:i * 32 + 32])) for i in range(NT)]
         im = Image.new("RGB", ((COLS - 8) * 8, ROWS * 8), (8, 24, 32))
         for rr in range(ROWS):
             for c in range(8, COLS):
@@ -149,15 +152,15 @@ def main():
 
     jp_im = render(jp_ents, src)
     en_im = render(ents, bytes(blk))
-    jp_im.save(OUT / "jp.png")
-    en_im.save(OUT / "en.png")
+    jp_im.save(out / "jp.png")
+    en_im.save(out / "en.png")
     z = 2
     cmp_ = Image.new("RGB", ((jp_im.width * 2 + 8) * z, jp_im.height * z), (60, 0, 0))
     cmp_.paste(jp_im.resize((jp_im.width * z, jp_im.height * z), Image.NEAREST), (0, 0))
     cmp_.paste(en_im.resize((en_im.width * z, en_im.height * z), Image.NEAREST), ((jp_im.width + 8) * z, 0))
-    cmp_.save(OUT / "compare.png")
+    cmp_.save(out / "compare.png")
 
-    (OUT / "README.txt").write_text(
+    (out / "README.txt").write_text(
         "credits: ending staff credits (BG2).\n"
         "tiles.bin  replaces decompressed block 01_ADB8_call_D404 (14336 B, same length): %d new letter tiles (B Y F J W Z) in tile "
         "slots that nothing referenced, JP name kanji tiles blanked.\n"
@@ -168,7 +171,12 @@ def main():
         "Row, start column, length: %s\n" % (6, pairs),
         encoding="utf-8",
     )
-    print(len(names), "names; free tiles left", len(free))
+    return len(names), len(free)
+
+
+def main():
+    n_names, n_free = build(write_images=True)
+    print(n_names, "names; free tiles left", n_free)
 
 
 if __name__ == "__main__":
