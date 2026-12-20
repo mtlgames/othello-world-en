@@ -1991,7 +1991,7 @@
     "1C:9D0B"
    ],
    "jp": "コオロギの いうことは\nよくきいた方がいいよ",
-   "en": "Ya oughta listen to\nwhat the Cricket says!",
+   "en": "You'd better listen to\nwhat the Cricket says!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -2288,7 +2288,7 @@
     "1C:9D22"
    ],
    "jp": "ああ 僕はなんて\nばかだったんだろうか!",
-   "en": "Oh, what a fool\nI've been!",
+   "en": "Gee, what a dummy\nI've been!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -2315,7 +2315,7 @@
     "1C:9D24"
    ],
    "jp": "コドモには フツウ\nてを ぬくもんだぜ!",
-   "en": "Ya should always go\neasy on kids!",
+   "en": "Hey, you're supposed to\ngo easy on kids!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -2585,7 +2585,7 @@
     "1C:9D3C"
    ],
    "jp": "さて どう りょうり\nしたもんだろう?",
-   "en": "Now, how should I\nhandle this?",
+   "en": "Now, how do I\nhandle this one?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -3017,7 +3017,7 @@
     "1C:9D61"
    ],
    "jp": "しかし それにしても\nすばらしい せめ方だね",
-   "en": "But still, that's a\nsplendid attack.",
+   "en": "Still, that's a real\nslick attack, y'know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -5501,7 +5501,7 @@
     "1C:9E2E"
    ],
    "jp": "こまった こまった{tear}\n",
-   "en": "Oh dear, oh dear!{tear}\n",
+   "en": "Uh-oh, uh-oh!{tear}\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -7067,7 +7067,7 @@
     "1C:9EAE"
    ],
    "jp": "そうねえ そうよねえ\n",
-   "en": "Let's see... yes, yes.\n",
+   "en": "Hmm, yeah... yeah!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -8822,7 +8822,7 @@
     "1C:9F40"
    ],
    "jp": "そこはだめなんですって\nやりなおしてね",
-   "en": "They say you can't go\nthere. Try again, dear.",
+   "en": "Oh, you can't go there!\nPlease try again, dear.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -11036,7 +11036,7 @@
     "1C:B847"
    ],
    "jp": "ここからがタコのうでの\nみせどころサ",
-   "en": "Now's when this octopus\nshows his stuff!",
+   "en": "Now this octopus's eight\narms get to shine, y'know!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp1",
@@ -11279,7 +11279,7 @@
     "1C:B85A"
    ],
    "jp": "ウウウ どうしよう{tear}\n",
-   "en": "Ooh, what do I do?{tear}\n",
+   "en": "Ugh, what do I do?{tear}\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp1",
@@ -14546,7 +14546,7 @@
     "1C:B968"
    ],
    "jp": "ほらねそうなったでしょ\n",
-   "en": "See? I told you so.\n",
+   "en": "There, you see?\nJust as I thought.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp3",
@@ -16382,7 +16382,7 @@
     "1C:D156"
    ],
    "jp": "なつかぜには\n   きをつけるのだぞ",
-   "en": "Watch out for\nsummer colds, huh?",
+   "en": "Better watch out for\nsummer colds, y'hear!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -18110,7 +18110,7 @@
     "1C:D1E3"
    ],
    "jp": "まあ そうおくの?\n  じゃあ 私はこうね",
-   "en": "Oh, you go there?\nThen I'll go here.",
+   "en": "Oh my, playing there?\nThen I'll go here♪",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18191,7 +18191,7 @@
     "1C:D1E9"
    ],
    "jp": "私のハネは\nシルクで できているの",
-   "en": "My wings are\nmade of silk.",
+   "en": "My wings are made\nof silk, you know♪",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18326,7 +18326,7 @@
     "1C:D1F3"
    ],
    "jp": "ようせいは ミミが\n     よくきくのよ",
-   "en": "Fairies have\nreally good ears.",
+   "en": "Fairies have super\ngood ears, you know♪",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18353,7 +18353,7 @@
     "1C:D1F5"
    ],
    "jp": "ようせいは ムシの\n ことばが わかるのよ",
-   "en": "Fairies understand\nwhat bugs say.",
+   "en": "Fairies know what\nbugs say, sweetie♪",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18434,7 +18434,7 @@
     "1C:D1FC"
    ],
    "jp": "なかなかやるわね{tear}\n やらなくてもいいのに",
-   "en": "Ooh, you're good{tear}\nYou needn't try so hard.",
+   "en": "Ooh, you're good{tear}\nDon't try so hard, OK?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -31125,7 +31125,7 @@
     "1C:F356"
    ],
    "jp": "そんなことでは 私に\nかたせるようなものだ",
-   "en": "Like that, you're all\nbut handing me the win.",
+   "en": "Such play all but hands\nme the victory, you see.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -32158,7 +32158,7 @@
     "1C:F364"
    ],
    "jp": "私は パスですが\nうかれては いかんぞ",
-   "en": "I pass, but don't\nget carried away.",
+   "en": "I pass, yet do not get\ncarried away, my child.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -32536,7 +32536,7 @@
     "1C:F384"
    ],
    "jp": "しょうりが\nめに みえているのかい",
-   "en": "Can you see\nyour victory?",
+   "en": "Is victory already\nbefore your eyes?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -32563,7 +32563,7 @@
     "1C:F387"
    ],
    "jp": "ずいぶんとあわててるな\nそこには おけんぞ",
-   "en": "You're in quite a rush.\nYou can't play there.",
+   "en": "No need for such haste.\nYou cannot play there.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",

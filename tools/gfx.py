@@ -157,8 +157,34 @@ def plates(rom):
 
 GROUPS = {"plates": plates}
 
+# docs/re/graphics.md survey row -> its redraw group (None: kept, with the reason in docs/decisions.md D10)
+SURVEY = {1: "title_subtitle", 2: "crawl_opening", 3: "rabbit_menus", 4: None, 5: "realm_labels", 6: "plates",
+          7: "crawl_sanctuary", 8: "crawl_ending", 9: "credits"}
+
+
+def check():
+    """Every survey row has its translations (no empty en) and English images; exit 1 otherwise."""
+    bad = []
+    for row, g in SURVEY.items():
+        if g is None:
+            continue
+        tsv, out = ROOT / "gfx" / f"{g}.tsv", OUT / g
+        if not tsv.exists():
+            bad.append(f"row {row} {g}: no {tsv.name}")
+            continue
+        head, *rows = [r.split("\t") for r in tsv.read_text(encoding="utf-8").splitlines() if r.strip()]
+        col = head.index("en")
+        bad += [f"row {row} {g}: {r[0]} has no English (write (removed) if meant)" for r in rows
+                if len(r) <= col or not r[col].strip()]
+        if not list(out.glob("*en*.png")):
+            bad.append(f"row {row} {g}: no English image in {out}")
+    print("\n".join(bad) or f"gfx: {len(SURVEY)} survey rows ok")
+    return 1 if bad else 0
+
 
 def main(argv):
+    if argv == ["check"]:
+        sys.exit(check())
     rom = ROM.read_bytes()
     for g in argv or GROUPS:
         print(f"{g}: {GROUPS[g](rom)} images")

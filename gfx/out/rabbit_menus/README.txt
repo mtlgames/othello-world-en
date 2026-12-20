@@ -1,5 +1,5 @@
 rabbit_menus (BG2 text of Rabbit's intro questions)
-tiles.bin   replaces decompressed block 18_8CCA_call_E3DA (11264 B, 352 tiles); tile 0 blank, English tiles 1..243, rest 0.
+tiles.bin   replaces decompressed block 18_8CCA_call_E3DA (11264 B, 352 tiles); tile 0 blank, English tiles 1..242, rest 0.
 stream_N.bin replace the $B6B8 rect streams at $17:8800, 8924, 8A04, 8B0C, 8B50 (file 0x0B8800..), same address, same
   length (292, 224, 264, 68, 340 B), same x,y,W,H header: only the tile numbers changed (tiles are de-duplicated, so the
   Japanese numbering no longer applies).
