@@ -1,0 +1,4 @@
+# cold boot to the title menu
+1200 -
+4 start
+300 -

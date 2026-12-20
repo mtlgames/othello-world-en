@@ -1,2 +1,2 @@
 # SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+238f54922a4856c95c68d8a79e427114ba079624  rom/Othello World (Japan).sfc
