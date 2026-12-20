@@ -1,0 +1,25 @@
+key	jp	en	notes
+q1.1	わたしといっしょに	Will you come	stream 0 (x19 y7), Rabbit's question
+q1.2	オセロワールドへ	with me to	-
+q1.3	行きますか？	Othello World?	-
+q1.yes	はい	Yes	-
+q1.please	ぜひ	Gladly!	enthusiastic yes
+col.1	黒にしますか？	Play Black?	stream 1
+col.2	白にしますか？	Play White?	-
+col.black	黒(先攻)	BLACK|(FIRST)	"|" = two-line caps; "Black (first)" is 63 px, the cell is 54 px wide (rect width cannot change)
+col.white	白(後攻)	WHITE|(SECOND)	same
+lim.1	タイムリミットは	Play with a	stream 2
+lim.2	設定しますか？	time limit?	-
+lim.yes	はい	Yes	-
+lim.no	いいえ	No	-
+lim.help	解説	Explain	opens the help text (stream 4)
+min.5	5分	5 min	stream 3
+min.10	10分	10 min	-
+min.20	20分	20 min	-
+help.1	持ち時間は	Choose a time	stream 4
+help.2	5、10、20分の	limit: 5, 10 or	-
+help.3	中から選択します	20 minutes.	-
+help.4	持ち時間が	If your time	-
+help.5	なくなると	runs out, you	-
+help.6	その時点で	lose right then.	-
+help.7	負けとなります		unused: English fits in 6 lines
