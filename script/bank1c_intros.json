@@ -18,7 +18,7 @@
     "00:C476"
    ],
    "jp": "僕はきでできた\nにんぎょう\nなのさ!\nはやく 人間の\nコドモに\nなりたいなあ!\nたくさん\nべんきょうして\nいいコトすれば\n人間に\nなれるかも\nしれないんだ\nだから\n僕\nがんばるんだ!",
-   "en": "Gee, I'm a\npuppet made\nof wood!\nI wanna be a\nreal boy\nreal soon!\nIf I study\nhard and do\ngood things,\nmaybe I can\nbecome human!\nThat's why\nI'm gonna\ntry my\nvery best!",
+   "en": "Hi! I'm a\npuppet made\nof wood!\nGee, I wish I\ncould be a\nreal boy soon!\nIf I study\nhard and do\ngood things,\nmaybe I can\nbecome human\none day!\nThat's why\nI'm gonna try\nmy very best!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world1_opp0",
@@ -84,7 +84,7 @@
     "00:C47F"
    ],
    "jp": "私は いつも\nあかいずきんを\nかぶっているの\nだから\n「あかずきん」\nっていうのよ!\nこれから\nおばあさんちへ\nとどけものなの\nおかあさんには\nよりみちは\nいけませんって\nいつも\nいわれてるけど\nあなたの\nオセロの\nあいてなら\nほんのすこし\nしてあげても\nいいわよ\nどうする?\n私と オセロ\nやってく?\nやってかない?",
-   "en": "I always wear\na red hood,\nyou know!\nSo everyone\ncalls me\n\"Little Red\nRiding Hood\"!\nRight now I'm\ntaking a gift\nto Grandma's.\nMommy always\ntells me not\nto dawdle on\nthe way, but\nI guess I can\nplay Othello\nwith you for\na little bit.\nSo what do\nyou say? Want\nto play or not?",
+   "en": "I always wear\na red hood,\nyou know!\nSo they call\nme \"Little Red\nRiding Hood\"!\nI'm on my way\nto bring things\nto Grandma's.\nMommy says\nnot to dawdle\non the way,\nbut I can play\nOthello with\nyou for a bit!\nWhat do you\nsay? Wanna\nplay or not?",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world1_opp3",
@@ -106,7 +106,7 @@
     "00:C482"
    ],
    "jp": "私はシンデレラ\nおんなの子の\nあこがれよ\n私と オセロを\nすれば きっと\nあなたにも \nしあわせが\nやってくるわよ\nほんとうよ\nそれに ゆめも\nかなうように\nなるはずよ!\nいつもこころで\nいのっていれば\nおもいはきっと\nつうじるものよ\nやくそくして\nあげるわ",
-   "en": "I'm Cinderella,\nevery little\ngirl's dream.\nPlay Othello\nwith me, and\nhappiness\nwill surely\nfind you too.\nReally!\nAnd all your\ndreams will\ncome true, too!\nIf you always\npray in your\nheart, dear,\nyour wish will\nbe granted.\nI promise!",
+   "en": "I'm Cinderella,\nevery little\ngirl's dream.\nPlay Othello\nwith me, and\nhappiness\nwill surely\ncome to you,\ntoo. Really!\nAnd your\ndreams will\ncome true!\nIf you always\npray in your\nheart, dear,\nyour hopes\nwill be heard.\nI promise!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world1_opp4",
@@ -150,7 +150,7 @@
     "00:C488"
    ],
    "jp": "俺のしんちょう\nは 8メートル\nちょっとだよ\nでも きは\nちいさいんだ\n \nなのに せかい\nじゅうの 海で\nおこっている\nナゾのじけんは\nみんな 俺たち\nのせいだって\nいわれてるけど\nふまんだなあ\n \nほんとは人間と\nともだちに\nなりたいのに!",
-   "en": "My body is\na little over\n8 meters long,\nbut I'm a shy\nguy at heart,\ny'know.\nPeople say\nall the weird\nthings in the\nseas of the\nworld are\nour fault.\nThat ain't\nfair, dude!\nReally, I just\nwanna be\npals with\nhumans!",
+   "en": "My body is\na little over\n8 meters long,\nbut I'm a shy\nguy at heart,\ny'know.\nPeople blame\nus for every\nmystery in\nthe seas of\nthe world.\nNot fair, dude!\nI really just\nwanna make\nhuman friends!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world2_opp1",
@@ -216,7 +216,7 @@
     "00:C491"
    ],
    "jp": "俺はプリストル\nで レストラン\nをやっている\nジョンシルバー\nと いうものだ\n \nしかし これは\nおもてむきの\nはなしなのサ\nほんとうは\nだいかいぞく\nフリントの\nざいほうを\nさがしている\nところなのサ\nでも そのざい\nほうで らくを\nしようなんて\nおもっちゃ\nいないサ\nあくまでも\nゆめとロマンを\nもとめて\nいきているのサ",
-   "en": "I'm Long John\nSilver. I run\na restaurant\nin Bristol.\nBut that's just\nmy cover, mate!\nTruth is, I'm\nhuntin' for\nthe treasure\nof the great\npirate Flint.\nBut I ain't\nout to live\neasy off that\ntreasure, arr.\nI live to chase\ndreams and\nadventure!",
+   "en": "I'm Long John\nSilver. I run\na restaurant\nin Bristol.\nBut that's just\nmy cover, mate!\nTruth is, I'm\nhuntin' for\nthe treasure\nof the great\npirate Flint.\nBut I ain't\nout to live\neasy off that\ntreasure, aye.\nI live to chase\ndreams and\nadventure!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world2_opp4",
@@ -260,7 +260,7 @@
     "00:C497"
    ],
    "jp": "私は あなたの\nこころから\nうまれたのよ\nおぼえているの\nかしら?\n \nいつもあなたの\nそばにいるのに\nきづいてる?\nあなたがよろこ\nぶと ヒカリが\nつよくなって\nあなたがかなし\nむと ヒカリが\nよわくなるのよ\nあたしのこと\nわすれちゃ\nイヤよ!",
-   "en": "I was born\nfrom your\nheart, sweetie!\nDo you\nremember me?\nDid you notice\nI'm always\nright by\nyour side?\nWhen you're\nhappy, my light\ngrows strong.\nWhen you're\nsad, my light\ngrows weak.\nDon't you\ndare forget\nme, OK?♥",
+   "en": "I was born\nfrom your\nheart, sweetie!\nDo you still\nremember me,\nI wonder?\nDid you know\nI'm always\nby your side?\nWhen you're\nhappy, my light\ngrows strong.\nWhen you're\nsad, my light\ngrows weak.\nDon't you\ndare forget\nme, OK?♥",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world3_opp1",
@@ -304,7 +304,7 @@
     "00:C49D"
    ],
    "jp": "おれが月だって\nいうことを\nだれにきいた?\nうちゅうには\nいろいろなもの\nがとんでるんだ\nあぶなくて\nしょうがないよ\n \nだから 王様に\nおねがいして\n \nやっつけて\nもらったんだよ\nわるいかい?",
-   "en": "Who told you\nI'm the Moon,\nhmm?\nAll sorts of\nthings fly\naround space.\nIt's terribly\ndangerous,\nmy, my.\nSo I asked\nthe King to\ndeal with\nthem for me.\nIs that so\nwrong?",
+   "en": "Who told you\nI'm the Moon,\nhmm?\nAll sorts of\nthings fly\naround space.\nMy, my, it's\nterribly\ndangerous.\nSo I asked\nthe King to\nhandle them.\nIs that so\nwrong?",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world3_opp3",
@@ -348,7 +348,7 @@
     "00:C4A3"
    ],
    "jp": "ゴネリルも\nリーガンも\nコーディリアも\n3人とも私には\nとてもだいじな\nむすめなのだ\nなかでも\nコーディリアを\nもっとも\n愛しておったが\nわしのみるめが\nないばかりに\nおおきな \nまちがいを\nしてしまった!\nなんという\nことだ!\n \nすべて 私がわ\nるかったのだ!",
-   "en": "Goneril,\nRegan and\nCordelia--\nall three are\nmy dearest\ndaughters.\nOf them all,\nI loved\nCordelia best.\nBut alas, I\nwas blind,\nand so I made\na terrible\nmistake!\nOh, what have\nI done?! Alas,\nthe fault is\nall mine alone!",
+   "en": "Goneril,\nRegan and\nCordelia--\nall three are\nmy dearest\ndaughters.\nOf them all,\nI loved\nCordelia best.\nBut I was so\nblind, I made\na big mistake!\nOh, what\nhave I done?!\nAlas!\nThe fault\nis mine,\nmine alone!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world4_opp0",
@@ -370,7 +370,7 @@
     "00:C4A6"
    ],
    "jp": "私はシーザーを\nこころから\n愛していたわ\nけれども\nアントニーの\nことを\nこれほどまでに\n愛するとは\nおもわなかった\nでも なにも\nこうかいは\nしていないわ!\nそう けっして\nこうかいは\nしないわ!",
-   "en": "I loved\nCaesar with\nall my heart.\nAnd yet, I\nnever dreamed\nI would love\nAntony\nquite so\ndeeply.\nBut I regret\nnothing at all!\nNo, I shall\nnever, ever\nregret it!",
+   "en": "I loved\nCaesar with\nall my heart.\nAnd yet, I\nnever dreamed\nI would love\nAntony\nquite so\ndeeply.\nStill, I have\nno regrets\nat all!\nNo, I shall\nnever, ever\nregret it!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world4_opp1",
@@ -436,7 +436,7 @@
     "00:C4AF"
    ],
    "jp": "私は\nモンタギューの\nひとりむすこの\nロミオだ\nかたきとうらむ\nキャピレットの\nひとりむすめ\nジュリエットに\n \nしてはならない\n恋をして\nしまった!\nもし この恋が\nこのよで\nかなわぬならば\nこの命も\nからだも\nおしくはない!",
-   "en": "I am Romeo,\nthe only son\nof Montague.\nAnd I've fallen\nin forbidden\nlove with\nJuliet, the\nonly daughter\nof Capulet,\nthe enemy\nmy family\nhates!\nIf our love\ncannot come\ntrue in this\nworld, I care\nnot for my\nlife or body!",
+   "en": "I am Romeo,\nthe only son\nof Montague.\nAnd I have\nfallen for one\nI must not love:\nJuliet, the\nonly daughter\nof Capulet,\nthe enemy\nmy family\nhates!\nIf our love\ncannot come\ntrue in this\nworld, then\ntake my life\nand all of me!",
    "max": 82,
    "box": "opponent_intro",
    "speaker": "world4_opp4",

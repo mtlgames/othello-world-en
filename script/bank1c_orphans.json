@@ -16,7 +16,7 @@
     "1C:9DD3"
    ],
    "jp": "ハイハイ わかりました\n    おすきにどうぞ",
-   "en": "Yes, yes, very well.\nHave it your way.",
+   "en": "Yeah, yeah, I hear ya.\nHave it your way.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "",
@@ -33,7 +33,7 @@
    "len": 20,
    "slots": [],
    "jp": "おまえも もう\n    いちにんまえだ",
-   "en": "You're a full-fledged\nplayer now.",
+   "en": "You are a full-fledged\nplayer now, my child.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "",

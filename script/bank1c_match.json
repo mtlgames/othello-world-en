@@ -317,7 +317,7 @@
     "1C:845D"
    ],
    "jp": "そのばしょでは\n よみが あまいですね",
-   "en": "That spot shows you\naren't thinking ahead.",
+   "en": "Let's try to think\na little further ahead.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -344,7 +344,7 @@
     "1C:845F"
    ],
    "jp": "もっともっと\n  どりょくしましょう",
-   "en": "Let's try harder\nand harder!",
+   "en": "Let's keep trying\nour very best!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -371,7 +371,7 @@
     "1C:8462"
    ],
    "jp": "4つのカドをとると\n   ゆうりになります",
-   "en": "Taking all four corners\ngives you an advantage.",
+   "en": "Taking the four corners\ngives you an advantage.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -479,7 +479,7 @@
     "1C:846A"
    ],
    "jp": "おちついて\n すすめてゆきましょう",
-   "en": "Let's take it\nnice and calmly.",
+   "en": "Let's keep going,\nnice and calm.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -587,7 +587,7 @@
     "1C:8472"
    ],
    "jp": "はじめにコマをとりすぎ\nるとぎゃくてんされます",
-   "en": "Take too many discs early\nand they'll turn the tables.",
+   "en": "Take too many discs early\nand the tables will turn.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -1316,7 +1316,7 @@
     "1C:84AF"
    ],
    "jp": "パスですね それでは\nやらせて いただきます",
-   "en": "You pass? Then\nI'll take my turn.",
+   "en": "A pass, then.\nI'll take my turn.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -1451,7 +1451,7 @@
     "1C:84BA"
    ],
    "jp": "さあ さあ\n  どうするどうする?",
-   "en": "Well, well?\nWhat will you do?",
+   "en": "Come now, come now!\nWhat will you do?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world0_opp0",
@@ -1532,7 +1532,7 @@
     "1C:9CE7"
    ],
    "jp": "どうだい!にんぎょうを\nばかにすんなよ!",
-   "en": "How about that! Don't\nmake fun of puppets!",
+   "en": "How about that! Don't\nlook down on puppets!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -1559,7 +1559,7 @@
     "1C:9CE9"
    ],
    "jp": "やっと僕に チャンスが\nめぐってきたよ",
-   "en": "At last, I've got\nmy big chance!",
+   "en": "Gee, I finally got\nmy big chance!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -1883,7 +1883,7 @@
     "1C:9D03"
    ],
    "jp": "このよは 何がおこるか\nわからないものさ",
-   "en": "In this world, you\nnever know what'll happen.",
+   "en": "Gee, you never know\nwhat's gonna happen!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -1937,7 +1937,7 @@
     "1C:9D07"
    ],
    "jp": "カネがあるからって\nしんしには なれないよ",
-   "en": "Money alone can't\nmake you a gentleman.",
+   "en": "Having money doesn't\nmake you a gentleman!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -2153,7 +2153,7 @@
     "1C:9D18"
    ],
    "jp": "僕をおこらせると\n  ひどいめにあわすぞ",
-   "en": "Make me mad and\nyou'll be in trouble!",
+   "en": "Make me mad and\nI'll make you sorry!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -2450,7 +2450,7 @@
     "1C:9D2F"
    ],
    "jp": "こまったなー\nゆるしておくれよ",
-   "en": "Oh no, what do I do?\nPlease forgive me!",
+   "en": "Oh no, what do I do?\nPlease go easy on me!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -2531,7 +2531,7 @@
     "1C:9D37"
    ],
    "jp": "ああ!\nパスするしかないよう{tear}",
-   "en": "Oh no!\nI gotta pass!{tear}",
+   "en": "Oh nooo!\nI gotta pass...{tear}",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -3044,7 +3044,7 @@
     "1C:9D63"
    ],
    "jp": "そんなに\n    きをつかうなよ",
-   "en": "Don't go fussin'\nover me.",
+   "en": "Aw, no need to go\neasy on me, y'know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -3071,7 +3071,7 @@
     "1C:9D66"
    ],
    "jp": "なんでも そのうち\nどうにかなるってもんよ",
-   "en": "Everything works out\nsooner or later.",
+   "en": "Everythin' works out\nsooner or later, y'know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -3476,7 +3476,7 @@
     "1C:9D85"
    ],
    "jp": "こんなんじゃ\n     いみがないよ",
-   "en": "Like this, there's\nno point to it.",
+   "en": "There's no point\nin playin' like this.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -3503,7 +3503,7 @@
     "1C:9D87"
    ],
    "jp": "アンタ ほんと\n   マイペースだねえ",
-   "en": "You sure do things\nat your own pace.",
+   "en": "Ya sure do things\nat your own pace, huh?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -3611,7 +3611,7 @@
     "1C:9D90"
    ],
    "jp": "カチマケばかり\n  きにしちゃダメだね",
-   "en": "Don't fret so much\nabout winnin', y'know.",
+   "en": "Winnin' and losin'\nain't everything, y'know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -3989,7 +3989,7 @@
     "1C:9DAE"
    ],
    "jp": "かんがえなくていいから\nかえって ラクチンだよ",
-   "en": "No need to think,\nso it's easier for me.",
+   "en": "No thinkin' needed,\nso it's a breeze for me.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -4043,7 +4043,7 @@
     "1C:9DB3"
    ],
    "jp": "たまには いいもんだよ\n",
-   "en": "A break now and then\nis nice.",
+   "en": "A little break now\nand then's nice, huh?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -4178,7 +4178,7 @@
     "1C:9DBE"
    ],
    "jp": "ちょっとまってくれよ!\n",
-   "en": "Hold on a second!\n",
+   "en": "Hold on, will ya!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -4502,7 +4502,7 @@
     "1C:9DDD"
    ],
    "jp": "どうだい!\n   どんなもんだい!",
-   "en": "How about that!\nHey hey!",
+   "en": "How about that!\nLook at us go!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5150,7 +5150,7 @@
     "1C:9E10"
    ],
    "jp": "オセロって ホント\nむずかしいなあ もう!",
-   "en": "Othello sure is\nhard, gee whiz!",
+   "en": "Othello sure is\nhard! Sheesh!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5204,7 +5204,7 @@
     "1C:9E14"
    ],
    "jp": "そこにおかれると\nちょっと なやむなあ!",
-   "en": "If you go there,\nwe're kinda stuck!",
+   "en": "If you go there,\nwe're kinda stumped!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5231,7 +5231,7 @@
     "1C:9E16"
    ],
    "jp": "オセロなんかやめて\n あそぼうよ!・・・?",
-   "en": "Let's quit Othello\nand play! ...Huh?",
+   "en": "Let's quit Othello\nand go play! ...Huh?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5312,7 +5312,7 @@
     "1C:9E1D"
    ],
    "jp": "オセロって カンタンそ\nうで むずかしいよお!",
-   "en": "Othello looks easy,\nbut it's hard!",
+   "en": "Othello looks easy,\nbut it's so hard!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5663,7 +5663,7 @@
     "1C:9E3C"
    ],
    "jp": "やーいやーい! パスだ\nパスだ! ざまあみろ!",
-   "en": "Nyah nyah! You pass!\nYou pass! Serves ya right!",
+   "en": "Nyah nyah! Pass! Pass!\nServes you right!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5690,7 +5690,7 @@
     "1C:9E3E"
    ],
    "jp": "もう こうなっちゃ\n     おしまいだよ",
-   "en": "Once it's come\nto this, you're done.",
+   "en": "Once it comes to this,\nyou're all done for!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -5960,7 +5960,7 @@
     "1C:9E56"
    ],
    "jp": "こんど もりのどうぶつ\nに あわせてあげるわね",
-   "en": "Next time, I'll show\nyou the forest animals!",
+   "en": "Next time, I'll let you\nmeet the forest animals!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -6716,7 +6716,7 @@
     "1C:9E90"
    ],
    "jp": "すきな たべものは何?\nこんど ごちそうするわ",
-   "en": "What food do you like?\nI'll make you some!",
+   "en": "What food do you like?\nI'll treat you next time!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -6797,7 +6797,7 @@
     "1C:9E97"
    ],
    "jp": "なんて ふきつなの?\n何か あったのかしら?",
-   "en": "What a bad omen!\nDid something happen?",
+   "en": "I've got a bad feeling!\nDid something happen?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -6824,7 +6824,7 @@
     "1C:9E99"
    ],
    "jp": "かみさま!\n  たすけてください!",
-   "en": "Oh, heavens!\nPlease help me!",
+   "en": "Dear God!\nPlease help me!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -7067,7 +7067,7 @@
     "1C:9EAE"
    ],
    "jp": "そうねえ そうよねえ\n",
-   "en": "Hmm, yeah... yeah!\n",
+   "en": "Hmm, let me see...\nYes, that's it!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -7985,7 +7985,7 @@
     "1C:9EFA"
    ],
    "jp": "オセロのあとに おどり\nにいきませんこと?",
-   "en": "Shall we go dancing\nafter our Othello?",
+   "en": "Shall we go dancing\nafter Othello?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -8093,7 +8093,7 @@
     "1C:9F02"
    ],
    "jp": "あす おしろでオセロの\nトーナメントが あるの",
-   "en": "There's an Othello contest\nat the castle tomorrow.",
+   "en": "The castle has an Othello\ntournament tomorrow.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -8255,7 +8255,7 @@
     "1C:9F0F"
    ],
    "jp": "これでは まけてしまう\nかも しれないわ",
-   "en": "At this rate, I\nmight lose.",
+   "en": "Oh my, at this rate\nI might lose...",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -8714,7 +8714,7 @@
     "1C:9F37"
    ],
    "jp": "しんぱいだわ コワイ\n とこに おかないでね",
-   "en": "I'm worried. Please\ndon't go somewhere scary.",
+   "en": "Oh dear! Please don't\nfrighten me like that!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -8849,7 +8849,7 @@
     "1C:B796"
    ],
    "jp": "海は ちじょうよりも\nよっぽどかいてきだよ!",
-   "en": "The sea is much nicer\nthan dry land, y'know!",
+   "en": "The sea is much nicer\nthan dry land, you know!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp0",
@@ -8930,7 +8930,7 @@
     "1C:B79D"
    ],
    "jp": "おまえさん よっぽどの\nおばかさんだね!",
-   "en": "My, you're quite\nthe silly one!",
+   "en": "Goodness, you really\nare a dunce!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp0",
@@ -9254,7 +9254,7 @@
     "1C:B7B6"
    ],
    "jp": "エビ アザラシ サケ\nクラゲ みんななかまサ",
-   "en": "Shrimp, seals, salmon,\njellyfish: all my pals.",
+   "en": "Shrimp, seals, salmon,\njellyfish: all my friends.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp0",
@@ -10172,7 +10172,7 @@
     "1C:B802"
    ],
    "jp": "そんなに\n   かんがえてもねえ",
-   "en": "Thinking that hard\nwon't help, y'know...",
+   "en": "Thinking that hard\nwon't help, you know...",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp0",
@@ -11468,7 +11468,7 @@
     "1C:B86B"
    ],
    "jp": "タコだって なやむよ\n",
-   "en": "Even octopuses\nhave worries.",
+   "en": "Even octopuses\nget stumped, y'know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp1",
@@ -11792,7 +11792,7 @@
     "1C:B887"
    ],
    "jp": "まちがってるよ\n",
-   "en": "That's a mistake, dude.\n",
+   "en": "Can't go there, dude.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp1",
@@ -11873,7 +11873,7 @@
     "1C:B88E"
    ],
    "jp": "おまえらなんて ほんき\nをだせば ひとひねりよ",
-   "en": "If I got serious, I'd\ncrush you lot in a snap.",
+   "en": "If I got serious, I'd\ncrush you guys in a snap.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp2",
@@ -11954,7 +11954,7 @@
     "1C:B895"
    ],
    "jp": "うちのかけいは みんな\nかいぶつなんだからさ",
-   "en": "My whole family line\nis monsters, y'know.",
+   "en": "Monsters run in\nmy family, pal.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp2",
@@ -12008,7 +12008,7 @@
     "1C:B899"
    ],
    "jp": "人間は もぐれなくて\n   かわいそうだよね",
-   "en": "Too bad humans\ncan't dive, huh?",
+   "en": "Too bad humans can't\nstay underwater, huh?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp2",
@@ -12764,7 +12764,7 @@
     "1C:B8D4"
    ],
    "jp": "これでも せいかくは\n やさしいつもりなんだ",
-   "en": "I'm a real gentle\nguy at heart, y'know.",
+   "en": "I ain't as mean as\nI look, honest.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp2",
@@ -13196,7 +13196,7 @@
     "1C:B8FA"
    ],
    "jp": "ああ くびが\n きりんになっちまうよ",
-   "en": "Aw, my neck's gonna\nstretch like a giraffe!",
+   "en": "Waitin's got my neck\nlong as a giraffe's!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp2",
@@ -13439,7 +13439,7 @@
     "1C:B90F"
    ],
    "jp": "なんぱせんに 王子様の\nしょうぞうが あるのよ",
-   "en": "There's a portrait of\nthe prince on a wreck.",
+   "en": "There's a portrait of\nthe prince in a shipwreck.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp3",
@@ -14033,7 +14033,7 @@
     "1C:B93D"
    ],
    "jp": "王子様と はなせなくて\nそれは かなしかったわ",
-   "en": "I couldn't talk to the\nprince. It was so sad.",
+   "en": "It broke my heart not\nto speak to the prince.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp3",
@@ -14087,7 +14087,7 @@
     "1C:B941"
    ],
    "jp": "王子様を\n  うらんではいないわ",
-   "en": "I don't blame\nthe prince.",
+   "en": "I don't resent\nthe prince.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp3",
@@ -14600,7 +14600,7 @@
     "1C:B96D"
    ],
    "jp": "たまには いいはずよ\n",
-   "en": "It's good once\nin a while.",
+   "en": "It's okay once\nin a while.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp3",
@@ -14627,7 +14627,7 @@
     "1C:B970"
    ],
    "jp": "ゆっくり\n  かんがえていいわよ",
-   "en": "Take your time\nthinking.",
+   "en": "You can take your\ntime thinking.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp3",
@@ -14951,7 +14951,7 @@
     "1C:B98B"
    ],
    "jp": "オマエのようなよわきな\nヤツとは ちがうんだぞ",
-   "en": "I ain't a faint heart\nlike you, see?",
+   "en": "I ain't faint-hearted\nlike you, see?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp4",
@@ -15707,7 +15707,7 @@
     "1C:B9C6"
    ],
    "jp": "俺をやりこめるって\n     いうのかい?",
-   "en": "You think you\ncan beat me down?",
+   "en": "You think you\ncan best me, eh?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp4",
@@ -15734,7 +15734,7 @@
     "1C:B9C8"
    ],
    "jp": "いいかぜが ふくのを\n  まっているところサ",
-   "en": "I'm just waitin'\nfor a fair wind, arr.",
+   "en": "Arr, I'm just waitin'\nfor a fair wind.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp4",
@@ -16166,7 +16166,7 @@
     "1C:B9EE"
    ],
    "jp": "そんなにかたっくるしく\nかんがえるなって",
-   "en": "Don't think so\nstiffly about it.",
+   "en": "Don't be so stiff\nabout it, matey.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp4",
@@ -16193,7 +16193,7 @@
     "1C:B9F0"
    ],
    "jp": "ゆっくりかんがえろよ\n",
-   "en": "Take your time.\n",
+   "en": "Take your time, matey.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp4",
@@ -16247,7 +16247,7 @@
     "1C:B9F5"
    ],
    "jp": "あわてんなって\n",
-   "en": "Don't panic, matey.\n",
+   "en": "Easy, don't rush, matey.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world2_opp4",
@@ -16301,7 +16301,7 @@
     "1C:D14F"
    ],
    "jp": "私の つよさを\n      おもいしれ",
-   "en": "Now you know\nhow strong I am!",
+   "en": "See how strong\nI really am!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -16706,7 +16706,7 @@
     "1C:D16F"
    ],
    "jp": "たいようのイメージは\n   あこがれなのだよ",
-   "en": "The Sun is what\nI look up to, y'know.",
+   "en": "Wish folks liked me\nas much as the Sun!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17165,7 +17165,7 @@
     "1C:D193"
    ],
    "jp": "チクショウ\n    まけたくない!",
-   "en": "Drat!\nI don't wanna lose!",
+   "en": "Dang it!\nI don't wanna lose!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17192,7 +17192,7 @@
     "1C:D195"
    ],
    "jp": "この私に\n かつつもりなのだな!",
-   "en": "So you plan to\nbeat me, huh?!",
+   "en": "So you think you can\nbeat ME, huh?!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17300,7 +17300,7 @@
     "1C:D19F"
    ],
    "jp": "とばしてくれよ\n",
-   "en": "Skip me, will ya.\n",
+   "en": "Go on and skip me.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17354,7 +17354,7 @@
     "1C:D1A4"
    ],
    "jp": "今 かんがえてるんだ\n",
-   "en": "I'm thinkin' now.\n",
+   "en": "I'm thinking now.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17543,7 +17543,7 @@
     "1C:D1B4"
    ],
    "jp": "とばさせてもらうよ\n",
-   "en": "Skippin' you, then!\n",
+   "en": "Skipping you, then!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17570,7 +17570,7 @@
     "1C:D1B6"
    ],
    "jp": "つまんないかね?\n",
-   "en": "Bored, are ya?\n",
+   "en": "Bored, are you?\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17597,7 +17597,7 @@
     "1C:D1B9"
    ],
    "jp": "さあ どうぞ\n",
-   "en": "Go ahead.\n",
+   "en": "Go right ahead!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp0",
@@ -17921,7 +17921,7 @@
     "1C:D1D4"
    ],
    "jp": "すきな子との間を\n  とりもってあげるわ",
-   "en": "I'll play matchmaker\nwith your crush♥",
+   "en": "I'll set you up\nwith your crush♥",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18029,7 +18029,7 @@
     "1C:D1DC"
    ],
    "jp": "ようせいは オトナも\nコドモも ないのよ",
-   "en": "Fairies are never\ngrown-ups or kids.",
+   "en": "To fairies, there are\nno grown-ups or kids♪",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18245,7 +18245,7 @@
     "1C:D1ED"
    ],
    "jp": "ようせいにはヨウセイと\nインセイが あるのよ",
-   "en": "Fairies can be fair-y\nor unfair-y, y'know!",
+   "en": "Fairies can be fair-y\nor unfair-y, you know!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18407,7 +18407,7 @@
     "1C:D1FA"
    ],
    "jp": "たのしくやりましょ♪\nかたのチカラをぬいて!",
-   "en": "Let's have fun♪\nRelax your shoulders!",
+   "en": "Let's have fun♪\nJust loosen up!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18434,7 +18434,7 @@
     "1C:D1FC"
    ],
    "jp": "なかなかやるわね{tear}\n やらなくてもいいのに",
-   "en": "Ooh, you're good{tear}\nDon't try so hard, OK?",
+   "en": "Ooh, you're good{tear}\nYou don't have to be!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18488,7 +18488,7 @@
     "1C:D200"
    ],
    "jp": "オセロはニガテなの\n    むずかしいから",
-   "en": "I'm bad at Othello.\nIt's so hard.",
+   "en": "I'm bad at Othello...\nIt's just so hard!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18866,7 +18866,7 @@
     "1C:D220"
    ],
    "jp": "そんなに せかさないで\n",
-   "en": "Don't rush me so!\n",
+   "en": "Hey, don't rush me!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -18893,7 +18893,7 @@
     "1C:D222"
    ],
    "jp": "ようせいはちょっかんで\nこうどうするものよ",
-   "en": "Fairies act on\ninstinct, y'know.",
+   "en": "Fairies act on\ninstinct, you know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",
@@ -19244,7 +19244,7 @@
     "1C:D241"
    ],
    "jp": "私のつよさを\n   おもいしるがよい",
-   "en": "Now you know my\npower, mortal!",
+   "en": "Tremble before\nmy power, mortal!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp2",
@@ -20405,7 +20405,7 @@
     "1C:D29E"
    ],
    "jp": "カラスは\n  たいせつなぶかだよ",
-   "en": "Crows are my\nloyal servants.",
+   "en": "Crows are my\nprized servants.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp2",
@@ -21080,7 +21080,7 @@
     "1C:D2D7"
    ],
    "jp": "だれか月に アソビに\n   くれば いいのに",
-   "en": "I wish someone would\ncome play on the Moon.",
+   "en": "I wish someone would\ncome visit the Moon.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp3",
@@ -21296,7 +21296,7 @@
     "1C:D2E7"
    ],
    "jp": "あなたは 月のことを\n  しらなさすぎですね",
-   "en": "You know far too little\nabout the Moon, my, my.",
+   "en": "My, my, you know so\nlittle about the Moon.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp3",
@@ -21458,7 +21458,7 @@
     "1C:D2F4"
    ],
    "jp": "月でオセロが はやった\nのは ついさいきんサ",
-   "en": "Othello only just caught\non on the Moon.",
+   "en": "Othello only just got\npopular on the Moon.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp3",
@@ -21647,7 +21647,7 @@
     "1C:D303"
    ],
    "jp": "ウウウム ひだりめの\n  ふるきずが イタイ",
-   "en": "Ooh, the old wound\nin my left eye aches.",
+   "en": "Ugh, the old wound\nin my left eye aches.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp3",
@@ -21917,7 +21917,7 @@
     "1C:D31A"
    ],
    "jp": "たのしんでますか?\n",
-   "en": "Having fun?\n",
+   "en": "Are you having fun?\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp3",
@@ -22106,7 +22106,7 @@
     "1C:D32B"
    ],
    "jp": "まってますよ\n",
-   "en": "I'm waiting.\n",
+   "en": "I'm waiting, you know.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp3",
@@ -22619,7 +22619,7 @@
     "1C:D355"
    ],
    "jp": "僕 ねむり姫をのせて\nとんだことが あるんだ",
-   "en": "I once flew with\nSleeping Beauty on me!",
+   "en": "I once flew Sleeping\nBeauty on my back!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp4",
@@ -22673,7 +22673,7 @@
     "1C:D359"
    ],
    "jp": "僕たちだって うまれた\nときは とべないんだよ",
-   "en": "Even dragons can't\nfly when they're born.",
+   "en": "Even we dragons can't\nfly when we're born.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp4",
@@ -23132,7 +23132,7 @@
     "1C:D37D"
    ],
    "jp": "とんであげようか?\n  かたせてくれたらね",
-   "en": "Want me to fly you?\nIf you let me win...",
+   "en": "Want a ride in the sky?\nIf you let me win...",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp4",
@@ -23159,7 +23159,7 @@
     "1C:D37F"
    ],
    "jp": "もう わかんないよー!\n",
-   "en": "I don't get it anymore!\n",
+   "en": "Awww, I don't get\nit anymore!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp4",
@@ -23483,7 +23483,7 @@
     "1C:D39C"
    ],
    "jp": "やすんでてよ\n",
-   "en": "Take a rest.\n",
+   "en": "You just rest, OK?\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp4",
@@ -23537,7 +23537,7 @@
     "1C:D3A1"
    ],
    "jp": "きらくに かんがえなよ\n",
-   "en": "Just relax and think.\n",
+   "en": "Just take it easy.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp4",
@@ -25157,7 +25157,7 @@
     "1C:EC16"
    ],
    "jp": "そこは ダメなのだ\n",
-   "en": "You cannot go there!\n",
+   "en": "You may not play there!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp0",
@@ -25994,7 +25994,7 @@
     "1C:EC58"
    ],
    "jp": "よきょうは\n もう おわったようね",
-   "en": "It seems the fun\nis over.",
+   "en": "It seems our little\ndiversion is over.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp1",
@@ -26642,7 +26642,7 @@
     "1C:EC90"
    ],
    "jp": "できないわけは\n    ないでしょう?",
-   "en": "Surely there's no\nreason you can't?",
+   "en": "Surely it is not\nbeyond you?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp1",
@@ -26723,7 +26723,7 @@
     "1C:EC97"
    ],
    "jp": "ためしたことは うまく\nいかなかったようだな",
-   "en": "It seems your scheme\ndid not work out.",
+   "en": "It seems your attempt\nhas failed.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -27290,7 +27290,7 @@
     "1C:ECC4"
    ],
    "jp": "なんということだ!\n  なんたる はやわざ",
-   "en": "What's this?!\nSuch speed!",
+   "en": "Good heavens!\nSuch speed!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -27452,7 +27452,7 @@
     "1C:ECD0"
    ],
    "jp": "こんなふゆかいな\n  おもいをするとは!",
-   "en": "To be made to feel\nso wretched!",
+   "en": "That I should suffer\nsuch displeasure!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -27668,7 +27668,7 @@
     "1C:ECE2"
    ],
    "jp": "ちんきゃくは せいぜい\nたいせつに あつかおう",
-   "en": "A rare guest must be\ntreated with care.",
+   "en": "Let us treat a rare\nguest with utmost care.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -27830,7 +27830,7 @@
     "1C:ECF0"
    ],
    "jp": "いきのねを とめてやる\n",
-   "en": "I'll finish you off!\n",
+   "en": "I shall finish you!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -27911,7 +27911,7 @@
     "1C:ECF7"
    ],
    "jp": "そこにおくしかないのだ\n",
-   "en": "You must play there.\n",
+   "en": "You have no choice\nbut to play there.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -28127,7 +28127,7 @@
     "1C:ED0A"
    ],
    "jp": "しずまれ しずまれ\nせっかちな おぬしどの",
-   "en": "Calm down, calm down,\nmy hasty friend.",
+   "en": "Be still, be still,\nmy hasty friend.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp2",
@@ -28262,7 +28262,7 @@
     "1C:ED16"
    ],
    "jp": "いかなるばあいも\nようじんをおこたるな",
-   "en": "Never, ever let\nyour guard down.",
+   "en": "Never let your guard\ndown, come what may.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp3",
@@ -28802,7 +28802,7 @@
     "1C:ED40"
    ],
    "jp": "これは てごわいぞ\n",
-   "en": "This one is tough!\n",
+   "en": "A formidable foe!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp3",
@@ -29612,7 +29612,7 @@
     "1C:ED84"
    ],
    "jp": "そこには おけない\n",
-   "en": "You can't play there.\n",
+   "en": "You cannot play there.\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp3",
@@ -29882,7 +29882,7 @@
     "1C:ED9A"
    ],
    "jp": "そんなことは どだい\n むりなはなしなのだよ",
-   "en": "That is simply\nimpossible, you see.",
+   "en": "That is utterly\nimpossible, you know!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp4",
@@ -30044,7 +30044,7 @@
     "1C:EDA7"
    ],
    "jp": "いったい僕に 何を\n しろっていうのかい?",
-   "en": "Just what would\nyou have me do?",
+   "en": "What on earth do you\nwant me to do?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp4",
@@ -30071,7 +30071,7 @@
     "1C:EDA9"
    ],
    "jp": "オセロ オセロ\n  なぜ オセロなのだ",
-   "en": "O Othello, Othello!\nWhy art thou Othello?",
+   "en": "O Othello, Othello!\nWhy must you be Othello?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp4",
@@ -30260,7 +30260,7 @@
     "1C:EDB8"
    ],
    "jp": "しんけんしょうぶだと?\nまっぴら ごめんだ",
-   "en": "A fight to the death?\nNo, thank you!",
+   "en": "A duel in earnest?\nNo, thank you!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp4",
@@ -30908,7 +30908,7 @@
     "1C:EDEE"
    ],
    "jp": "なんと まあ\n    よわきなことを",
-   "en": "My, my, how\nfaint-hearted!",
+   "en": "Oh, come now--\nhow faint-hearted!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp4",
@@ -31097,7 +31097,7 @@
     "1C:EDFE"
    ],
    "jp": "まちがっているぞ\n    やりなおすのだ",
-   "en": "That's wrong!\nTry again.",
+   "en": "That is wrong!\nTry once more!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world4_opp4",
@@ -31429,7 +31429,7 @@
     "1C:F327"
    ],
    "jp": "トラを みかたにすると\nいいことがあるぞ",
-   "en": "Befriend the Tiger,\nand good things come.",
+   "en": "Befriend the Tiger,\nand good fortune awaits.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -31618,7 +31618,7 @@
     "1C:F336"
    ],
    "jp": "人にあたえなければ\n人もあたえてはくれまい",
-   "en": "If you do not give,\nothers will not give.",
+   "en": "If you do not give,\nnone will give to you.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -31645,7 +31645,7 @@
     "1C:F338"
    ],
    "jp": "とらわれることは\n  よくないことである",
-   "en": "It is not good to\nbe bound by things.",
+   "en": "It is unwise to be\nbound by fixed ideas.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -31915,7 +31915,7 @@
     "1C:F34D"
    ],
    "jp": "そのちょうしで 私を\n   まかしてみなさい",
-   "en": "At this pace, see if\nyou can defeat me.",
+   "en": "Keep that up, and see\nif you can defeat me.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -32185,7 +32185,7 @@
     "1C:F367"
    ],
    "jp": "私とて ときには\nなやむことも あるのだ",
-   "en": "Even I am sometimes\nat a loss, you see.",
+   "en": "Even I must ponder\nat times, you see.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -32212,7 +32212,7 @@
     "1C:F369"
    ],
    "jp": "よりふかく ひろく\n   かんがえなければ",
-   "en": "I must think deeper\nand wider.",
+   "en": "I must think more\ndeeply and broadly.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
@@ -32536,7 +32536,7 @@
     "1C:F384"
    ],
    "jp": "しょうりが\nめに みえているのかい",
-   "en": "Is victory already\nbefore your eyes?",
+   "en": "Can you already see\nvictory, my child?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world5_opp0",
