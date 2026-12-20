@@ -1,0 +1,72 @@
+# Allowed non-ASM write ranges for Othello World (SNES) English build (inclusive hex file offsets).
+# ASM hook ranges (asm/vwf.asm) are derived dynamically by assembling onto all-00 and all-FF images
+# in tests/test_build_en.py and combined with this file for romdiff.py verification.
+
+# --- Bank $00: default name, UI pointer immediates, pointer tables, stream 3 loader ---
+00028E-000291  # ui_00_828E default player name in-place ($00:828E, 4 B)
+0009D3-0009DE  # UI immediate load site $00:89D3
+0009EA-0009F5  # UI immediate load site $00:89EA
+0009FD-000A08  # UI immediate load site $00:89FD
+000A21-000A2C  # UI immediate load site $00:8A21
+000A31-000A3C  # UI immediate load site $00:8A31
+000C53-000C5E  # UI immediate load site $00:8C53
+000C66-000C71  # UI immediate load site $00:8C66
+000E4B-000E56  # UI immediate load site $00:8E4B
+000E9B-000EA6  # UI immediate load site $00:8E9B
+000EB4-000EBF  # UI immediate load site $00:8EB4
+000FA7-000FB2  # UI immediate load site $00:8FA7
+000FE0-000FEB  # UI immediate load site $00:8FE0
+000FF6-001001  # UI immediate load site $00:8FF6
+001004-00100F  # UI immediate load site $00:9004
+001017-001022  # UI immediate load site $00:9017
+0017B1-0017BC  # UI immediate load site $00:97B1
+003D4F-003D5A  # UI immediate load site $00:BD4F
+004266-004271  # UI immediate load site $00:C266
+004476-0044B1  # 20 x 3-byte opponent intro pointers ($00:C476..$00:C4B1)
+004522-00452D  # UI immediate load site $00:C522
+0045A0-0045AB  # UI immediate load site $00:C5A0
+00461E-004629  # UI immediate load site $00:C61E
+0046B9-0046C4  # UI immediate load site $00:C6B9
+0046C7-0046D2  # UI immediate load site $00:C6C7
+004F82-004F8D  # UI immediate load site $00:CF82
+005982-00598D  # UI immediate load site $00:D982
+00599E-0059A9  # UI immediate load site $00:D99E
+0059BA-0059C5  # UI immediate load site $00:D9BA
+005E83-005E8E  # 6 x 2-byte password check pointers ($00:DE83..$00:DE8E)
+006416-00641B  # Rabbit menu stream 3 loader ($00:E416..$00:E41B -> $29:8000)
+006AA3         # Level-clear table bank byte ($00:EAA3)
+006AAA-006AB5  # UI immediate load site $00:EAAA
+006AED-006AF8  # UI immediate load site $00:EAED
+006B12         # Displayed password table bank byte ($00:EB12)
+006B19-006B24  # UI immediate load site $00:EB19
+0079ED-0079F8  # UI immediate load site $00:F9ED
+007B08-007B11  # 5 x 2-byte level-clear label pointers ($00:FB08..$00:FB11)
+007B4D-007B56  # 5 x 2-byte displayed password pointers ($00:FB4D..$00:FB56)
+
+# --- Redrawn LC_LZ2 compressed graphics blocks (original slots) ---
+00ADB8-00CEC5  # gfx credits (01_ADB8_call_D404, 8462 B)
+01D7BC-01DD44  # gfx realm_labels (03_D7BC_call_BCFD, 1417 B)
+0622E9-063D3E  # gfx title_subtitle (0C_A2E9_call_D6D9, 6742 B)
+096DA6-097FFE  # gfx crawl_ending (12_EDA6_call_D327, 4697 B)
+098000-09A8D9  # gfx crawl_sanctuary (13_8000_call_F62E, 10458 B)
+0A2780-0A4AE5  # gfx crawl_opening (14_A780_call_D20B, 9062 B)
+0C0CCA-0C2463  # gfx rabbit_menus (18_8CCA_call_E3DA, 6042 B)
+
+# --- Redrawn raw BG tilemaps & in-place $B6B8 rabbit menu streams ---
+06593F-06693E  # gfx crawl_ending map ($0C:D93F, 4096 B)
+0B0000-0B13FF  # gfx crawl_opening map ($16:8000, 5120 B)
+0B8800-0B8923  # gfx rabbit_menus stream 0 ($17:8800, 292 B)
+0B8924-0B8A03  # gfx rabbit_menus stream 1 ($17:8924, 224 B)
+0B8A04-0B8B0B  # gfx rabbit_menus stream 2 ($17:8A04, 264 B)
+0B8B50-0B8CA3  # gfx rabbit_menus stream 4 ($17:8B50, 340 B)
+0D9E00-0DB3FF  # gfx crawl_sanctuary map ($1B:9E00, 5632 B)
+0DB600-0DD6FF  # gfx credits map ($1B:B600, 8448 B)
+
+# --- Redrawn 24 raw 4bpp opponent/player match nameplates ($0F:9040..$0F:BFBF) ---
+079040-07BFBF  # gfx plates 00..23 (cols 0..11 written; cols 12..15 verified untouched)
+
+# --- Relocated match dialogue Level-1 world pointer table ---
+0E0000-0E0011  # $1C:8000..$1C:8011 (6 x 3-byte world pointers -> Banks $21..$26)
+
+# --- Expanded LoROM banks ($20..$29, past original 1 MiB ROM) ---
+100000-14FFFF  # $20 VWF font/code, $21..$26 match, $27 intros, $28 UI/passwords, $29 relocated gfx stream 3

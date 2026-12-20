@@ -1,13 +1,17 @@
-"""Insert English (or Phase 5 marker) text and VWF engine into Othello World (SNES).
+"""Insert English (or Phase 5 marker) text, VWF engine, and redrawn graphics into Othello World (SNES).
 
 Bank layout (2 MiB expanded LoROM, header $7FD7 = $0B):
-  $00      : Original code + 5 VWF hooks (B96F, B9CB, B9EA, B9F8, D941) + updated
-             UI pointer immediates & pointer tables (C476, DE83, FB08, FB4D) + 828E default name
+  $00      : Original code + VWF & keyboard hooks (B96F, B9CB, B9EA, B9F8, D941, DBC2, E416) +
+             updated UI pointer immediates & pointer tables (C476, DE83, FB08, FB4D) + 828E default name
+  $01/$03/$0C/$12/$13/$14/$18 : Recompressed LC_LZ2 redrawn graphics blocks (in original slots)
+  $0C/$16/$17/$1B             : Raw redrawn BG tilemaps & in-place $B6B8 rabbit menu streams
+  $0F:9040..$BFBF             : 24 raw 4bpp redrawn opponent/player match nameplates
   $1C:8000 : Updated 6 x 3-byte Level-1 world pointers -> Banks $21..$26
   $20      : VWF 2-plane English font, width table, native 4bpp icons, and VWF 65816 code
   $21..$26 : Relocated in-match dialogue tables + strings (one 32 KB bank per world 0..5)
   $27      : Relocated opponent intro blocks (20 intros, pointed to by $00:C476..$00:C4B1)
   $28      : Relocated Bank $00 UI strings + password strings (100 entries)
+  $29      : Relocated widened rabbit menu stream 3 ($B6B8, 132 B, loader at $00:E416)
 
 Every write goes through put() so build/writes.txt logs expected original bytes, new bytes,
 and owner label for romdiff.py --writes verification.
@@ -17,12 +21,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from tbl import Table  # noqa: E402
 import fontbuild  # noqa: E402
+import lz  # noqa: E402
+import rombuild  # noqa: E402
 
 SCRIPT_DIR = ROOT / "script"
+GFX_OUT_DIR = ROOT / "gfx" / "out"
 ASM_PATH = ROOT / "asm" / "vwf.asm"
 ASAR_PATH = ROOT / "tools" / "asar" / "asar.exe"
 EXP_SIZE = 0x200000  # 2 MiB (64 LoROM banks $00..$3F)
@@ -30,6 +39,54 @@ EXP_SIZE = 0x200000  # 2 MiB (64 LoROM banks $00..$3F)
 WORLD_BANKS = [0x21, 0x22, 0x23, 0x24, 0x25, 0x26]
 INTRO_BANK = 0x27
 UI_BANK = 0x28
+GFX_BANK = 0x29
+
+# Redrawn LC_LZ2 graphics blocks (all fit cleanly inside their original compressed slots).
+GFX_LZ2_BLOCKS = [
+    ("title_subtitle", "0C_A2E9_call_D6D9"),
+    ("crawl_opening", "14_A780_call_D20B"),
+    ("rabbit_menus", "18_8CCA_call_E3DA"),
+    ("realm_labels", "03_D7BC_call_BCFD"),
+    ("crawl_sanctuary", "13_8000_call_F62E"),
+    ("crawl_ending", "12_EDA6_call_D327"),
+    ("credits", "01_ADB8_call_D404"),
+]
+
+# Redrawn raw BG tilemaps: (group, rom_file_offset, expected_byte_len)
+GFX_RAW_MAPS = [
+    ("crawl_opening", 0x0B0000, 5120),    # $16:8000 (80 x 32 words)
+    ("crawl_sanctuary", 0x0D9E00, 5632),  # $1B:9E00 (88 x 32 words)
+    ("crawl_ending", 0x06593F, 4096),     # $0C:D93F (64 x 32 words)
+    ("credits", 0x0DB600, 8448),          # $1B:B600 (132 x 32 words)
+]
+
+# Rabbit intro $B6B8 rect streams (streams 0, 1, 2, 4 in-place; stream 3 widened 4 -> 8 cells & relocated to Bank $29).
+RABBIT_INPLACE_STREAMS = [
+    (0, 0x0B8800, 292),  # $17:8800
+    (1, 0x0B8924, 224),  # $17:8924
+    (2, 0x0B8A04, 264),  # $17:8A04
+    (4, 0x0B8B50, 340),  # $17:8B50
+]
+RABBIT_STREAM3_ORIG_OFF = 0x0B8B0C  # $17:8B0C (orig 68 B -> widened 132 B)
+RABBIT_STREAM3_LOADER_PC = 0xE416   # LDX #$0C; LDY #$8B; LDA #$17
+RABBIT_STREAM3_NEW_ADDR = 0x8000    # $29:8000
+
+PLATES_AT = 0x079040  # $0F:9040: 24 x 48x16 raw 4bpp opponent/player match nameplates
+PLATE_COUNT = 24
+
+# Fixed Bank $00 hook site byte assertions (fail at build time on wrong ROM revision).
+HOOK_ORIGINALS = [
+    (0x007FD7, bytes([0x0A]), "header_rom_size"),
+    (0x00396F, bytes.fromhex("85BC202CB9"), "hook_B96F"),
+    (0x0039CB, bytes.fromhex("A000B7C5F0"), "hook_B9CB"),
+    (0x0039EA, bytes.fromhex("A000B7C585"), "hook_B9EA"),
+    (0x0039F8, bytes.fromhex("A200BD940A"), "hook_B9F8"),
+    (0x005941, bytes.fromhex("64D1A5D10A"), "hook_D941"),
+    (0x005BC2, bytes.fromhex("64D720C8DB60"), "hook_DBC2"),
+    (0x0047F1, bytes([0x04]), "delay_C7F1"),
+    (0x006A8C, bytes([0x08]), "delay_EA8C"),
+    (0x006AE8, bytes.fromhex("4F716C6964"), "name_x_EAE8"),
+]
 
 # All 31 Bank $00 direct 3-byte ($C5/$C6/$C7) immediate load sites:
 #   A9 <lo> 85 C5  A9 <hi> 85 C6  A9 00 85 C7
@@ -191,6 +248,10 @@ def encode_lines(tbl, text, expected_lines=None, eid=""):
 
 def assemble_vwf(orig_rom, rom, writer):
     """Build font binaries and assemble asm/vwf.asm, recording all changed spans in writer."""
+    for off, exp, label in HOOK_ORIGINALS:
+        got = orig_rom[off:off + len(exp)]
+        assert got == exp, f"{label} @ 0x{off:06X}: expected {exp.hex()}, got {got.hex()}"
+
     font_dir = ROOT / "build" / "font"
     font_dir.mkdir(parents=True, exist_ok=True)
     assets = fontbuild.build_font_assets(orig_rom)
@@ -398,8 +459,112 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
     writer.put(fo(0, tbl_addr), new_tbl, f"ui_tbl_{tbl_addr:04X}")
 
 
+def encode_snes4_tile(px64):
+    """Encode 64 palette indices (0..15, 8x8 row-major) into a 32-byte SNES 4bpp planar tile."""
+    out = bytearray(32)
+    for y in range(8):
+        p0 = p1 = p2 = p3 = 0
+        for x in range(8):
+            v = px64[y * 8 + x]
+            if v < 0 or v > 15:
+                raise ValueError(f"4bpp pixel index out of range: {v}")
+            bit = 1 << (7 - x)
+            if v & 1:
+                p0 |= bit
+            if v & 2:
+                p1 |= bit
+            if v & 4:
+                p2 |= bit
+            if v & 8:
+                p3 |= bit
+        out[y * 2] = p0
+        out[y * 2 + 1] = p1
+        out[16 + y * 2] = p2
+        out[16 + y * 2 + 1] = p3
+    return bytes(out)
+
+
+def plate_tile(n):
+    return (n // 2) * 32 + (n % 2) * 6
+
+
+def insert_graphics(orig_rom, writer, gfx_out_dir=GFX_OUT_DIR):
+    """Import all 8 redrawn graphics groups (Phase 6 gfx/out/*) into the ROM via writer."""
+    gfx_out_dir = Path(gfx_out_dir)
+
+    # 1. Recompress all 7 LC_LZ2 graphics blocks into their original slots
+    for group, block_id in GFX_LZ2_BLOCKS:
+        blk = rombuild.BY_ID[block_id]
+        raw = (gfx_out_dir / group / "tiles.bin").read_bytes()
+        if len(raw) > blk.ulen or len(raw) % 32 != 0:
+            raise ValueError(f"{group}: tiles.bin length {len(raw)} invalid for {block_id} (ulen={blk.ulen})")
+        padded = raw + bytes(blk.ulen - len(raw))
+        enc = rombuild.encode_block(blk, padded)
+        # Immediate roundtrip verification before writing
+        dec, end = lz.lz2_decompress(enc, 0, blk.ulen)
+        assert dec == padded and end == len(enc), f"{group}: LZ2 roundtrip failed"
+        if len(enc) > blk.clen:
+            raise ValueError(f"{group} ({block_id}): recompressed {len(enc)} B > slot {blk.clen} B")
+        slot_bytes = enc + b"\xFF" * (blk.clen - len(enc))
+        writer.put(blk.offset, slot_bytes, f"gfx_{group}_tiles")
+
+    # 2. Write 4 raw BG tilemaps (opening/sanctuary/ending crawls + ending staff credits)
+    for group, off, exp_len in GFX_RAW_MAPS:
+        data = (gfx_out_dir / group / "map.bin").read_bytes()
+        if len(data) != exp_len:
+            raise ValueError(f"{group}: map.bin length {len(data)} != expected {exp_len}")
+        writer.put(off, data, f"gfx_{group}_map")
+
+    # 3. Write 5 rabbit menu $B6B8 rect streams (streams 0, 1, 2, 4 in-place; stream 3 relocated to Bank $29)
+    rm_dir = gfx_out_dir / "rabbit_menus"
+    for n, off, exp_len in RABBIT_INPLACE_STREAMS:
+        data = (rm_dir / f"stream_{n}.bin").read_bytes()
+        if len(data) != exp_len:
+            raise ValueError(f"rabbit_menus stream_{n}: length {len(data)} != expected {exp_len}")
+        orig_hdr = orig_rom[off:off + 4]
+        if data[:4] != orig_hdr:
+            raise ValueError(f"rabbit_menus stream_{n}: header {list(data[:4])} != orig {list(orig_hdr)}")
+        writer.put(off, data, f"gfx_rabbit_stream_{n}")
+
+    s3 = (rm_dir / "stream_3.bin").read_bytes()
+    orig_s3_hdr = orig_rom[RABBIT_STREAM3_ORIG_OFF:RABBIT_STREAM3_ORIG_OFF + 4]
+    assert orig_s3_hdr == bytes([23, 12, 4, 8]), f"unexpected orig stream 3 header {list(orig_s3_hdr)}"
+    assert s3[:4] == bytes([23, 12, 8, 8]) and len(s3) == 132, (
+        f"unexpected widened stream 3: hdr={list(s3[:4])} len={len(s3)}"
+    )
+    writer.put(fo(GFX_BANK, RABBIT_STREAM3_NEW_ADDR), s3, "gfx_rabbit_stream_3")
+
+    loader_off = fo(0, RABBIT_STREAM3_LOADER_PC)
+    orig_loader = bytes([0xA2, 0x0C, 0xA0, 0x8B, 0xA9, 0x17])
+    assert orig_rom[loader_off:loader_off + 6] == orig_loader, (
+        f"rabbit stream 3 loader 00:{RABBIT_STREAM3_LOADER_PC:04X} mismatch"
+    )
+    new_loader = bytes([
+        0xA2, RABBIT_STREAM3_NEW_ADDR & 0xFF,
+        0xA0, (RABBIT_STREAM3_NEW_ADDR >> 8) & 0xFF,
+        0xA9, GFX_BANK,
+    ])
+    writer.put(loader_off, new_loader, "gfx_rabbit_stream_3_loader")
+
+    # 4. Write 24 raw 4bpp opponent/player match nameplates ($0F:9040..$0F:BFBF, cols 0..11; cols 12..15 untouched)
+    plates_dir = gfx_out_dir / "plates"
+    for n in range(PLATE_COUNT):
+        im = Image.open(plates_dir / f"{n:02d}_en.png")
+        if im.mode != "P" or im.size != (48, 16):
+            raise ValueError(f"plate {n:02d}: expected 48x16 mode P, got {im.size} {im.mode}")
+        px = list(im.getdata())
+        t0 = plate_tile(n)
+        for tr in range(2):
+            row_tiles = bytearray()
+            for tc in range(6):
+                tile_px = [px[(tr * 8 + y) * 48 + (tc * 8 + x)] for y in range(8) for x in range(8)]
+                row_tiles += encode_snes4_tile(tile_px)
+            off = PLATES_AT + (t0 + tr * 16) * 32
+            writer.put(off, row_tiles, f"gfx_plate_{n:02d}_r{tr}")
+
+
 def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=None):
-    """Apply VWF engine + script insertion to orig_rom (1 MiB) and return 2 MiB patched ROM."""
+    """Apply VWF engine + script insertion (+ redrawn graphics in translate mode) to orig_rom (1 MiB)."""
     docs = load_scripts()
     if mode == "auto":
         mode = "translate" if has_translations(docs, lang) else "marker"
@@ -414,6 +579,8 @@ def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=No
     insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides)
     insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides)
     insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides)
+    if mode == "translate":
+        insert_graphics(orig_rom, writer)
 
     if writes_path is not None:
         p = Path(writes_path)

@@ -1015,6 +1015,10 @@
    "xy": [
     42,
     200
+   ],
+   "xy_en": [
+    36,
+    200
    ]
   },
   {
@@ -1551,6 +1555,10 @@
    "xy": [
     79,
     84
+   ],
+   "xy_en": [
+    91,
+    84
    ]
   },
   {
@@ -1571,6 +1579,10 @@
    "xy": [
     95,
     123
+   ],
+   "xy_en": [
+    99,
+    123
    ]
   },
   {
@@ -1590,6 +1602,10 @@
    "notes": "Start prompt {A} segment; drawn via $B9EA.",
    "xy": [
     77,
+    176
+   ],
+   "xy_en": [
+    74,
     176
    ]
   },
@@ -1629,6 +1645,10 @@
    "xy": [
     73,
     60
+   ],
+   "xy_en": [
+    84,
+    60
    ]
   },
   {
@@ -1650,6 +1670,10 @@
    "notes": "Level-clear label; pointed to by slot table 00:FB08; drawn via $B9EA.",
    "xy": [
     90,
+    60
+   ],
+   "xy_en": [
+    89,
     60
    ]
   },
@@ -1673,6 +1697,10 @@
    "xy": [
     90,
     60
+   ],
+   "xy_en": [
+    88,
+    60
    ]
   },
   {
@@ -1694,6 +1722,10 @@
    "notes": "Level-clear label; pointed to by slot table 00:FB08; drawn via $B9EA.",
    "xy": [
     90,
+    60
+   ],
+   "xy_en": [
+    88,
     60
    ]
   },
@@ -1717,6 +1749,10 @@
    "xy": [
     90,
     60
+   ],
+   "xy_en": [
+    88,
+    60
    ]
   },
   {
@@ -1739,6 +1775,10 @@
    "xy": [
     82,
     148
+   ],
+   "xy_en": [
+    85,
+    148
    ]
   },
   {
@@ -1759,6 +1799,10 @@
    "status": "done",
    "notes": "Displayed password; pointed to by slot table 00:FB4D; drawn via $B9EA.",
    "xy": [
+    76,
+    148
+   ],
+   "xy_en": [
     76,
     148
    ]
@@ -1783,6 +1827,10 @@
    "xy": [
     85,
     148
+   ],
+   "xy_en": [
+    86,
+    148
    ]
   },
   {
@@ -1805,6 +1853,10 @@
    "xy": [
     85,
     148
+   ],
+   "xy_en": [
+    76,
+    148
    ]
   },
   {
@@ -1826,6 +1878,10 @@
    "notes": "Displayed password; pointed to by slot table 00:FB4D; drawn via $B9EA.",
    "xy": [
     82,
+    148
+   ],
+   "xy_en": [
+    80,
     148
    ]
   },

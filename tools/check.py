@@ -18,7 +18,9 @@ if os.path.isdir(os.path.join(ROOT, 'tests')):
     r = run([sys.executable, '-X', 'utf8', '-m', 'pytest', '-q', 'tests'])
     rc = rc or (0 if r == 5 else r)  # 5 = no tests collected
 if os.path.exists(os.path.join(ROOT, 'tools', 'batches.py')) and os.path.isdir(os.path.join(ROOT, 'work', 'tl')):
-    rc = rc or run([sys.executable, '-X', 'utf8', 'tools/batches.py', 'check'])
+    rc = rc or run([sys.executable, '-X', 'utf8', 'tools/batches.py', 'lint'])
+if os.path.exists(os.path.join(ROOT, 'tools', 'gfx.py')):
+    rc = rc or run([sys.executable, '-X', 'utf8', 'tools/gfx.py', 'check'])
 # story-pass chapters must match script/: a script edit needs chapters + qa_gate init + a re-review
 CHAPTERS = os.path.join(ROOT, 'work', 'qa', 'story', 'chapters')
 if not rc and os.path.isdir(CHAPTERS):

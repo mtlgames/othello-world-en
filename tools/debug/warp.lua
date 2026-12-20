@@ -210,8 +210,8 @@ local SCENES = {
     entry = 0xCECD,
     init = function()
       inject_button(0x00DA0A, 0x7E0068, 0x80, 1)
-      -- Press Select twice on keyboard to scroll to Page 2 (English A-Z, 0-9)
-      inject_button(0x00DA86, 0x7E0069, 0x20, 2)
+      -- Ensure Page 2 (English A-Z, 0-9): press Select only if not already on Page 2
+      inject_button(0x00DA86, 0x7E0069, 0x20, 2, function() return peek(0x7E00D7) ~= 2 end)
     end,
   },
   password_entry_prompt = {

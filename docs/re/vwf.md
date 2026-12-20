@@ -26,13 +26,15 @@ The original text renderer (`$00:B96F`) places **1 character per 16×16 OAM spri
 | `$00:C7F1` | `$02` (was `$04`) | Halve setup menu typewriter delay for English |
 | `$00:EA8C` | `$04` (was `$08`) | Halve password reveal & world-clear rabbit typewriter delay for English |
 | `$00:EAE8` | `$7C,$79,$75,$72,$6E` | Re-center 0..4-char English player name inside password frame (center `X=124`) |
+| `$00:DBC2` | `LDA #$02; STA $D7; NOP; NOP` | Default name/password entry keyboard to English page 2 (falls through into `$00:DBC8`, D10) |
+| `$00:E416` | `LDX #$00; LDY #$80; LDA #$29` | Relocated widened rabbit menu stream 3 (`$29:8000`, 132 B, patched by `tools/insert.py`, D11) |
 
 ## WRAM Usage (verified free)
 
 - `$0A1A`–`$0A35` (28 B inside replaced `$0A1A..$0A93` glyph cache, zeroed by `$00:B85A`): VWF state variables.
 - `$7E:E800`–`$7E:EB3F` (verified 0 writes on original ROM via `watch.lua` + Bank `$00` scan): `CUR_TOP` (`$E800`), `SPILL_TOP` (`$E900`), `CUR_BOT` (`$EA00`), `SPILL_BOT` (`$EB00`).
 
-## Expanded 2 MiB Bank Map (`$20`–`$28`)
+## Expanded 2 MiB Bank Map (`$20`–`$29`)
 
 | Bank | Contents |
 |---|---|
@@ -40,3 +42,4 @@ The original text renderer (`$00:B96F`) places **1 character per 16×16 OAM spri
 | `$21`–`$26` | Relocated in-match dialogue tables & 2-line strings (one 32 KB bank per world `0..5`; pointed to by `$1C:8000`) |
 | `$27` | Relocated opponent pre-match intros (20 intros; pointed to by `$00:C476`) |
 | `$28` | Relocated Bank `$00` UI strings & password strings (31 direct `$C5/$C6/$C7` sites + `$DE83`, `$FB08`, `$FB4D`; default name `ui_00_828E` stays in-place at `$00:828E`, max 3 chars + NUL) |
+| `$29` | `$8000`–`$8083` relocated widened rabbit menu stream 3 (`$B6B8`, 132 B, loader `$00:E416`, D11) |

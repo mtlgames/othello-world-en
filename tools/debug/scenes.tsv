@@ -17,7 +17,7 @@ intro_spiral	7E0035=0F	340
 rabbit_intro_q1	7E00BA=88	650
 rabbit_intro_color	7E00B9=24	650
 rabbit_intro_timelimit	7E00B9=04	650
-rabbit_intro_limit_min	7E00B9=0C	650
+rabbit_intro_limit_min	7E00BB=29	650
 rabbit_intro_help	7E00B9=50	650
 
 # 4. Name & Password Entry (Graphics #4)

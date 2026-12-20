@@ -115,6 +115,16 @@ org $00EA8C
 org $00EAE8
     db $7C, $79, $75, $72, $6E
 
+; Default name/password entry keyboard to English page ($D7 = 2; docs/decisions.md D10).
+; Original $00:DBC2..$00:DBC7: STZ $D7 (64 D7); JSR $DBC8 (20 C8 DB); RTS (60).
+; Falls straight through into $00:DBC8 (sets BG3 H-scroll from $DDE2[$D7*2] and returns).
+org $00DBC2
+    LDA #$02
+    STA $D7
+    NOP
+    NOP
+assert pc() == $00DBC8
+
 ; =============================================================================
 ; Bank $20: Font Data & VWF Engine Code
 ; =============================================================================
