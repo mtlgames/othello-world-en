@@ -84,9 +84,13 @@ HOOK_ORIGINALS = [
     (0x0039EA, bytes.fromhex("A000B7C585"), "hook_B9EA"),
     (0x0039F8, bytes.fromhex("A200BD940A"), "hook_B9F8"),
     (0x005941, bytes.fromhex("64D1A5D10A"), "hook_D941"),
+    (0x005A8A, bytes.fromhex("F013"), "hook_DA8A"),
     (0x005BC2, bytes.fromhex("64D720C8DB60"), "hook_DBC2"),
     (0x0047F1, bytes([0x04]), "delay_C7F1"),
     (0x006A8C, bytes([0x08]), "delay_EA8C"),
+    (0x000979, bytes.fromhex("A9C685C3"), "hook_8979"),
+    (0x000F80, bytes.fromhex("BD3F0BF003"), "hook_8F80"),
+    (0x0015B9, bytes.fromhex("A203BDCB97"), "hook_95B9"),
     (0x006AE8, bytes.fromhex("4F716C6964"), "name_x_EAE8"),
 ]
 
@@ -318,6 +322,7 @@ def insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides):
 
     new_l1 = bytearray()
     written_entries = set()
+    str_addrs = {}
     for w in range(6):
         bank = WORLD_BANKS[w]
         n_opp = opp_counts[w]
@@ -356,6 +361,7 @@ def insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides):
                     txt = entry_text(e, mode, lang, overrides)
                     raw = encode_lines(tbl, txt, expected_lines=2, eid=eid)
                     entry_addr[eid] = str_pos
+                    str_addrs[eid] = (bank << 16) | str_pos
                     buf += raw
                     str_pos += len(raw)
                     written_entries.add(eid)
@@ -374,6 +380,7 @@ def insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides):
         f"match count mismatch: wrote {len(written_entries)} != {len(docs['bank1c_match.json']['entries'])}"
     )
     writer.put(fo(0x1C, 0x8000), new_l1, "match_l1_ptrs")
+    return str_addrs
 
 
 def insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides):
@@ -382,6 +389,7 @@ def insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides):
     assert len(entries) == 20
     buf = bytearray()
     ptrs = bytearray()
+    str_addrs = {}
     for e in entries:
         slot = 0xC476 + e["intro"] * 3
         orig_ptr = orig_rom[fo(0, slot)] | (orig_rom[fo(0, slot) + 1] << 8) | (orig_rom[fo(0, slot) + 2] << 16)
@@ -389,6 +397,7 @@ def insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides):
         assert orig_ptr == ((exp_b << 16) | exp_a), f"{e['id']}: slot {slot:04X} orig {orig_ptr:06X} != {e['ptr']}"
 
         addr = 0x8000 + len(buf)
+        str_addrs[e["id"]] = (INTRO_BANK << 16) | addr
         txt = entry_text(e, mode, lang, overrides)
         raw = encode_lines(tbl, txt, expected_lines=None, eid=e["id"]) + b"\x00"
         buf += raw
@@ -398,6 +407,7 @@ def insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides):
         raise ValueError(f"Opponent intros overflowed Bank ${INTRO_BANK:02X}: {len(buf)} > 32768 B")
     writer.put(fo(INTRO_BANK, 0x8000), buf, "intros_bank27")
     writer.put(fo(0, 0xC476), ptrs, "intro_ptrs")
+    return str_addrs
 
 
 def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
@@ -406,6 +416,7 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
     buf = bytearray()
     new_addr = {}  # orig 16-bit ptr -> new 16-bit addr in Bank $28
     entry_by_ptr = {}  # orig 16-bit ptr -> script entry
+    str_addrs = {}
 
     for e in entries:
         _, orig_ptr = parse_addr(e["ptr"])
@@ -418,10 +429,12 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
                 raise ValueError(f"ui_00_828E default name too long ({len(raw)} > 4 B): {txt!r}")
             raw = raw.ljust(4, b"\x00")
             writer.put(fo(0, 0x828E), raw, "ui_00_828E")
+            str_addrs[e["id"]] = 0x00828E
             continue
 
         addr = 0x8000 + len(buf)
         new_addr[orig_ptr] = addr
+        str_addrs[e["id"]] = (UI_BANK << 16) | addr
         if e["kind"] == "xy_cstr":
             xy = e.get("xy_en", e["xy"])
             raw = bytes([xy[0], xy[1]]) + tbl.encode(txt) + b"\x00"
@@ -484,6 +497,13 @@ def insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides):
         na = new_addr[optr]
         new_tbl += bytes([na & 0xFF, na >> 8])
     writer.put(fo(0, tbl_addr), new_tbl, f"ui_tbl_{tbl_addr:04X}")
+
+    # Patch $00:97CB..$00:97CE: 2-byte Bank $28 pointer to ui_00_97CB ("ALICE\0") + 00 00
+    alice_off = fo(0, 0x97CB)
+    assert orig_rom[alice_off:alice_off + 4] == bytes.fromhex("81A88D00"), "ui_00_97CB original bytes mismatch"
+    na = new_addr[0x97CB]
+    writer.put(alice_off, bytes([na & 0xFF, na >> 8, 0x00, 0x00]), "ui_00_97CB_ptr")
+    return str_addrs
 
 
 encode_snes4_tile = gfx.encode_snes4
@@ -568,7 +588,16 @@ def insert_graphics(orig_rom, writer, gfx_out_dir=GFX_BUILD_DIR):
             writer.put(off, row_tiles, f"gfx_plate_{n:02d}_r{tr}")
 
 
-def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=None, gfx_out_dir=None):
+def apply_patch(
+    orig_rom,
+    mode="auto",
+    lang="en",
+    overrides=None,
+    writes_path=None,
+    gfx_out_dir=None,
+    strings_path=None,
+    text_export_path=None,
+):
     """Apply VWF engine + script insertion (+ freshly built redrawn graphics in translate mode) to orig_rom."""
     docs = load_scripts()
     if mode == "auto":
@@ -581,9 +610,10 @@ def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=No
     writer = Writer(orig_rom, rom)
 
     assemble_vwf(orig_rom, rom, writer)
-    insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides)
-    insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides)
-    insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides)
+    str_addrs = {}
+    str_addrs.update(insert_match_dialogue(orig_rom, docs, tbl, writer, mode, lang, overrides))
+    str_addrs.update(insert_intros(orig_rom, docs, tbl, writer, mode, lang, overrides))
+    str_addrs.update(insert_ui(orig_rom, docs, tbl, writer, mode, lang, overrides))
     if mode == "translate":
         if gfx_out_dir is None:
             with tempfile.TemporaryDirectory(prefix="ow_gfx_") as td:
@@ -597,4 +627,22 @@ def apply_patch(orig_rom, mode="auto", lang="en", overrides=None, writes_path=No
         p = Path(writes_path)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("\n".join(writer.log) + "\n", encoding="utf-8", newline="\n")
+    if strings_path is not None:
+        p = Path(strings_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        lines = [f"{eid}\t{addr:06X}" for eid, addr in str_addrs.items()]
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    if text_export_path is not None:
+        p = Path(text_export_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        rows = ["id\tgroup\tjp\ten"]
+        for fname in ("bank1c_match.json", "bank1c_intros.json", "bank00_ui.json", "bank1c_orphans.json"):
+            doc = docs.get(fname)
+            if not doc:
+                continue
+            for e in doc["entries"]:
+                jp = e.get("jp", "").replace("\t", " ").replace("\n", "\\n")
+                en = e.get(lang, "").replace("\t", " ").replace("\n", "\\n")
+                rows.append(f"{e['id']}\t{e.get('box', '')}\t{jp}\t{en}")
+        p.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     return bytes(rom), mode

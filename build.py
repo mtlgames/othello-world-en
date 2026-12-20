@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "rom", "Othello World (Japan).sfc")
 OUT = os.path.join(ROOT, "build", "othello_world_en.sfc")
 WRITES = os.path.join(ROOT, "build", "writes.txt")
+STRINGS = os.path.join(ROOT, "build", "strings.tsv")
+TEXT_EXPORT = os.path.join(ROOT, "build", "text.tsv")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 
@@ -61,6 +63,8 @@ def main(argv=None):
             overrides=parse_overrides(a.override),
             writes_path=WRITES,
             gfx_out_dir=os.path.join(ROOT, "build", "gfx"),
+            strings_path=STRINGS,
+            text_export_path=TEXT_EXPORT,
         )
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

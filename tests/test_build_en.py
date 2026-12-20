@@ -139,9 +139,14 @@ def collect_and_validate_live_lines(orig, rom, mode="translate"):
             target = rom[soff] | (rom[soff + 1] << 8)
             assert 0x8000 <= target <= 0xFFFF
             roots[orig_ptr] = (soff, target)
+    # 2P White name pointer at $00:97CB -> Bank $28 ui_00_97CB
+    aoff = insert.fo(0, 0x97CB)
+    atarget = rom[aoff] | (rom[aoff + 1] << 8)
+    assert 0x8000 <= atarget <= 0xFFFF
+    roots[0x97CB] = (aoff, atarget)
 
     ui_entries = [e for e in docs["bank00_ui.json"]["entries"] if e["id"] != "ui_00_828E"]
-    assert len(ui_entries) == 100
+    assert len(ui_entries) == 101
     cursor = 0x8000
     last_slot = None
     bank28_base = insert.fo(insert.UI_BANK, 0x8000)
@@ -257,6 +262,9 @@ def test_bank00_hooks_do_not_swallow_branch_targets():
 
     # Multi-byte Bank $00 code hooks (inclusive SNES PC spans):
     hook_spans = [
+        ("hook_8979", 0x8979, 0x897C),
+        ("hook_8F80", 0x8F80, 0x8F8C),
+        ("hook_95B9", 0x95B9, 0x95C3),
         ("hook_B96F", 0xB96F, 0xB982),
         ("hook_B9CB", 0xB9CB, 0xB9E9),
         ("hook_B9EA", 0xB9EA, 0xB9F7),
@@ -265,6 +273,7 @@ def test_bank00_hooks_do_not_swallow_branch_targets():
         ("hook_DA8A", 0xDA8A, 0xDA8B),
         ("hook_DBC2", 0xDBC2, 0xDBC7),
         ("stream3_E416", 0xE416, 0xE41B),
+        ("hook_EAD3", 0xEAD3, 0xEAD7),
     ]
     orig_rom = ROM_PATH.read_bytes()
     orig = orig_rom[:0x8000]
@@ -286,11 +295,15 @@ def test_bank00_hooks_do_not_swallow_branch_targets():
     # 2. Disassemble actual code regions surrounding each hook (tracking M/X width via dis65816)
     #    and verify no branch/jump/call instruction lands strictly inside any hook span.
     code_windows = [
+        (0x8950, 0x89C0),  # HUD player name draw surrounding 8979
+        (0x8F60, 0x8FC0),  # Match WIN name draw surrounding 8F80
+        (0x9580, 0x9600),  # 2P match setup surrounding 95B9
         (0xB85A, 0xBAC0),  # text engine & nameplate loader surrounding B96F, B9CB, B9EA, B9F8
         (0xD896, 0xD9DC),  # name/password setup & prompt surrounding D941
         (0xDA70, 0xDB20),  # keyboard SELECT/A/B loop surrounding DA8A
         (0xDB39, 0xDC2F),  # keyboard init & lookup surrounding DBC2
         (0xE3FE, 0xE630),  # rabbit setup menu loaders & loops surrounding E416
+        (0xEA90, 0xEB20),  # password reveal player name draw surrounding EAC9
     ]
     branch_ops = {"BPL", "BMI", "BVC", "BVS", "BRA", "BRL", "BCC", "BCS", "BNE", "BEQ", "JMP", "JSR"}
     for start_pc, end_pc in code_windows:

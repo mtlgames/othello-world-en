@@ -67,6 +67,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | ねむり姫 | Sleeping Beauty | | | |
 | フリッツ | Fritz | | the dolphin | |
 | トックリせんせい | the Tortoise | | Mock Turtle's teacher (Alice) | |
+| アナゴ / アナゴのせんせい | the Conger Eel | | Mock Turtle's other teacher (Alice: the Drawling-master) | |
 | ネズミ / ウシ / トラ | Rat / Ox / Tiger | | Tamenori's zodiac animals | |
 
 ## Places

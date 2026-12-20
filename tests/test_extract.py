@@ -40,8 +40,8 @@ def test_extracted_json_matches_original_rom():
     assert len(docs[F_INTROS]["entries"]) == 20
     assert sum(len(e["jp"].split("\n")) for e in docs[F_INTROS]["entries"]) == 360
     assert len(docs[F_ORPHANS]["entries"]) == 2
-    assert len(docs[F_UI]["entries"]) == 101
-    assert len(entries) == 1329
+    assert len(docs[F_UI]["entries"]) == 102
+    assert len(entries) == 1330
 
 
 def test_expected_ui_and_orphan_texts():
@@ -53,6 +53,7 @@ def test_expected_ui_and_orphan_texts():
     assert orphans["orphan_1C_F143"]["slots"] == []
     ui = {e["id"]: e for e in docs[F_UI]["entries"]}
     assert ui["ui_00_828E"]["jp"] == "あなた"
+    assert ui["ui_00_97CB"]["jp"] == "アリス"
     assert ui["ui_00_8D10"]["jp"] == "WINS!"
     assert ui["ui_00_8D10"]["xy"] == [48, 112]
     assert ui["ui_00_9452"]["jp"] == "ヒントはあと"
@@ -72,7 +73,7 @@ def test_roundtrip_encode_decode_every_string():
     rom, table = inputs()
     docs, entries, nontext = loaded()
     n = extract.verify_roundtrip(rom, table, docs)
-    assert n == 2877
+    assert n == 2878
     # Also directly decode and re-encode every original string byte sequence.
     for e in entries:
         bank, addr = extract.parse_addr(e["addr"])
@@ -93,7 +94,7 @@ def test_text_ranges_fully_covered_no_gaps_or_overlaps():
     rom, table = inputs()
     docs, entries, nontext = loaded()
     total = extract.verify_coverage(docs, nontext)
-    assert total == 30959
+    assert total == 30963
     # Independently prove each declared byte is owned by exactly one record/span.
     covered = {}
     for e in entries:

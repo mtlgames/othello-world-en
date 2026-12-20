@@ -20,6 +20,7 @@
 001004-00100F  # UI immediate load site $00:9004
 001017-001022  # UI immediate load site $00:9017
 0017B1-0017BC  # UI immediate load site $00:97B1
+0017CB-0017CE  # ui_00_97CB 2P White name Bank $28 pointer ($00:97CB..$00:97CE)
 003D4F-003D5A  # UI immediate load site $00:BD4F
 004266-004271  # UI immediate load site $00:C266
 004476-0044B1  # 20 x 3-byte opponent intro pointers ($00:C476..$00:C4B1)

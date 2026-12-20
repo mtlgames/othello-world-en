@@ -110,10 +110,32 @@ org $00C7F1
 org $00EA8C
     db $04              ; was $08 frames/char
 
-; Re-center player name X positions on password reveal screen (inner frame X=72..175, center=124)
-; Indexed by player name length 0..4 (English uppercase avg ~7 px/char).
-org $00EAE8
-    db $7C, $79, $75, $72, $6E
+; Center player name ($0B3F) in the 48-px HUD nameplate (X=198..246)
+; Original $00:8979..$00:897C: LDA #$C6 (A9 C6); STA $C3 (85 C3).
+org $008979
+    JSL vwf_center_hud_name
+assert pc() == $00897D
+
+; Center player name ($0B3F) on match WIN banner (board inner X=40..135, center=88, $C8=+8)
+; Original $00:8F80..$00:8F8C: loop measuring $0B3F length + LDA $8D0B,x; STA $C3 (13 B).
+org $008F80
+    JSL vwf_center_win_name
+    fillbyte $EA : fill 9
+assert pc() == $008F8D
+
+; Copy 2-Player White name ("ALICE\0") from Bank $28 pointer at $00:97CB into $0B3F..$0B44
+; Original $00:95B9..$00:95C3: LDX #$03; LDA $97CB,x; STA $0B3F,x; DEX; BPL $95BB (11 B).
+org $0095B9
+    JSL vwf_copy_2p_name
+    fillbyte $EA : fill 7
+assert pc() == $0095C4
+
+; Center player name ($0B3F) on password reveal screen (inner frame X=72..175, center=124)
+; Original $00:EAD3..$00:EAD7: LDA $EAE8,x (BD E8 EA); STA $C3 (85 C3) (5 B).
+org $00EAD3
+    JSL vwf_center_pw_name
+    NOP
+assert pc() == $00EAD8
 
 ; Default name/password entry keyboard to English page ($D7 = 2; docs/decisions.md D10, D12).
 ; Original $00:DBC2..$00:DBC7: STZ $D7 (64 D7); JSR $DBC8 (20 C8 DB); RTS (60).
@@ -918,6 +940,153 @@ vwf_check_password:
     LDA $D1
     INC A
     STA $CF
+    RTL
+
+; -----------------------------------------------------------------------------
+; vwf_copy_2p_name: Entry for $00:95B9 (2-Player White name copy -> $0B3F..$0B44)
+; Reads 16-bit Bank !UI_BANK pointer from $00:97CB..$00:97CC and copies up to
+; 6 bytes (including NUL terminator, e.g. "ALICE\0") into WRAM $0B3F..$0B44.
+; Entry/Exit: M=8, X=8
+; -----------------------------------------------------------------------------
+vwf_copy_2p_name:
+    LDA $C5 : PHA
+    LDA $C6 : PHA
+    LDA $C7 : PHA
+    LDA.l $0097CB
+    STA $C5
+    LDA.l $0097CC
+    STA $C6
+    LDA.b #!UI_BANK
+    STA $C7
+    LDY #$00
+.loop:
+    LDA [$C5],y
+    STA $0B3F,y
+    BEQ .done
+    INY
+    CPY #$05
+    BCC .loop
+    LDA #$00
+    STA $0B3F,y
+.done:
+    PLA : STA $C7
+    PLA : STA $C6
+    PLA : STA $C5
+    RTL
+
+; -----------------------------------------------------------------------------
+; vwf_center_hud_name: Entry for $00:8979 (top-right/bottom-right match HUD name)
+; Measures exact VWF width of NUL-terminated name at $0B3F (up to 6 chars) and
+; sets $C3 = 198 + max(0, (48 - width) / 2) to center inside the 48-px slot.
+; Entry/Exit: M=8, X=8
+; -----------------------------------------------------------------------------
+vwf_center_hud_name:
+    PHX : PHY
+    LDY #$00
+    STZ !VWF_ADV
+.loop:
+    LDA $0B3F,y
+    BEQ .done
+    TAX
+    LDA.l !FONT_WIDTHS,x
+    CLC
+    ADC !VWF_ADV
+    STA !VWF_ADV
+    INY
+    CPY #$06
+    BCC .loop
+.done:
+    LDA #$30                ; 48 px nameplate slot width
+    SEC
+    SBC !VWF_ADV
+    BCS .fit
+    LDA #$00
+.fit:
+    LSR A
+    CLC
+    ADC #$C6                ; slot left X = 198 ($C6)
+    STA $C3
+    PLY : PLX
+    RTL
+
+; -----------------------------------------------------------------------------
+; vwf_center_win_name: Entry for $00:8F80 ("<name> WINS!" board overlay X)
+; Measures exact VWF width of $0B3F with +$08 extra spacing per char (matching
+; $00:8F8D LDA #$08; STA $C8) and sets $C3 = 88 - span / 2 (works for 1..5 chars).
+; Entry/Exit: M=8, X=8
+; -----------------------------------------------------------------------------
+vwf_center_win_name:
+    PHX : PHY
+    LDY #$00
+    STZ !VWF_ADV
+.loop:
+    LDA $0B3F,y
+    BEQ .done
+    TAX
+    LDA.l !FONT_WIDTHS,x
+    CLC
+    ADC #$08                ; +$08 extra spacing per character
+    ADC !VWF_ADV
+    STA !VWF_ADV
+    INY
+    CPY #$06
+    BCC .loop
+.done:
+    LDA !VWF_ADV
+    CMP #$09
+    BCC .empty
+    SEC
+    SBC #$09                ; subtract trailing +8 extra + 1 inter-glyph gap
+    LSR A                   ; half-width
+    STA !VWF_ADV
+    LDA #$58                ; board center X = 88 ($58)
+    SEC
+    SBC !VWF_ADV
+    STA $C3
+    PLY : PLX
+    RTL
+.empty:
+    LDA #$58
+    STA $C3
+    PLY : PLX
+    RTL
+
+; -----------------------------------------------------------------------------
+; vwf_center_pw_name: Entry for $00:EAD3 (password reveal screen player name X)
+; Measures exact VWF pixel width W of NUL-terminated $0B3F (up to 6 chars) and
+; sets $C3 = 123 - floor(W / 2) (or 124 if empty) to center inside X=72..175.
+; Entry/Exit: M=8, X=8
+; -----------------------------------------------------------------------------
+vwf_center_pw_name:
+    PHX : PHY
+    LDY #$00
+    STZ !VWF_ADV
+.loop:
+    LDA $0B3F,y
+    BEQ .done
+    TAX
+    LDA.l !FONT_WIDTHS,x
+    CLC
+    ADC !VWF_ADV
+    STA !VWF_ADV
+    INY
+    CPY #$06
+    BCC .loop
+.done:
+    LDA !VWF_ADV
+    BEQ .empty
+    LSR A                   ; floor(W / 2)
+    STA !VWF_ADV
+    LDA #$7B                ; 123 = floor((72 + 175) / 2)
+    SEC
+    SBC !VWF_ADV
+    STA $C3
+    PLY : PLX
+    RTL
+.empty:
+    LDA #$7C                ; 124
+    STA $C3
+    PLY : PLX
     RTL
 
 assert pc() <= $20C000

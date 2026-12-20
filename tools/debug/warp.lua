@@ -17,10 +17,24 @@ local function poke16(a, v)
   poke(a + 1, (v >> 8) & 0xFF)
 end
 
+local function encode_en_char(ch)
+  local b = string.byte(ch)
+  if b >= 0x41 and b <= 0x5A then return 0x51 + (b - 0x41) end -- A-Z
+  if b >= 0x30 and b <= 0x39 then return 0x6B + (b - 0x30) end -- 0-9
+  if b >= 0x61 and b <= 0x7A then return 0x01 + (b - 0x61) end -- a-z
+  if b == 0x20 then return 0x80 end
+  return 0x51
+end
+
 local function write_default_name()
   -- Copy the ROM's own default name from $00:828E..$00:8291 (works on both JP and EN builds)
   for i = 0, 3 do poke(0x7E0B3F + i, peek(0x00828E + i)) end
   poke(0x7E0B43, 0x00)
+  if PLAYER_NAME and #PLAYER_NAME > 0 then
+    local n = math.min(#PLAYER_NAME, 4)
+    for i = 1, n do poke(0x7E0B3E + i, encode_en_char(PLAYER_NAME:sub(i, i))) end
+    for i = n + 1, 5 do poke(0x7E0B3E + i, 0x00) end
+  end
 end
 
 local function clear_defeated()
@@ -72,6 +86,16 @@ local function fill_board_black_pass()
   poke(0x7E01BA + 0, 2)
   poke(0x7E01BA + 1, 1)
   poke(0x7E01BA + 2, 0)
+end
+
+local function fill_board_white_pass()
+  -- Black everywhere except (1,0)=W, (2,0)=empty, (1,1)=W, (2,1)=empty.
+  -- Black plays (2,0) flipping (1,0); then White has 0 legal moves while Black still has (2,1) -> WHITE PASS!
+  for i = 0, 63 do poke(0x7E01BA + i, 1) end
+  poke(0x7E01BA + 1, 2)
+  poke(0x7E01BA + 2, 0)
+  poke(0x7E01BA + 9, 2)
+  poke(0x7E01BA + 10, 0)
 end
 
 -- Helper: inject a one-shot button bit into $68 (A=$80) or $69 (Start=$10, Select=$20)
@@ -413,6 +437,20 @@ local SCENES = {
       end)
     end,
   },
+  match_pass_white = {
+    entry = 0x81CE,
+    wram = { [0x7E002C] = 1, [0x7E002D] = 0, [0x7E00A5] = 0, [0x7E000C] = 5, [0x7E00AA] = 1 },
+    init = function()
+      set_no_timelimit()
+      local done = false
+      L.on_exec(0x008B3A, 0x008B3A, function()
+        if not done then
+          fill_board_white_pass()
+          done = true
+        end
+      end)
+    end,
+  },
   match_win = {
     entry = 0x81CE,
     wram = { [0x7E002C] = 1, [0x7E002D] = 0, [0x7E00A5] = 0, [0x7E000C] = 5, [0x7E00AA] = 0 },
@@ -484,6 +522,47 @@ local SCENES = {
       end)
     end,
   },
+  match_rabbit_tutorial_full = {
+    entry = 0x825F,
+    init = function()
+      set_no_timelimit()
+      poke(0x7E00AA, 0)
+      local done = false
+      L.on_exec(0x008DC8, 0x008DC8, function()
+        if not done then
+          poke(0x7E00A7, 3)
+          poke(0x7E00A8, 2)
+          poke(0x7E0B5D, 9)
+          poke(0x7E0068, peek(0x7E0068) | 0x80)
+          done = true
+        end
+      end)
+      -- Page 1 ("One moment, please.") waits at $8C8B; pages 2..6 ($8A41 loop) wait at $8508!
+      local page = 0
+      local pending = false
+      local wait = 0
+      local function handle_wait()
+        if not pending and page < 6 then
+          pending = true
+          wait = 4
+        elseif pending and wait == 0 then
+          poke(0x7E0068, peek(0x7E0068) | 0x80)
+          pending = false
+        end
+      end
+      L.on_exec(0x008C8B, 0x008C8B, handle_wait)
+      L.on_exec(0x008508, 0x008508, handle_wait)
+      L.on_frame(function()
+        if pending and wait > 0 then
+          wait = wait - 1
+          if wait == 0 then
+            page = page + 1
+            L.shot(string.format("tut_p%02d.png", page))
+          end
+        end
+      end)
+    end,
+  },
   match_rabbit_win = {
     entry = 0x825F,
     init = function()
@@ -497,6 +576,49 @@ local SCENES = {
         end
       end)
       inject_button(0x008C8B, 0x7E0068, 0x80, 1) -- past pre-tally pause -> Rabbit win speech ($89FA)
+    end,
+  },
+  match_rabbit_win_full = {
+    entry = 0x825F,
+    init = function()
+      set_no_timelimit()
+      poke(0x7E00AA, 0)
+      local done = false
+      L.on_exec(0x008B3A, 0x008B3A, function()
+        if not done then
+          fill_board(4, 0)
+          done = true
+        end
+      end)
+      local count = 0
+      local pending = false
+      local wait = 0
+      local function handle_wait()
+        if count == 0 then
+          -- Skip pre-tally pause immediately
+          poke(0x7E0068, peek(0x7E0068) | 0x80)
+          count = 1
+          return
+        end
+        if not pending and count <= 3 then
+          pending = true
+          wait = 4
+        elseif pending and wait == 0 then
+          poke(0x7E0068, peek(0x7E0068) | 0x80)
+          pending = false
+          count = count + 1
+        end
+      end
+      L.on_exec(0x008C8B, 0x008C8B, handle_wait)
+      L.on_exec(0x008508, 0x008508, handle_wait)
+      L.on_frame(function()
+        if pending and wait > 0 then
+          wait = wait - 1
+          if wait == 0 then
+            L.shot(string.format("win_p%02d.png", count))
+          end
+        end
+      end)
     end,
   },
   match_rabbit_lose = {
@@ -530,6 +652,120 @@ local SCENES = {
   },
   password_reveal_0 = {
     entry = 0xEB34,
+    init = function()
+      if PW_LEVEL then
+        local done = false
+        L.on_exec(0x00EB7C, 0x00EB7C, function()
+          if not done then
+            emu.setState({ ["cpu.a"] = PW_LEVEL })
+            done = true
+          end
+        end)
+      end
+    end,
+  },
+  password_reveal_1 = {
+    entry = 0xEB34,
+    init = function()
+      local done = false
+      L.on_exec(0x00EB7C, 0x00EB7C, function()
+        if not done then emu.setState({ ["cpu.a"] = 1 }); done = true end
+      end)
+    end,
+  },
+  password_reveal_2 = {
+    entry = 0xEB34,
+    init = function()
+      local done = false
+      L.on_exec(0x00EB7C, 0x00EB7C, function()
+        if not done then emu.setState({ ["cpu.a"] = 2 }); done = true end
+      end)
+    end,
+  },
+  password_reveal_3 = {
+    entry = 0xEB34,
+    init = function()
+      local done = false
+      L.on_exec(0x00EB7C, 0x00EB7C, function()
+        if not done then emu.setState({ ["cpu.a"] = 3 }); done = true end
+      end)
+    end,
+  },
+  password_reveal_4 = {
+    entry = 0xEB34,
+    init = function()
+      local done = false
+      L.on_exec(0x00EB7C, 0x00EB7C, function()
+        if not done then emu.setState({ ["cpu.a"] = 4 }); done = true end
+      end)
+    end,
+  },
+  keyboard_select_check = {
+    entry = 0xCECD,
+    init = function()
+      inject_button(0x00DA0A, 0x7E0068, 0x80, 1)
+      local pressed = 0
+      L.on_exec(0x00DA86, 0x00DA86, function()
+        if pressed < 3 then
+          poke(0x7E0069, peek(0x7E0069) | 0x20) -- press SELECT 3 times
+          pressed = pressed + 1
+        end
+      end)
+      L.on_exec(0x00DA9F, 0x00DA9F, function()
+        if pressed > 0 and pressed <= 3 then
+          L.log(string.format("SELECT_CHECK press=%d D7=%d", pressed, peek(0x7E00D7)))
+          if pressed == 3 then pressed = 4 end
+        end
+      end)
+    end,
+  },
+  stress_pw_all = {
+    entry = 0xCECD,
+    init = function()
+      -- Test submitting all 6 English passwords + 20-char wrong password through $00:D941 (vwf_check_password)
+      -- Order: wrong (20 W's -> $CF=0, loops back to password entry), then each valid password -> log $CF!
+      local cases = {
+        { name = "WRONG20", text = "WWWWWWWWWWWWWWWWWWWW", expect = 0 },
+        { name = "PW1", text = "OTHELLOWORLD", expect = 1 },
+        { name = "PW2", text = "BEYONDRAINBOW", expect = 2 },
+        { name = "PW3", text = "BABELTOWER", expect = 3 },
+        { name = "PW4", text = "BEYONDTHUNDER", expect = 4 },
+        { name = "PW5", text = "BEYONDLIGHT", expect = 5 },
+        { name = "PW6", text = "LONGLIVEMARX", expect = 6 },
+      }
+      local idx = 0
+      local submitted_name = false
+      inject_button(0x00DA0A, 0x7E0068, 0x80, 20) -- auto-dismiss prompt bubbles
+      L.on_exec(0x00DA7D, 0x00DA7D, function()
+        if not submitted_name then
+          -- First entry is player name (1 char 'A')
+          poke(0x7E0B44, encode_en_char("A"))
+          poke(0x7E0B45, 0x00)
+          poke(0x7E0069, peek(0x7E0069) | 0x10)
+          submitted_name = true
+          return
+        end
+        if idx < #cases then
+          idx = idx + 1
+          local c = cases[idx]
+          for i = 0, 20 do poke(0x7E0B44 + i, 0x00) end
+          for i = 1, #c.text do poke(0x7E0B43 + i, encode_en_char(c.text:sub(i, i))) end
+          poke(0x7E0069, peek(0x7E0069) | 0x10)
+        end
+      end)
+      -- Hook $00:D945 (RTS of $00:D941 hook) to check $CF and keep looping for remaining test cases
+      L.on_exec(0x00D945, 0x00D945, function()
+        if idx >= 1 and idx <= #cases then
+          local c = cases[idx]
+          local got = peek(0x7E00CF)
+          L.log(string.format("PW_CHECK %s got=%d expect=%d %s", c.name, got, c.expect, got == c.expect and "OK" or "FAIL"))
+          if idx < #cases then
+            -- Force mismatch after logging so the game stays on password entry for the next test case!
+            poke(0x7E00CF, 0)
+          end
+        end
+      end)
+    end,
   },
   trans_w1_w2 = {
     entry = 0xEC80,
@@ -628,6 +864,9 @@ L.on_exec(0x0084F3, 0x0084F3, function()
   if cfg.wram then
     for a, v in pairs(cfg.wram) do poke(a, v) end
   end
+  if WORLD_OVERRIDE then poke(0x7E002C, WORLD_OVERRIDE) end
+  if OPP_OVERRIDE then poke(0x7E002D, OPP_OVERRIDE) end
+  if HINT_COUNT then poke(0x7E000C, HINT_COUNT) end
   if cfg.init then cfg.init() end
   if cfg.entry then
     poke16(0x7E0000 + sp + 1, cfg.entry - 1)

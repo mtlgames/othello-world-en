@@ -38,6 +38,7 @@ TEXT_RANGES = [
     ("00:828E", "00:8291"),
     ("00:8D10", "00:8D5C"),
     ("00:9423", "00:952C"),
+    ("00:97CB", "00:97CE"),
     ("00:C476", "00:C4B1"),
     ("00:C7FE", "00:C8AB"),
     ("00:CFB7", "00:CFEF"),
@@ -356,6 +357,10 @@ class Extractor:
                 self._ui_xy(0, ptr, "match_box", "Bottom match box UI text; drawn via $B9EA.")
             else:
                 self._ui_cstr(0, ptr, "match_box", "Bottom match box UI text; plain NUL string drawn via $B9CB.")
+
+        # 00:97CB 2-Player White default name ('アリス' + NUL, copied to $0B3F by $00:95B9)
+        self._ui_cstr(0, 0x97CB, "player_name",
+                      "2-Player White name copied to WRAM $0B3F by $00:95B9 (originally 3-char 'アリス' + NUL).")
 
         # 00:C7FE-C8AB setup menus (split into exact geometry sub-groups for width gate)
         segs_c7fe = [
