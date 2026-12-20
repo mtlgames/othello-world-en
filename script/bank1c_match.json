@@ -1613,7 +1613,7 @@
     "1C:9CEE"
    ],
    "jp": "すこしは 僕のチカラを\nおもいしったかい!",
-   "en": "Gee, now do you see\nhow strong I am?!",
+   "en": "Ha! Now do you see\nhow strong I am?!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -1721,7 +1721,7 @@
     "1C:9CF6"
    ],
    "jp": "へへん!\n   どんなもんだい!",
-   "en": "Hee hee!\nHow about that!",
+   "en": "Heh heh!\nHow about that!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp0",
@@ -3530,7 +3530,7 @@
     "1C:9D89"
    ],
    "jp": "ここからが\n ほんとうのオセロだよ",
-   "en": "Now the real\nOthello begins.",
+   "en": "Heehee, now the real\nOthello starts, y'know.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -4178,7 +4178,7 @@
     "1C:9DBE"
    ],
    "jp": "ちょっとまってくれよ!\n",
-   "en": "Hold on a sec!\n",
+   "en": "Hold on a second!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp1",
@@ -5231,7 +5231,7 @@
     "1C:9E16"
    ],
    "jp": "オセロなんかやめて\n あそぼうよ!・・・?",
-   "en": "Let's quit Othello\nand play!...?",
+   "en": "Let's quit Othello\nand play! ...Huh?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp2",
@@ -6203,7 +6203,7 @@
     "1C:9E68"
    ],
    "jp": "あなたも あのお日様の\nようにいい方でしょう?",
-   "en": "You're as nice as the\nsun, aren't you?",
+   "en": "You're as nice as the\nSun, aren't you?",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -7229,7 +7229,7 @@
     "1C:9EBD"
    ],
    "jp": "やさしくしてくれなくち\nゃ い・や・よ",
-   "en": "You have to be nice\nto me. P-l-e-a-s-e!",
+   "en": "You have to be nice\nto me, or n-o w-a-y!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp3",
@@ -8282,7 +8282,7 @@
     "1C:9F11"
    ],
    "jp": "私としたことが\nどうしたことでしょう!",
-   "en": "How could I, of all\npeople, do this?!",
+   "en": "Oh my, whatever has\ncome over me?!",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -8417,7 +8417,7 @@
     "1C:9F1D"
    ],
    "jp": "ここまで おいつめられ\nてしまいましたわ",
-   "en": "I've been backed\ninto a tight spot.",
+   "en": "Oh dear, I've been\ndriven into a corner.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world1_opp4",
@@ -18839,7 +18839,7 @@
     "1C:D21E"
    ],
    "jp": "ちょっと まってよ\n",
-   "en": "Wait a sec!\n",
+   "en": "Wait a second!\n",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "world3_opp1",

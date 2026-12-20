@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from gfx import ROM, ROOT, OUT, tiles  # noqa: E402
+from gfx import ROM, ROOT, OUT, tiles, block  # noqa: E402
 
 G = {
     "crawl_opening": ("14_A780_call_D20B", 0x0B0000, 80, 0x0B1400),
@@ -19,7 +19,7 @@ BACK = (60, 40, 70)  # index 0 is transparent in game; show a neutral backdrop
 def load(g):
     name, mo, rows, po = G[g]
     rom = ROM.read_bytes()
-    tl = (ROOT / "work/recon/unpacked" / f"{name}.bin").read_bytes()
+    tl = block(name)
     mp = rom[mo:mo + rows * 64]
     pal = []
     for i in range(128):
@@ -154,7 +154,8 @@ def build_en(g):
         f"{g}: tiles.bin replaces LC_LZ2 block {name} (unpacked, {len(data)} of {len(tl)} bytes max; "
         f"{base + len(new)} tiles used of {len(tl) // 32}, tiles 0-{base - 1} kept as is);\n"
         f"map.bin replaces the {rows * 64} byte tilemap at ROM file offset 0x{mo:06X} (palette row {pal_no}, no flips).\n"
-        f"Palette and scroll untouched. Mode {mode}, centre x {cx}. Stray dark tiles of the JP map (sanctuary rows 19, 21) dropped.\n",
+        f"Palette and scroll untouched. Mode {mode}, centre x {cx}."
+        + (" Stray dark tiles of the JP map (rows 19, 21) dropped." if g == "crawl_sanctuary" else "") + "\n",
         encoding="utf-8")
     return base + len(new), len(tl) // 32
 

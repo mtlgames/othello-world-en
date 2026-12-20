@@ -13,13 +13,14 @@ from PIL import Image
 sys.path.append(str(Path(__file__).resolve().parent))
 import gfx  # noqa: E402
 
-SRC = gfx.ROOT / "work" / "recon" / "unpacked" / "0C_A2E9_call_D6D9.bin"
+SRC = "0C_A2E9_call_D6D9"
 OUT = gfx.OUT / "title_subtitle"
 KEEP = {(r, c) for r in range(5, 9) for c in range(12, 16)}
 
 
 def main():
-    data = bytearray(SRC.read_bytes())
+    src = gfx.block(SRC)
+    data = bytearray(src)
     blanked = []
     for r in range(11):
         for c in range(16):
@@ -31,7 +32,7 @@ def main():
             blanked.append(r * 16 + c)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tiles.bin").write_bytes(data)
-    jp = gfx.tiles_to_grid(SRC.read_bytes(), 16, 11, 16)
+    jp = gfx.tiles_to_grid(src, 16, 11, 16)
     en = gfx.tiles_to_grid(bytes(data), 16, 11, 16)
     gfx.save(jp, OUT / "jp.png")
     gfx.save(en, OUT / "en.png")

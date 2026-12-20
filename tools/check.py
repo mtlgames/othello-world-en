@@ -19,4 +19,17 @@ if os.path.isdir(os.path.join(ROOT, 'tests')):
     rc = rc or (0 if r == 5 else r)  # 5 = no tests collected
 if os.path.exists(os.path.join(ROOT, 'tools', 'batches.py')) and os.path.isdir(os.path.join(ROOT, 'work', 'tl')):
     rc = rc or run([sys.executable, '-X', 'utf8', 'tools/batches.py', 'check'])
+# story-pass chapters must match script/: a script edit needs chapters + qa_gate init + a re-review
+CHAPTERS = os.path.join(ROOT, 'work', 'qa', 'story', 'chapters')
+if not rc and os.path.isdir(CHAPTERS):
+    import filecmp
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        rc = run([sys.executable, '-X', 'utf8', 'tools/batches.py', 'chapters', '--out', tmp])
+        names = sorted(set(os.listdir(tmp)) | set(os.listdir(CHAPTERS)))
+        stale = filecmp.cmpfiles(tmp, CHAPTERS, names, shallow=False)
+        stale = stale[1] + stale[2]
+        if stale:
+            print('story chapters stale vs script/ (run batches.py chapters, qa_gate.py init, re-review):', stale)
+            rc = 1
 sys.exit(rc)

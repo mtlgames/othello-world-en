@@ -6,7 +6,7 @@ The role headers are 8 px serif caps, one tile per letter, pitch 8, starting at 
 line: the letter tiles are reused from the headers (same map entries, palette 5), so only the letters the game never
 draws (F J W Z, and B Y which exist only outlined in HUCKLEBERRY) cost new tiles. Each Japanese name strip (two tile rows,
 Japanese in palette 6) is cleared and the English goes in its top tile row; names longer than 15 tiles start further
-left so they end at column 31.
+left so they end at column 30 (31 is overscan).
 """
 import struct
 import sys
@@ -17,8 +17,8 @@ from PIL import Image
 sys.path.append(str(Path(__file__).resolve().parent))
 import gfx  # noqa: E402
 
-BLOCK = gfx.ROOT / "work" / "recon" / "unpacked" / "01_ADB8_call_D404.bin"
-PAL = gfx.ROOT / "work" / "recon" / "credits" / "pal.bin"
+BLOCK = "01_ADB8_call_D404"
+PAL_AT = 0x06573F  # $0C:D73F, 256 colours
 MAP_AT = 0x0DB600
 ROWS, COLS, NT = 132, 32, 448
 OUT = gfx.OUT / "credits"
@@ -43,7 +43,8 @@ def hexrows(rows):
 
 def main():
     rom = gfx.ROM.read_bytes()
-    blk = bytearray(BLOCK.read_bytes())
+    src = gfx.block(BLOCK)
+    blk = bytearray(src)
     assert len(blk) == NT * 32
     ents = list(struct.unpack(f"<{ROWS * COLS}H", rom[MAP_AT:MAP_AT + ROWS * COLS * 2]))
     jp_ents = list(ents)
@@ -82,12 +83,22 @@ def main():
     def canvas_px(xx, yy):
         e = ents[(yy // 8) * COLS + xx // 8]
         return tl[e & 0x3FF][(yy % 8) * 8 + xx % 8]
+    # letter pitch varies (Y sits 2 px further right), so find each letter's ink run instead of assuming 8 px
+    ink = [x for x in range(hx, COLS * 8) if any(canvas_px(x, y + yy) not in (0, 3) for yy in range(8))]
+    runs = [[ink[0], ink[0]]]
+    for x in ink[1:]:
+        if x == runs[-1][1] + 1:
+            runs[-1][1] = x
+        else:
+            runs.append([x, x])
+    assert len(runs) == len("HUCKLEBERRY"), runs
     for ch in "YB":
-        x = hx + 8 * "HUCKLEBERRY".index(ch) + 1
+        x, x1 = runs["HUCKLEBERRY".index(ch)]
+        assert x1 - x < 8, (ch, x, x1)
         px = []
         for yy in range(8):
             for xx in range(8):
-                v = canvas_px(x + xx, y + yy) if xx < 7 else 0
+                v = canvas_px(x + xx, y + yy) if x + xx <= x1 else 0
                 px.append(0 if v == 3 else v)
         letter[ch] = new_tile(px)
     for ch, rows in NEW.items():
@@ -97,7 +108,7 @@ def main():
     for key, jp, en, *_ in names:
         r = int(key)
         n = len(en)
-        col = HEAD_COL if n <= COLS - HEAD_COL else COLS - n
+        col = HEAD_COL if n <= COLS - 1 - HEAD_COL else COLS - 1 - n  # keep column 31 (overscan) empty
         assert col >= 8, en
         for rr in (r, r + 1):
             for c in range(COLS):
@@ -117,15 +128,15 @@ def main():
     (OUT / "tiles.bin").write_bytes(bytes(blk))
     (OUT / "map.bin").write_bytes(struct.pack(f"<{ROWS * COLS}H", *ents))
 
-    pal = PAL.read_bytes()
+    pal = rom[PAL_AT:PAL_AT + 512]
     def col_of(p, i):
         w = pal[2 * (p * 16 + i)] | pal[2 * (p * 16 + i) + 1] << 8
         return ((w & 31) << 3, (w >> 5 & 31) << 3, (w >> 10 & 31) << 3)
 
     def render(emap, tiles):
         dec = [gfx.tiles.decode("snes4", bytes(tiles[i * 32:i * 32 + 32])) for i in range(NT)]
-        im = Image.new("RGB", ((COLS - 8) * 8, 104 * 8), (8, 24, 32))
-        for rr in range(104):
+        im = Image.new("RGB", ((COLS - 8) * 8, ROWS * 8), (8, 24, 32))
+        for rr in range(ROWS):
             for c in range(8, COLS):
                 e = emap[rr * COLS + c]
                 t, p = e & 0x3FF, e >> 10 & 7
@@ -136,7 +147,7 @@ def main():
                         im.putpixel(((c - 8) * 8 + i % 8, rr * 8 + i // 8), col_of(p, v))
         return im
 
-    jp_im = render(jp_ents, BLOCK.read_bytes())
+    jp_im = render(jp_ents, src)
     en_im = render(ents, bytes(blk))
     jp_im.save(OUT / "jp.png")
     en_im.save(OUT / "en.png")
@@ -153,7 +164,7 @@ def main():
         "map.bin    replaces the tilemap at $1B:B600 (file 0x0DB600, 132 rows x 32 words = 8448 B; the brief's 0x0DC600 is 0x1000 too high).\n"
         "Each name = one line of 8 px serif caps, one tile per letter (map entries of the game's own header letters, palette 5),\n"
         "in the top tile row of the Japanese strip; the strip's two tile rows were cleared first. Start column 17 (the headers'),\n"
-        "or 32 - length for names over 15 characters. Names: see gfx/credits.tsv (readings marked UNSURE there).\n"
+        "or 31 - length for names over 14 characters (column 31 stays empty). Names: see gfx/credits.tsv (readings marked unsure there).\n"
         "Row, start column, length: %s\n" % (6, pairs),
         encoding="utf-8",
     )

@@ -119,6 +119,12 @@ def read_tsv(group):
     return [line.split("\t") for line in lines if line.strip()]
 
 
+def block(name):
+    """Decompressed block `name` (tools/compressed_blocks.tsv) straight from the original ROM."""
+    import rombuild
+    return rombuild.decode_block(ROM.read_bytes(), rombuild.BY_ID[name])
+
+
 def tiles_to_grid(data, cols, rows, row_stride):
     """Grid from 4bpp tiles laid out as OBJ VRAM: tile (c, r) at index r*row_stride + c."""
     grid = [[0] * (cols * 8) for _ in range(rows * 8)]

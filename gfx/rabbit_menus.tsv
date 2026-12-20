@@ -4,18 +4,18 @@ q1.2	オセロワールドへ	with me to	-
 q1.3	行きますか？	Othello World?	-
 q1.yes	はい	Yes	-
 q1.please	ぜひ	Gladly!	enthusiastic yes
-col.1	黒にしますか？	Play Black?	stream 1
-col.2	白にしますか？	Play White?	-
-col.black	黒(先攻)	BLACK|(FIRST)	"|" = two-line caps; "Black (first)" is 63 px, the cell is 54 px wide (rect width cannot change)
-col.white	白(後攻)	WHITE|(SECOND)	same
+col.1	黒にしますか？	Black or White?	stream 1; the two questions become one, so line 2 can carry 先攻/後攻
+col.2	白にしますか？	Black goes first.	85 px of 85; "White (second)" (75 px) would not fit right of the cursor (X 160) on screen
+col.black	黒(先攻)	Black	先攻 (moves first) is said in col.2
+col.white	白(後攻)	White	-
 lim.1	タイムリミットは	Play with a	stream 2
 lim.2	設定しますか？	time limit?	-
 lim.yes	はい	Yes	-
 lim.no	いいえ	No	-
 lim.help	解説	Explain	opens the help text (stream 4)
-min.5	5分	5 min	stream 3
-min.10	10分	10 min	-
-min.20	20分	20 min	-
+min.5	5分	5 minutes	stream 3, widened W 4 -> 8 (relocated in the build, see gfx/out/rabbit_menus/README.txt)
+min.10	10分	10 minutes	-
+min.20	20分	20 minutes	-
 help.1	持ち時間は	Choose a time	stream 4
 help.2	5、10、20分の	limit: 5, 10 or	-
 help.3	中から選択します	20 minutes.	-

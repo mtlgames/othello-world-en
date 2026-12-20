@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent))
 import gfx  # noqa: E402
 
-SRC = gfx.ROOT / "work" / "recon" / "unpacked" / "03_D7BC_call_BCFD.bin"
+SRC = "03_D7BC_call_BCFD"
 OUT = gfx.OUT / "realm_labels"
 
 
@@ -22,7 +22,7 @@ def put(data, grid, row0, cols=6, stride=16):
 
 
 def main():
-    src = SRC.read_bytes()
+    src = gfx.block(SRC)
     data = bytearray(src)
     pairs = []
     for key, jp, en, *_ in gfx.read_tsv("realm_labels"):
