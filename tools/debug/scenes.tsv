@@ -1,6 +1,7 @@
 # Othello World (SNES) scene list for scene_states.py regen
 # Format: scene<TAB>addr=val[<TAB>frames]
 # Each flag is a game-written WRAM byte (never poked by warp.lua) proving the scene is active.
+# Uses stable Bank/table flags ($C7=$27/$28, $CF=cursor-table, $D1=06) that never drift with text length.
 # No SRAM in this ROM (uses passwords), so --sav-cases is not used.
 
 # 1. Boot & Title
@@ -20,25 +21,25 @@ rabbit_intro_limit_min	7E00B9=0C	650
 rabbit_intro_help	7E00B9=50	650
 
 # 4. Name & Password Entry (Graphics #4)
-name_entry_prompt	7E00C6=DE	250
+name_entry_prompt	7E00C7=28	250
 name_entry	7E0009=04	320
 name_entry_en	7E00D7=02	360
-password_entry_prompt	7E00C5=44	450
+password_entry_prompt	7E0B3F=01	450
 password_entry	7E0009=14	500
-password_wrong	7E00C5=6B	550
+password_wrong	7E00C4=68	550
 
 # 5. World Map & Opponent Select + Pre-Match Submenus (Graphics #5, #6)
-world_map	7E00C6=C8	400
-opp_select_w1	7E00C6=C8	250
-opp_select_w2	7E00C6=C8	250
-opp_select_w3	7E00C6=C8	250
-opp_select_w4	7E00C6=C8	250
-opp_intro	7E00C7=1C	280
-opp_confirm	7E00C5=82	450
-opp_color	7E00C5=12	550
-opp_timelimit	7E00C5=2C	650
-opp_timelimit_min	7E00C5=47	750
-opp_timelimit_w4	7E00C5=5F	750
+world_map	7E00C7=28	400
+opp_select_w1	7E00C7=28	250
+opp_select_w2	7E00C7=28	250
+opp_select_w3	7E00C7=28	250
+opp_select_w4	7E00C7=28	250
+opp_intro	7E00C7=27	280
+opp_confirm	7E00CF=82	450
+opp_color	7E00CF=12	550
+opp_timelimit	7E00CF=2C	650
+opp_timelimit_min	7E00CF=5F	750
+opp_timelimit_w4	7E00CF=5F	750
 
 # 6. Matches across all 6 worlds (Graphics #6 nameplates + in-match UI)
 match_rabbit	7E007F=BA	320
@@ -50,31 +51,31 @@ match_tamenori	7E007F=BA	320
 
 # 7. Match Flow Events (hints, pass, win, lose, draw, timeup, rabbit tutorial)
 match_hint	7E000B=01	550
-match_no_hints	7E00C6=94	350
-match_pass	7E00C6=8D	340
+match_no_hints	7E00C7=28	350
+match_pass	7E00C7=28	340
 match_win	7E0003=01	950
-match_lose	7E00C6=94	950
-match_draw	7E00C6=94	950
-match_timeup	7E00C6=8D	380
-match_rabbit_tutorial	7E00C6=94	420
-match_rabbit_win	7E00C6=94	1050
-match_rabbit_lose	7E00C6=95	1050
+match_lose	7E00C7=28	950
+match_draw	7E00C7=28	950
+match_timeup	7E00C7=28	380
+match_rabbit_tutorial	7E00C7=28	420
+match_rabbit_win	7E00C7=28	1050
+match_rabbit_lose	7E00C7=28	1050
 
 # 8. 2-Player Mode
-two_player_notice	7E00C6=CF	120
+two_player_notice	7E00C7=28	160
 two_player_match	7E007F=BA	320
 
 # 9. World Clear, Passwords & Realm Transitions
-world_clear_rabbit	7E00C6=FC	850
-password_reveal_0	7E00C6=FA	500
-trans_w1_w2	7E00C6=FA	1350
-trans_w2_w3	7E00C6=FA	1700
-trans_w3_w4	7E00C6=FA	1950
+world_clear_rabbit	7E00C7=28	850
+password_reveal_0	7E00C7=28	500
+trans_w1_w2	7E00C7=28	1350
+trans_w2_w3	7E00C7=28	1700
+trans_w3_w4	7E00C7=28	1950
 
 # 10. Sanctuary (Graphics #7: crawl, orb choice, Level 4 password)
 sanctuary_crawl	7E00DB=1B	550
 sanctuary_orb_choice	7E00CF=6E	1650
-sanctuary_password_4	7E00C6=FA	650
+sanctuary_password_4	7E00C7=28	650
 
 # 11. Ending & Staff Credits (Graphics #8, #9)
 ending_crawl	7E00DB=0C	850

@@ -18,9 +18,9 @@ local function poke16(a, v)
 end
 
 local function write_default_name()
-  -- Default name: あなた ($01, $15, $10, $00, $00) at $0B3F..$0B43
-  local name = { 0x01, 0x15, 0x10, 0x00, 0x00 }
-  for i = 1, #name do poke(0x7E0B3F + i - 1, name[i]) end
+  -- Copy the ROM's own default name from $00:828E..$00:8291 (works on both JP and EN builds)
+  for i = 0, 3 do poke(0x7E0B3F + i, peek(0x00828E + i)) end
+  poke(0x7E0B43, 0x00)
 end
 
 local function clear_defeated()

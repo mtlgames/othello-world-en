@@ -14,3 +14,4 @@ Addresses are for the dump in `rom.sha1` (`Othello World (Japan).sfc`, SHA-1 `23
 | [compression.md](compression.md) | LC_LZ2 (`$00:CC48`), RLE16 (`$00:8324`), 7-byte DMA descriptors, tilemap rect streams (`$00:B6B8`/`$00:B780`) | verified |
 | [text.md](text.md) | Sprite VWF text engine (`$00:B9CB`/`$00:B9EA`), Bank `$0E` font, `$0F:C040` width table, encoding, all pointer tables & text ranges | verified |
 | [graphics.md](graphics.md) | Complete tile-drawn Japanese survey from emulator tours + 375-sheet static sweep + OCR backstop | verified |
+| [vwf.md](vwf.md) | Phase 5 proportional 16×16 sprite-strip VWF engine, Bank `$00` hooks, WRAM buffers, and Banks `$20`–`$28` layout | verified |

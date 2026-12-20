@@ -51,6 +51,29 @@ TEXT_RANGES = [
 
 OPP_COUNTS = {0: 1, 1: 5, 2: 5, 3: 5, 4: 5, 5: 1}
 
+# Measured usable line width budgets (px, except password_check in chars), verified in Phase 5
+# against docs/boxes.tsv and docs/boxes/*.png.
+BOX_MAX = {
+    "match_dialogue": 140,
+    "match_box": 140,
+    "opponent_intro": 82,
+    "setup_menu_line": 110,
+    "setup_menu_2opt_l": 30,
+    "setup_menu_2opt_r": 58,
+    "setup_menu_4opt_l": 21,
+    "setup_menu_4opt_r": 68,
+    "player_name": 48,
+    "match_status": 92,
+    "two_player_notice": 192,
+    "name_entry_prompt": 118,
+    "password_entry_prompt": 118,
+    "password_wrong_prompt": 118,
+    "password_check": 20,
+    "password_level_clear": 100,
+    "password_screen": 100,
+    "world_clear_speech": 118,
+}
+
 
 def fo(bank, addr):
     if not (0x8000 <= addr <= 0xFFFF):
@@ -120,7 +143,7 @@ class Extractor:
             "slots": list(slots or []),
             "jp": jp,
             "en": "",
-            "max": None,
+            "max": BOX_MAX.get(box),
             "box": box,
             "speaker": speaker,
             "status": "new",
@@ -334,21 +357,23 @@ class Extractor:
             else:
                 self._ui_cstr(0, ptr, "match_box", "Bottom match box UI text; plain NUL string drawn via $B9CB.")
 
-        # 00:C7FE-C8AB setup menus
+        # 00:C7FE-C8AB setup menus (split into exact geometry sub-groups for width gate)
         segs_c7fe = [
-            ("xy", 0xC7FE), ("xy", 0xC80A), ("xy", 0xC80E),
-            ("xy", 0xC816), ("xy", 0xC822), ("xy", 0xC827),
-            ("xy", 0xC830), ("xy", 0xC834), ("xy", 0xC839), ("xy", 0xC83E),
-            ("xy", 0xC847), ("xy", 0xC84C), ("xy", 0xC851), ("xy", 0xC856),
-            ("xy", 0xC86B), ("xy", 0xC877), ("xy", 0xC87C),
-            ("xy", 0xC886), ("xy", 0xC892), ("cstr", 0xC896),
-            ("xy", 0xC89A), ("xy", 0xC8A0),
+            ("xy", 0xC7FE, "setup_menu_line"), ("xy", 0xC80A, "setup_menu_2opt_l"), ("xy", 0xC80E, "setup_menu_2opt_r"),
+            ("xy", 0xC816, "setup_menu_line"), ("xy", 0xC822, "setup_menu_2opt_l"), ("xy", 0xC827, "setup_menu_2opt_r"),
+            ("xy", 0xC830, "setup_menu_4opt_l"), ("xy", 0xC834, "setup_menu_4opt_r"),
+            ("xy", 0xC839, "setup_menu_4opt_l"), ("xy", 0xC83E, "setup_menu_4opt_r"),
+            ("xy", 0xC847, "setup_menu_4opt_l"), ("xy", 0xC84C, "setup_menu_4opt_r"),
+            ("xy", 0xC851, "setup_menu_4opt_l"), ("xy", 0xC856, "setup_menu_4opt_r"),
+            ("xy", 0xC86B, "setup_menu_line"), ("xy", 0xC877, "setup_menu_2opt_l"), ("xy", 0xC87C, "setup_menu_2opt_r"),
+            ("xy", 0xC886, "setup_menu_line"), ("xy", 0xC892, "setup_menu_line"), ("cstr", 0xC896, "setup_menu_line"),
+            ("xy", 0xC89A, "setup_menu_line"), ("xy", 0xC8A0, "setup_menu_line"),
         ]
-        for kind, ptr in segs_c7fe:
+        for kind, ptr, box in segs_c7fe:
             if kind == "xy":
-                self._ui_xy(0, ptr, "setup_menu", "Setup menu text; drawn via $B9EA; cursor coords read via $C7B1.")
+                self._ui_xy(0, ptr, box, "Setup menu text; drawn via $B9EA; cursor coords read via $C7B1.")
             else:
-                self._ui_cstr(0, ptr, "setup_menu", "Continuation of setup footer after {A}; plain NUL string drawn via $B9CB.")
+                self._ui_cstr(0, ptr, box, "Continuation of setup footer after {A}; plain NUL string drawn via $B9CB.")
 
         # 00:CFB7-CFEF 2-player notice
         for ptr in (0xCFB7, 0xCFC3, 0xCFD4, 0xCFE0):

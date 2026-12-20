@@ -1,0 +1,25 @@
+# Othello World (SNES) — Measured Box Budgets (Phase 5 Width Gate)
+# Format: group<TAB>wrap<TAB>line_max<TAB>shot<TAB>note
+# Every sprite-drawn text box uses our proportional VWF engine (wrap=px); line_max is
+# the measured pixel budget verified by exact-limit ruler shots in docs/boxes/*.png
+# and enforced by tools/check_boxes.py against fonts/vwf_en_widths.tsv.
+# password_check is compared character-by-character against the 20-slot password buffer (wrap=none).
+
+match_dialogue	px	140	docs/boxes/match_dialogue.png	Bottom-left match box: inner X=16..159, text starts X=18 (140 px usable), 2 lines (Y=192/205), clear rect $10..$9F.
+match_box	px	140	docs/boxes/match_box.png	Bottom-left match box UI (hints, PUSH {A} BUTTON, Rabbit tutorial/win/lose): inner X=16..159, 140 px usable; hint count joins 9452+[99]+945B on 1 line.
+opponent_intro	px	82	docs/boxes/opponent_intro.png	Bottom-right opponent intro box: inner X=153..238, text starts X=156 (82 px usable), 3 lines/page (+12 px Y), unlimited pages.
+setup_menu_line	px	110	docs/boxes/setup_menu_2opt.png	Bottom-left blue setup box full row: inner X=13..130, text starts X=18 (110 px usable), 1-2 lines (Y=184/200).
+setup_menu_2opt_l	px	30	docs/boxes/setup_menu_2opt.png	Bottom-left blue setup box 2-option left column: text X=31, right cursor X=63 (30 px usable).
+setup_menu_2opt_r	px	58	docs/boxes/setup_menu_2opt.png	Bottom-left blue setup box 2-option right column: text X=70, inner right X=130 (58 px usable).
+setup_menu_4opt_l	px	21	docs/boxes/setup_menu_4opt.png	Bottom-left blue setup box 4-option left column: text X=30, right cursor X=53/55 (21 px usable).
+setup_menu_4opt_r	px	68	docs/boxes/setup_menu_4opt.png	Bottom-left blue setup box 4-option right column: text X=60/62, inner right X=130 (68 px usable).
+player_name	px	48	docs/boxes/player_name.png	Top-right match HUD player name (X=197..247, 48 px usable); default name at $00:828E is also capped at 3 chars + NUL in-place.
+match_status	px	92	docs/boxes/match_status.png	Translucent green board status overlay (X=40..135, 92 px usable including positive $C8 extra spacing: +8 WINS/DRAW/GAME, +5 PASS, +2 TIMEUP).
+two_player_notice	px	192	docs/boxes/two_player_notice.png	Full black 2-player notice screen (X=48..244, 192 px usable; 4 lines, line 4 joins CFE0+CFE7+CFE9).
+name_entry_prompt	px	118	docs/boxes/name_entry_prompt.png	Blue speech bubble on Name entry (inner X=80..207, text X=85, 118 px usable, 4 lines).
+password_entry_prompt	px	118	docs/boxes/password_entry_prompt.png	Blue speech bubble on Password entry (inner X=80..207, text X=85, 118 px usable, 4 lines).
+password_wrong_prompt	px	118	docs/boxes/password_wrong_prompt.png	Blue speech bubble on Wrong password (inner X=80..207, text X=85, 118 px usable, 4 lines).
+password_check	none	20	docs/boxes/password_check.png	Password entry buffer ($09=$14 = 20 uppercase slots, 2 rows x 10 dots); compared by vwf_check_password.
+password_level_clear	px	100	docs/boxes/password_screen.png	Gold picture frame on password reveal screen (inner X=72..175 = 104 px, center X=124; 100 px usable with centered xy_en).
+password_screen	px	100	docs/boxes/password_screen.png	Gold picture frame labels & displayed passwords (inner X=72..175 = 104 px, center X=124; 100 px usable; FAC6+FACA share 1 line).
+world_clear_speech	px	118	docs/boxes/world_clear_speech.png	World-clear pink screen left side (text X=16, rabbit frame at X=139; 118 px usable, 4 lines; FC04+[4]+FC0E share 1 line).

@@ -69,8 +69,8 @@ local function parse_addrs(s)
 end
 
 local function write_default_name()
-  local name = { 0x01, 0x15, 0x10, 0x00, 0x00 }
-  for i = 1, #name do poke(0x7E0B3F + i - 1, name[i]) end
+  for i = 0, 3 do poke(0x7E0B3F + i, peek(0x00828E + i)) end
+  poke(0x7E0B43, 0x00)
 end
 
 local warped = false

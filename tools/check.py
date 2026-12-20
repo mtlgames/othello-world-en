@@ -12,6 +12,8 @@ def run(cmd):
 
 
 rc = run([sys.executable, '-X', 'utf8', 'tools/check_rom.py'])
+if os.path.exists(os.path.join(ROOT, 'tools', 'check_boxes.py')):
+    rc = rc or run([sys.executable, '-X', 'utf8', 'tools/check_boxes.py'])
 if os.path.isdir(os.path.join(ROOT, 'tests')):
     r = run([sys.executable, '-X', 'utf8', '-m', 'pytest', '-q', 'tests'])
     rc = rc or (0 if r == 5 else r)  # 5 = no tests collected
