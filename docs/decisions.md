@@ -14,3 +14,4 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D6 | 2026-12-20 | Specs and plans | need approval, pre-approved | Pre-approved: keep going through every checkpoint. |
 | D7 | 2026-12-20 | Existing saves / savestates | user provides, none | None; build the debug tool as usual. |
 | D8 | 2026-12-20 | Review agent | this agent, other | antigravity:gemini-4-neon-high (harness setting), via `review_agent.py`. |
+| D9 | 2026-12-20 | Passwords in English (controller default, pre-approved run) | keep kana, English words | English A-Z words that fit the 100 px password frame and are typed on the keyboard's English page: OTHELLOWORLD, BEYONDRAINBOW, BABELTOWER, BEYONDTHUNDER, BEYONDLIGHT, secret LONGLIVEMARX (glossary.md). D8 runs through `tools/review.py` (agy CLI), since `review_agent.py` knows only claude/codex/opencode. |

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build done. Last build: marker ROM (`build/othello_world_en.sfc`, 2,097,152 B, SHA-1 `714b21ade56c141b64e97568b866f7269d4fbf40`, smoke ok, 2026-12-20).
+- **Phase:** 6. Translate in progress (2026-12-20): 12 batches split (work/tl, grouped per opponent; b001 also holds all UI rows), b005-b012 translated and passing check, Gemini reviews via tools/review.py; graphics: nameplates drawn by tools/gfx.py (gfx/out/plates), crawls/menus/labels/credits dispatched to graphics agents (work/gfx/*.txt contracts); work/tl/same.tsv (already-English UI rows) to apply with `batches.py fix`. Phase 5 summary: Last build: marker ROM (`build/othello_world_en.sfc`, 2,097,152 B, SHA-1 `714b21ade56c141b64e97568b866f7269d4fbf40`, smoke ok, 2026-12-20).
 - **Done:**
   - Phase 0: repo wired (hooks, check.py, build.py), Mesen qa-3 / asar v1.91 / flips v198 in tools/, selfcheck ok, smoke ok, guard canary blocked.
   - Phase 1: full recon documented in `docs/re/` (`rom_map.md`, `compression.md`, `text.md`, `graphics.md`) and verified `tbl/jp.tbl`. Mapped all 32 LoROM banks, both decompressors (`$00:CC48` LC_LZ2 + `$00:8324` RLE16 — 93/93 blocks unpacked), native sprite VWF text engine, all 38 Bank `$00` `STA $C7` text sites + Bank `$1C`, and all 9 tile-drawn Japanese graphics elements.

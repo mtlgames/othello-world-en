@@ -16,11 +16,11 @@
     "1C:9DD3"
    ],
    "jp": "ハイハイ わかりました\n    おすきにどうぞ",
-   "en": "",
+   "en": "Yes, yes, very well.\nHave it your way.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "",
-   "status": "new",
+   "status": "done",
    "notes": "Unreachable from active count bytes (orphan 16-bit pointer at 1C:9DD3); preserved in extraction.",
    "refs": []
   },
@@ -33,11 +33,11 @@
    "len": 20,
    "slots": [],
    "jp": "おまえも もう\n    いちにんまえだ",
-   "en": "",
+   "en": "You're a full-fledged\nplayer now.",
    "max": 140,
    "box": "match_dialogue",
    "speaker": "",
-   "status": "new",
+   "status": "done",
    "notes": "Unreachable from active count bytes (no pointer found); preserved in extraction.",
    "refs": []
   }

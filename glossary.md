@@ -58,6 +58,16 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | しらゆき姫 / 白雪姫 | Snow White | | | |
 | おきさき | the Queen | | Snow White's stepmother | |
 | ノーチラスごう / ノーチラス号 | the Nautilus | | | |
+| ネモせんちょう | Captain Nemo | | | |
+| 月様 | Moon | | お月様: the everyday word for the moon, no honorific ("the Moon") | |
+| 日様 | Sun | | お日様: the sun, no honorific | |
+| 月の王様 | King of the Moon | | | |
+| コオロギ | Cricket | | Pinocchio's Talking Cricket | |
+| かぐやひめ | Princess Kaguya | | | |
+| ねむり姫 | Sleeping Beauty | | | |
+| フリッツ | Fritz | | the dolphin | |
+| トックリせんせい | the Tortoise | | Mock Turtle's teacher (Alice) | |
+| ネズミ / ウシ / トラ | Rat / Ox / Tiger | | Tamenori's zodiac animals | |
 
 ## Places
 | JP | EN | max | notes | Avoid |

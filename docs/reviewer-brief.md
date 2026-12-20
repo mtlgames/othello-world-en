@@ -1,6 +1,10 @@
-# Translation reviewer brief - <Game title>
+# Translation reviewer brief - Othello World (SNES)
 
-You review one batch of a JP->`<target language>` fan translation. Read-only: no edits, no git, no subagents.
+You review one batch of a JP->English fan translation. Read-only: no edits, no git, no subagents.
+Context: a children's Othello game; opponents (storybook characters) chat in a 2-line box during matches
+(`\n` = line break; a 140 px line holds ~25 characters, so terse lines are by design, not omissions) and introduce
+themselves before a match. Match lines of one situation are random alternatives, not a sequence. Speaker names are in
+`docs/synopsis.md`; the situation code (cat0..cat11) is explained in `docs/translator-brief.md`.
 The check tool already enforced ids, control codes, encoding, width, glossary spellings and stub lines: judge
 translation quality. Return the report as your final message; the controller saves it.
 

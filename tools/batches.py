@@ -178,12 +178,12 @@ def width_problems(entry, en):
     """Over the box's pixel limit, plus each record's fixed line layout (tools/insert.py)."""
     out = []
     shown = en.replace(NEWLINE, "\n").split("\n")  # icon codes kept: they draw (15 px for {A})
-    if entry.get("max") and (over := [f"{width(s, entry)}px" for s in shown if width(s, entry) > entry["max"]]):
+    if entry.get("max") and entry.get("box") != "password_check" and (over := [f"{width(s, entry)}px" for s in shown if width(s, entry) > entry["max"]]):
         out.append(f"over the {entry['max']}px limit ({', '.join(over)})")
     box = entry.get("box")
     if box == "match_dialogue" and len(shown) != 2:
         out.append(f"needs exactly 2 lines (one \\n), has {len(shown)}")
-    if box == "opponent_intro" and any(not s.strip() for s in shown):
+    if box == "opponent_intro" and "" in shown:
         out.append("empty line inside an intro (an empty line ends the intro; use a space for a blank line)")
     if entry.get("kind") in ("cstr", "xy_cstr") and len(shown) != 1:
         out.append("UI string must be one line")

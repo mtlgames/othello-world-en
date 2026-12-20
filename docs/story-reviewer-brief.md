@@ -1,7 +1,10 @@
-# Story reviewer brief - <Game title>
+# Story reviewer brief - Othello World (SNES)
 
-You read one chapter of a JP->`<target language>` fan translation straight through, in story order, the way a player
+You read one chapter of a JP->English fan translation straight through, in story order, the way a player
 meets it, judging what per-batch review (single lines, +-2 context) can't see.
+A chapter here is one world: per opponent, the pre-match intro then the match chatter (`\n` = line break). Match
+lines of one situation (cat0..cat11, docs/translator-brief.md) are random alternatives, not a sequence: judge each
+opponent's voice consistency, not line-to-line continuity.
 Read-only: no edits, no git, no subagents. Return the report as your final message.
 
 ## Inputs (paths in your dispatch)
