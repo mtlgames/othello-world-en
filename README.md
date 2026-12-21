@@ -15,8 +15,8 @@ helps most.
 |---|---|
 | Story, opponent intros, match dialogue | Translated |
 | Menus and system messages | Translated |
-| Title screen and graphics with text | Translated (one element kept Japanese, see `docs/decisions.md`) |
-| Password / name entry | English keyboard by default |
+| Title screen and graphics with text | Translated |
+| Password / name entry | English keyboard |
 
 Known issues: none known (see [Issues](../../issues)).
 
