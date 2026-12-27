@@ -11,7 +11,7 @@ Hooks: `git config core.hooksPath tools/hooks` (pre-commit runs the check).
 - States:   `python -X utf8 tools/skillrun.py scene_states.py regen tools/debug/scenes.tsv --rom build/othello_world_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 6`
 - Viewer:   `python -X utf8 tools/skillrun.py emu.py build/othello_world_en.sfc --out work/qa/view --script tools/debug/viewer.lua --var "MODE='match'" --var START_ID=0 --var END_ID=19 --frames 2000` (modes: `match`, `intro`, `addr`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Othello World (Japan).sfc` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE QA fork qa-3, fetched by `fetch_emu.py mesen --version qa-3`; gitignored; version and URL in its `SOURCE.txt`). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). Savestates: `work/states/`.
